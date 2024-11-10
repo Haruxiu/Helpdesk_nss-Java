@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 
 @Getter
 @Setter
@@ -12,14 +13,9 @@ import java.time.OffsetDateTime;
 @Table(name = "\"Issue_assignment\"")
 @NamedQueries({
         @NamedQuery(name = "IssueAssignment.findByIssue",
-                query = "SELECT ia.assignTo FROM IssueAssignment ia WHERE ia.issue.id = :issueId")
+                query = "SELECT ia.assignTo FROM IssueAssignment AS ia WHERE ia.issue.id = :issueId")
 })
-public class IssueAssignment {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    private Long id;
-
+public class IssueAssignment extends AbstractEntity{
     @Column(name = "assign_at", nullable = false)
     private OffsetDateTime assignAt;
 
@@ -35,4 +31,7 @@ public class IssueAssignment {
     @JoinColumn(name = "assign_to", nullable = false)
     private Employee assignTo;
 
+    @OneToMany(cascade = CascadeType.MERGE, orphanRemoval = true)
+    @JoinColumn(name = "issue_update_id")
+    private List<IssueUpdate> issueUpdates;
 }

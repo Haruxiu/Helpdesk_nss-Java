@@ -8,12 +8,7 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "\"Issue_status\"")
-public class IssueStatus {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    private Long id;
-
+public class IssueStatus extends AbstractEntity{
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "issue_id", nullable = false)
     private Issue issue;

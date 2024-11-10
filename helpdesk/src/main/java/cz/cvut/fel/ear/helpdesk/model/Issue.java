@@ -5,17 +5,13 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 
 @Getter
 @Setter
 @Entity
 @Table(name = "\"Issue\"")
-public class Issue {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "issue_id", nullable = false)
-    private Long id;
-
+public class Issue extends AbstractEntity{
     @Column(name = "created_at", nullable = false)
     private OffsetDateTime createdAt;
 
@@ -38,5 +34,18 @@ public class Issue {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
+
+    @OneToMany(cascade = CascadeType.MERGE, orphanRemoval = true)
+    @JoinColumn(name = "issue_asignment_id")
+    private List<IssueAssignment> issueAssignments;
+
+    @OneToMany(cascade = CascadeType.MERGE, orphanRemoval = true)
+    @JoinColumn(name = "status_id")
+    private List<Status> statuses;
+
+    @OneToMany(cascade = CascadeType.MERGE, orphanRemoval = true)
+    @JoinColumn(name = "response_id")
+    private List<Response> responses;
+
 
 }

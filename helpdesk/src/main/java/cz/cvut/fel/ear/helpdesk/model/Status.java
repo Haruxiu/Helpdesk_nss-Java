@@ -8,11 +8,7 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "\"Status\"")
-public class Status {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    private Long id;
+public class Status extends AbstractEntity{
 
     @Column(name = "color", nullable = false, length = 50)
     private String color;

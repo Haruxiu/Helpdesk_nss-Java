@@ -8,17 +8,7 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "\"Comment\"")
-public class Comment {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "response_id", nullable = false)
-    private Long id;
-
-    @MapsId
-    @OneToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "response_id", nullable = false)
-    private Response response;
-
+public class Comment extends Response{
     @Column(name = "text", nullable = false, length = Integer.MAX_VALUE)
     private String text;
 

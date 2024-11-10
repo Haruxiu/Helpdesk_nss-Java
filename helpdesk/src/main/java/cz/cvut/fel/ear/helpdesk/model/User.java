@@ -8,12 +8,7 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "\"User\"")
-public class User {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    private Long id;
-
+public class User extends AbstractEntity{
     @Column(name = "address", nullable = false, length = 200)
     private String address;
 
@@ -28,5 +23,13 @@ public class User {
 
     @Column(name = "phone_number", nullable = false, length = 50)
     private String phoneNumber;
+
+    @Basic(optional = false)
+    @Column(name = "username", nullable = false, unique = true)
+    private String username;
+
+    @Basic(optional = false)
+    @Column(name = "password", nullable = false)
+    private String password;
 
 }

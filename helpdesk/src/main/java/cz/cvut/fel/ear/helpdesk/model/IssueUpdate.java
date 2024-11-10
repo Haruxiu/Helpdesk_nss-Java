@@ -10,12 +10,7 @@ import java.time.OffsetDateTime;
 @Setter
 @Entity
 @Table(name = "\"Issue_update\"")
-public class IssueUpdate {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    private Long id;
-
+public class IssueUpdate extends AbstractEntity {
     @Column(name = "description", length = Integer.MAX_VALUE)
     private String description;
 
