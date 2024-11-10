@@ -30,10 +30,10 @@ public class User extends AbstractEntity{
 
     @Column(name = "password", nullable = false, length = 100)
     private String password;
-
     public void encodePassword(PasswordEncoder encoder) {
         this.password = encoder.encode(password);
     }
+
 
 
 
