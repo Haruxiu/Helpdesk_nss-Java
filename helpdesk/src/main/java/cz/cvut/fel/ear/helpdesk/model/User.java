@@ -3,6 +3,7 @@ package cz.cvut.fel.ear.helpdesk.model;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Getter
 @Setter
@@ -24,12 +25,24 @@ public class User extends AbstractEntity{
     @Column(name = "phone_number", nullable = false, length = 50)
     private String phoneNumber;
 
-    @Basic(optional = false)
-    @Column(name = "username", nullable = false, unique = true)
+    @Column(name = "username", nullable = false, length = 50)
     private String username;
 
-    @Basic(optional = false)
-    @Column(name = "password", nullable = false)
+    @Column(name = "password", nullable = false, length = 100)
     private String password;
+
+    @Column(name = "role", nullable = false, length = 20)
+    private Role role;
+
+    public void encodePassword(PasswordEncoder encoder) {
+        this.password = encoder.encode(password);
+    }
+
+    public boolean isManager(){
+        if (getRole() == Role.MANAGER){
+            return false;
+        }
+        return true;
+    }
 
 }

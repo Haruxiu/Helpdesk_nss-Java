@@ -12,6 +12,7 @@ import java.util.List;
 @Entity
 @Table(name = "\"Issue\"")
 public class Issue extends AbstractEntity{
+
     @Column(name = "created_at", nullable = false)
     private OffsetDateTime createdAt;
 
