@@ -8,7 +8,4 @@ public class CustomerDao extends BaseDao<Customer> {
 
     public CustomerDao() {
         super(Customer.class);
-    }
-
-    // Add any specific methods for Customer if needed
-}
+    }}

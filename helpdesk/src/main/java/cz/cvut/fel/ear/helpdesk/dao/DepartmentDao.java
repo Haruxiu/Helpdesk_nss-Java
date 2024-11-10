@@ -10,5 +10,4 @@ public class DepartmentDao extends BaseDao<Department> {
         super(Department.class);
     }
 
-    // Add any specific methods for Department if needed
 }

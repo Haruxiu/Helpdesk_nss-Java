@@ -12,9 +12,10 @@ public class UserDao extends BaseDao<User> {
     public UserDao() {
         super(User.class);
     }
-    public List<Employee> findEmployeesByIssue(Long issueId) {
-        return em.createNamedQuery("IssueAssignment.findByIssue", Employee.class)
-                .setParameter("issueId", issueId)
+    public User findByUsername(String username) {
+        List<User> users = em.createQuery("SELECT u FROM User u WHERE u.email = :username", User.class)
+                .setParameter("username", username)
                 .getResultList();
+        return users.isEmpty() ? null : users.get(0);
     }
 }

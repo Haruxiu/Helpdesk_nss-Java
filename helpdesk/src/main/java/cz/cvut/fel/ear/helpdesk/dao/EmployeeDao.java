@@ -1,7 +1,10 @@
 package cz.cvut.fel.ear.helpdesk.dao;
 
+import cz.cvut.fel.ear.helpdesk.model.Department;
 import cz.cvut.fel.ear.helpdesk.model.Employee;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 @Repository
 public class EmployeeDao extends BaseDao<Employee> {
@@ -9,6 +12,19 @@ public class EmployeeDao extends BaseDao<Employee> {
     public EmployeeDao() {
         super(Employee.class);
     }
-
-    // Add any specific methods for Employee if needed
+    public List<Employee> findEmployeesByIssue(Long issueId) {
+        return em.createNamedQuery("IssueAssignment.findByIssue", Employee.class)
+                .setParameter("issueId", issueId)
+                .getResultList();
+    }
+    public List<Employee> findEmployeesByDepartment(Department department) {
+        return em.createQuery(
+                        "SELECT e FROM Employee e WHERE e.department = :department", Employee.class)
+                .setParameter("department", department)
+                .getResultList();
+    }
+    public List<Employee> findAllEmployees() {
+        return em.createQuery("SELECT e FROM Employee e", Employee.class)
+                .getResultList();
+    }
 }
