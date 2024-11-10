@@ -40,8 +40,12 @@ public class Issue extends AbstractEntity{
     @JoinColumn(name = "issue_asignment_id")
     private List<IssueAssignment> issueAssignments;
 
-    @OneToMany(cascade = CascadeType.MERGE, orphanRemoval = true)
-    @JoinColumn(name = "status_id")
+    @ManyToMany
+    @JoinTable(name="\"Issue_status\"",
+            joinColumns=
+            @JoinColumn(name="issue_id"),
+            inverseJoinColumns=
+            @JoinColumn(name="status_id"))
     private List<Status> statuses;
 
     @OneToMany(cascade = CascadeType.MERGE, orphanRemoval = true)
