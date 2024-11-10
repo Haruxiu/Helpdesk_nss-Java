@@ -3,6 +3,7 @@ package cz.cvut.fel.ear.helpdesk.service;
 import cz.cvut.fel.ear.helpdesk.dao.EmployeeDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
 import cz.cvut.fel.ear.helpdesk.model.Employee;
+
 import cz.cvut.fel.ear.helpdesk.model.Issue;
 import cz.cvut.fel.ear.helpdesk.model.IssueAssignment;
 import org.springframework.stereotype.Service;

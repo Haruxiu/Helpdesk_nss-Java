@@ -11,8 +11,8 @@ import java.util.List;
 @Entity
 @Table(name = "\"Employee\"")
 public class Employee extends AbstractEntity{
-    @Column(name = "role", nullable = false, length = 50)
-    private String role;
+    @Column(name = "role", nullable = false)
+    private Role role;
 
     @Column(name = "year_of_experience")
     private Integer yearOfExperience;
@@ -28,5 +28,10 @@ public class Employee extends AbstractEntity{
     @OneToMany(cascade = CascadeType.MERGE, orphanRemoval = true)
     @JoinColumn(name = "issue_asignment_id")
     private List<IssueAssignment> issueAssignments;
-
+    public boolean isManager(){
+        if (getRole() == Role.MANAGER){
+            return false;
+        }
+        return true;
+    }
 }
