@@ -1,7 +1,10 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.EmployeeDao;
+import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
 import cz.cvut.fel.ear.helpdesk.model.Employee;
+import cz.cvut.fel.ear.helpdesk.model.Issue;
+import cz.cvut.fel.ear.helpdesk.model.IssueAssignment;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,8 +15,11 @@ public class EmployeeService {
 
     private final EmployeeDao employeeDao;
 
-    public EmployeeService(EmployeeDao employeeDao) {
+    private final IssueDao issueDao;
+
+    public EmployeeService(EmployeeDao employeeDao, IssueDao issueDao) {
         this.employeeDao = employeeDao;
+        this.issueDao = issueDao;
     }
 
     @Transactional
@@ -37,5 +43,35 @@ public class EmployeeService {
     @Transactional
     public void deleteEmployee(Employee employee) {
         employeeDao.remove(employee);
+    }
+
+    @Transactional
+    public void removeIssueAssignmentFromEmployee(Long employeeId, Long issueId) {
+        Employee employee = employeeDao.find(employeeId);
+        Issue issue = issueDao.find(issueId);
+
+        if (employee == null) {
+            throw new IllegalArgumentException("Employee with ID " + employeeId + " does not exist.");
+        }
+
+        if (issue == null) {
+            throw new IllegalArgumentException("Issue with ID " + issueId + " does not exist.");
+        }
+
+        IssueAssignment assignmentToRemove = null;
+        for (IssueAssignment assignment : employee.getIssueAssignments()) {
+            if (assignment.getIssue().getId() == issueId) {
+                assignmentToRemove = assignment;
+                break;
+            }
+        }
+
+        if (assignmentToRemove == null) {
+            throw new IllegalArgumentException("Employee with ID " + employeeId + " is not assigned to the issue with ID " + issueId);
+        }
+
+        employee.getIssueAssignments().remove(assignmentToRemove);
+
+        employeeDao.update(employee);
     }
 }

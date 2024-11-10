@@ -34,10 +34,6 @@ public class User extends AbstractEntity{
     @Column(name = "role", nullable = false, length = 20)
     private Role role;
 
-    public void encodePassword(PasswordEncoder encoder) {
-        this.password = encoder.encode(password);
-    }
-
     public boolean isManager(){
         if (getRole() == Role.MANAGER){
             return false;
