@@ -10,6 +10,10 @@ import java.time.OffsetDateTime;
 @Setter
 @Entity
 @Table(name = "\"Issue_assignment\"")
+@NamedQueries({
+        @NamedQuery(name = "IssueAssignment.findByIssue",
+                query = "SELECT ia.assignTo FROM IssueAssignment ia WHERE ia.issue.id = :issueId")
+})
 public class IssueAssignment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
