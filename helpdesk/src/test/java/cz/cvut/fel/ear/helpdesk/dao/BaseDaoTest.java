@@ -15,6 +15,7 @@ import org.springframework.test.context.ActiveProfiles;
 import java.time.OffsetDateTime;
 import java.util.List;
 
+import static cz.cvut.fel.ear.helpdesk.environment.Generator.generateIssue;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DataJpaTest
@@ -37,24 +38,6 @@ public class BaseDaoTest {
         final Issue result = em.find(Issue.class, issue.getId());
         assertNotNull(result);
         assertEquals(issue.getId(), result.getId());
-    }
-
-    private static Issue generateIssue() {
-        final Issue issue = new Issue();
-        issue.setDescription("Test Issue " + System.currentTimeMillis());
-        issue.setCreatedAt(OffsetDateTime.now());
-        issue.setCustomer(generateCustomer());
-        issue.setName("TestIssue");
-        issue.setDeadline(OffsetDateTime.MAX);
-        issue.setPriority(1);
-
-        return issue;
-    }
-    private static Customer generateCustomer() {
-        final Customer customer = new Customer();
-        customer.setId(10L);
-        customer.setUser(new User());
-        return customer;
     }
 
     @Test

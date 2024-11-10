@@ -34,7 +34,7 @@ public class SystemInitializer {
     private void initSystem() {
         TransactionTemplate txTemplate = new TransactionTemplate(txManager);
         txTemplate.execute((status) -> {
-            generateAdmin();
+            generateManager();
             return null;
         });
     }
@@ -42,7 +42,7 @@ public class SystemInitializer {
     /**
      * Generates an admin account if it does not already exist.
      */
-    private void generateAdmin() {
+    private void generateManager() {
         if (userService.exists(ADMIN_USERNAME)) {
             return;
         }
@@ -51,8 +51,8 @@ public class SystemInitializer {
         admin.setFirstName("System");
         admin.setLastName("Administrator");
         admin.setPassword("adm1n");
-        admin.setRole(Role.ADMIN);
+        admin.setRole(Role.MANAGER);
         LOG.info("Generated admin user with credentials " + admin.getUsername() + "/" + admin.getPassword());
-        userService.persist(admin);
+
     }
 }

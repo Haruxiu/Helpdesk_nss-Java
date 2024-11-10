@@ -1,7 +1,10 @@
 package cz.cvut.fel.ear.helpdesk.environment;
 
+import cz.cvut.fel.ear.helpdesk.model.Customer;
+import cz.cvut.fel.ear.helpdesk.model.Issue;
 import cz.cvut.fel.ear.helpdesk.model.User;
 
+import java.time.OffsetDateTime;
 import java.util.Random;
 
 public class Generator {
@@ -31,20 +34,39 @@ public class Generator {
     }
 
     public static User generateUser() {
+        Random random = new Random();
+        StringBuilder numberString = new StringBuilder();
+
+        for (int i = 0; i < 9; i++) {
+            numberString.append(random.nextInt(10)); // Generates a number between 0 and 9
+        }
         final User user = new User();
         user.setFirstName("FirstName" + randomInt());
         user.setLastName("LastName" + randomInt());
         user.setEmail("username" + randomInt() + "@kbss.felk.cvut.cz");
         user.setPassword(Integer.toString(randomInt()));
-        user.setPhoneNumber();
+
+        user.setPhoneNumber(numberString.toString());
         return user;
     }
+    public static Issue generateIssue() {
+        final Issue issue = new Issue();
+        issue.setDescription("Test Issue " + System.currentTimeMillis());
+        issue.setCreatedAt(OffsetDateTime.now());
+        issue.setCustomer(generateCustomer());
+        issue.setName("TestIssue");
+        issue.setDeadline(OffsetDateTime.MAX);
+        issue.setPriority(1);
 
-    public static Product generateProduct() {
-        final Product p = new Product();
-        p.setName("Product" + randomInt());
-        p.setAmount(1);
-        p.setPrice(1.0);
-        return p;
+        return issue;
+    }
+    public static Customer generateCustomer() {
+        final Customer customer = new Customer();
+        customer.setId(generateRandomId());
+        customer.setUser(new User());
+        return customer;
+    }
+    public static Long generateRandomId() {
+        return (long) (Math.random() * 1_000_000);
     }
 }
