@@ -1,6 +1,6 @@
 package cz.cvut.fel.ear.helpdesk.dao;
 
-import cz.cvut.fel.ear.helpdesk.model.Customer;
+import cz.cvut.fel.ear.helpdesk.entities.Customer;
 import org.springframework.stereotype.Repository;
 
 @Repository

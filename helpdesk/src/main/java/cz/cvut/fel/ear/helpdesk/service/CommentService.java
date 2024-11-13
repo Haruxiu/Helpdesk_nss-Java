@@ -1,7 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.CommentDao;
-import cz.cvut.fel.ear.helpdesk.model.Comment;
+import cz.cvut.fel.ear.helpdesk.entities.Comment;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

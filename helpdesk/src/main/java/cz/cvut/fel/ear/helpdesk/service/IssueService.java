@@ -1,7 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
-import cz.cvut.fel.ear.helpdesk.model.Issue;
+import cz.cvut.fel.ear.helpdesk.entities.Issue;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

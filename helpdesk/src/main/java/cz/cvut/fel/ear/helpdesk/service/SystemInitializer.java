@@ -1,6 +1,6 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
-import cz.cvut.fel.ear.helpdesk.model.User;
+import cz.cvut.fel.ear.helpdesk.entities.User;
 import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -45,12 +45,12 @@ public class SystemInitializer {
         if (userService.exists(ADMIN_USERNAME)) {
             return;
         }
-        final User admin = new User();
-        admin.setUsername(ADMIN_USERNAME);
-        admin.setFirstName("System");
-        admin.setLastName("Administrator");
-        admin.setPassword("adm1n");
-        LOG.info("Generated admin user with credentials " + admin.getUsername() + "/" + admin.getPassword());
+//        final User admin = new User();
+//        admin.setUsername(ADMIN_USERNAME);
+//        admin.setFirstName("System");
+//        admin.setLastName("Administrator");
+//        admin.setPassword("adm1n");
+//        LOG.info("Generated admin user with credentials " + admin.getUsername() + "/" + admin.getPassword());
 
     }
 }

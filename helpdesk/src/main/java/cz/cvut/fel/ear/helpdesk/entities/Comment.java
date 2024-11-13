@@ -14,10 +14,10 @@ public class Comment extends Response {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @MapsId
-    @OneToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "id", nullable = false)
-    private Response response;
+//    @MapsId
+//    @OneToOne(fetch = FetchType.LAZY, optional = false)
+//    @JoinColumn(name = "id", nullable = false)
+//    private Response response;
 
     @Column(name = "text", nullable = false, length = Integer.MAX_VALUE)
     private String text;

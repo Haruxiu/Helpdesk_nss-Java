@@ -1,7 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.ReactionDao;
-import cz.cvut.fel.ear.helpdesk.model.Reaction;
+import cz.cvut.fel.ear.helpdesk.entities.Reaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

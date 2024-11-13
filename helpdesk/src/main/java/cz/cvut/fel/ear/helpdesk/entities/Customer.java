@@ -18,9 +18,9 @@ public class Customer extends User {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+//    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+//    @JoinColumn(name = "user_id", nullable = false)
+//    private User user;
 
     @OneToMany(mappedBy = "customer")
     private Set<Comment> comments = new LinkedHashSet<>();
@@ -30,5 +30,24 @@ public class Customer extends User {
 
     @OneToMany(mappedBy = "customer")
     private Set<Reaction> reactions = new LinkedHashSet<>();
+
+    public void addReaction(Reaction r){
+        reactions.add(r);
+    }
+    public void addComment(Comment c){
+        comments.add(c);
+    }
+    public void removeComment(Comment c){
+        comments.remove(c);
+    }
+    public void removeReaction(Reaction r){
+        reactions.remove(r);
+    }
+    public void add(Issue i){
+        issues.remove(i);
+    }
+    public void remove(Issue i){
+        issues.remove(i);
+    }
 
 }

@@ -28,13 +28,26 @@ public class Employee extends User {
     @JoinColumn(name = "department_id", nullable = false)
     private Department department;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+//    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+//    @JoinColumn(name = "user_id", nullable = false)
+//    private User user;
 
     @OneToMany(mappedBy = "assignByManager")
     private Set<IssueAssignment> issueAssignmentsAssignedByManager = new LinkedHashSet<>();
     @OneToMany(mappedBy = "assignToEmployee")
     private Set<IssueAssignment> issueAssignmentsAssignedToEmployee = new LinkedHashSet<>();
+
+    public void addAssignmentAssignByManager(IssueAssignment ia){
+        issueAssignmentsAssignedToEmployee.add(ia);
+    }
+    public void removeAssignmentAssignByManager(IssueAssignment ia){
+        issueAssignmentsAssignedByManager.remove(ia);
+    }
+    public void removeAssignmentAssignToEmployee(IssueAssignment ia){
+        issueAssignmentsAssignedToEmployee.remove(ia);
+    }
+    public void addAssignmentAssignToEmployee(IssueAssignment ia){
+        issueAssignmentsAssignedToEmployee.add(ia);
+    }
 
 }

@@ -1,7 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.UserDao;
-import cz.cvut.fel.ear.helpdesk.model.User;
+import cz.cvut.fel.ear.helpdesk.entities.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,16 +20,16 @@ public class UserService {
 
     }
 
-    public User createUser(String username, String password, String firstName, String lastName, String email, Optional<String> address, Optional<String> phoneNumber) {
-        User user = new User();
-        user.setUsername(username);
-        user.setPassword(password);
-        user.setFirstName(firstName);
-        user.setLastName(lastName);
-        user.setEmail(email);
-        userDao.persist(user);
-        return user;
-    }
+//    public User createUser(String username, String password, String firstName, String lastName, String email, Optional<String> address, Optional<String> phoneNumber) {
+//        User user = new User();
+//        user.setUsername(username);
+//        user.setPassword(password);
+//        user.setFirstName(firstName);
+//        user.setLastName(lastName);
+//        user.setEmail(email);
+//        userDao.persist(user);
+//        return user;
+//    }
 
     public void update(User user) {
         userDao.update(user);

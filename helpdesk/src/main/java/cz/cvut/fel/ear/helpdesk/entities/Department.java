@@ -23,7 +23,10 @@ public class Department {
     @Column(name = "name", nullable = false, length = 50)
     private String name;
 
-    @OneToMany(mappedBy = "department")
+    @OneToMany(mappedBy = "department", cascade = CascadeType.PERSIST)
     private Set<Employee> employees = new LinkedHashSet<>();
 
+    public void addEmployee(Employee emp){
+        employees.add(emp);
+    }
 }

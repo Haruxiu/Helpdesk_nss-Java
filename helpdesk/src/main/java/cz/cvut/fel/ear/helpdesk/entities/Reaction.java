@@ -25,9 +25,9 @@ public class Reaction extends Response {
     @JoinColumn(name = "issue_id", nullable = false)
     private Issue issue;
 
-    @MapsId
-    @OneToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "id", nullable = false)
-    private Response response;
+//    @MapsId
+//    @OneToOne(fetch = FetchType.LAZY, optional = false)
+//    @JoinColumn(name = "id", nullable = false)
+//    private Response response;
 
 }

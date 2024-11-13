@@ -41,16 +41,40 @@ public class Issue {
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
-    @OneToMany(mappedBy = "issue")
+    @OneToMany(mappedBy = "issue", cascade = CascadeType.REMOVE, orphanRemoval = true)
     private Set<Comment> comments = new LinkedHashSet<>();
 
-    @OneToMany(mappedBy = "issue")
+    @OneToMany(mappedBy = "issue", cascade = CascadeType.REMOVE, orphanRemoval = true)
+    private Set<Reaction> reactions = new LinkedHashSet<>();
+
+    @OneToMany(mappedBy = "issue", cascade = CascadeType.REMOVE, orphanRemoval = true)
     private Set<IssueAssignment> issueAssignments = new LinkedHashSet<>();
 
     @OneToMany(mappedBy = "issue")
     private Set<IssueType> issueTypes = new LinkedHashSet<>();
 
-    @OneToMany(mappedBy = "issue")
-    private Set<Reaction> reactions = new LinkedHashSet<>();
-
+    public void addComment(Comment c){
+        comments.add(c);
+    }
+    public void removeComment(Comment c){
+        comments.remove(c);
+    }
+    public void addReaction(Reaction r){
+        reactions.add(r);
+    }
+    public void removeReaction(Reaction r){
+        reactions.remove(r);
+    }
+    public void addIssueType(IssueType it){
+        issueTypes.add(it);
+    }
+    public void removeIssueType(IssueType it){
+        issueTypes.remove(it);
+    }
+    public void addIssueAssignment(IssueAssignment ia){
+        issueAssignments.add(ia);
+    }
+    public void removeIssueAssignment(IssueAssignment ia){
+        issueAssignments.remove(ia);
+    }
 }

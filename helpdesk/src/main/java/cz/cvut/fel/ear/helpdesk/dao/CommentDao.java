@@ -1,6 +1,6 @@
 package cz.cvut.fel.ear.helpdesk.dao;
 
-import cz.cvut.fel.ear.helpdesk.model.Comment;
+import cz.cvut.fel.ear.helpdesk.entities.Comment;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;

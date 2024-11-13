@@ -33,7 +33,13 @@ public class IssueAssignment {
     @JoinColumn(name = "assign_to_employee", nullable = false)
     private Employee assignToEmployee;
 
-    @OneToMany(mappedBy = "issueAssignment")
+    @OneToMany(mappedBy = "issueAssignment", cascade = CascadeType.REMOVE, orphanRemoval = true)
     private Set<IssueUpdate> issueUpdates = new LinkedHashSet<>();
 
+    public void addIssueUpdate(IssueUpdate iu){
+        issueUpdates.add(iu);
+    }
+    public void removeIssueUpdate(IssueUpdate iu){
+        issueUpdates.remove(iu);
+    }
 }
