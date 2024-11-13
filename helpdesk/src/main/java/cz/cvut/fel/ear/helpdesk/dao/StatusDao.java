@@ -11,6 +11,7 @@ public class StatusDao extends BaseDao<Status> {
     public StatusDao() {
         super(Status.class);
     }
+
     public Status findStatusByIssueId(Long issueId) {
         List<Status> statuses = em.createQuery(
                         "SELECT s FROM Status s JOIN Issue i ON i.currentStatus.id = s.id WHERE i.id = :issueId", Status.class)

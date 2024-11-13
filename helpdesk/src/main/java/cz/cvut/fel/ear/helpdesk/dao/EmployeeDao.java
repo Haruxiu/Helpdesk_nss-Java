@@ -12,17 +12,20 @@ public class EmployeeDao extends BaseDao<Employee> {
     public EmployeeDao() {
         super(Employee.class);
     }
+
     public List<Employee> findEmployeesByIssue(Long issueId) {
         return em.createNamedQuery("IssueAssignment.findByIssue", Employee.class)
                 .setParameter("issueId", issueId)
                 .getResultList();
     }
+
     public List<Employee> findEmployeesByDepartment(Department department) {
         return em.createQuery(
                         "SELECT e FROM Employee e WHERE e.department = :department", Employee.class)
                 .setParameter("department", department)
                 .getResultList();
     }
+
     public List<Employee> findAllEmployees() {
         return em.createQuery("SELECT e FROM Employee e", Employee.class)
                 .getResultList();

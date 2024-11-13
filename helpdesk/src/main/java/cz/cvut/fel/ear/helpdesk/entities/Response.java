@@ -1,9 +1,6 @@
 package cz.cvut.fel.ear.helpdesk.entities;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -13,8 +10,11 @@ import java.time.OffsetDateTime;
 @Setter
 @Entity
 @Table(name = "response")
-public class Response {
+@Inheritance(strategy = InheritanceType.JOINED)
+@DiscriminatorColumn(name = "response_type")
+public abstract class Response {
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id", nullable = false)
     private Long id;
 

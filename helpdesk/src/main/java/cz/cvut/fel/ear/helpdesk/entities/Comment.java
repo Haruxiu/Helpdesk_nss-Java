@@ -8,7 +8,8 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "comment")
-public class Comment {
+@DiscriminatorValue("comment")
+public class Comment extends Response {
     @Id
     @Column(name = "id", nullable = false)
     private Long id;

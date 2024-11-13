@@ -1,6 +1,5 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
-import cz.cvut.fel.ear.helpdesk.model.Role;
 import cz.cvut.fel.ear.helpdesk.model.User;
 import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
@@ -12,11 +11,11 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 @Component
 public class SystemInitializer {
-        private static final Logger LOG = LoggerFactory.getLogger(SystemInitializer.class);
+    private static final Logger LOG = LoggerFactory.getLogger(SystemInitializer.class);
 
-        /**
-         * Default admin username
-         */
+    /**
+     * Default admin username
+     */
     private static final String ADMIN_USERNAME = "ear-admin@kbss.felk.cvut.cz";
 
     private final UserService userService;

@@ -8,7 +8,8 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "reaction")
-public class Reaction {
+@DiscriminatorValue("reaction")
+public class Reaction extends Response {
     @Id
     @Column(name = "id", nullable = false)
     private Long id;
@@ -23,5 +24,10 @@ public class Reaction {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "issue_id", nullable = false)
     private Issue issue;
+
+    @MapsId
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id", nullable = false)
+    private Response response;
 
 }

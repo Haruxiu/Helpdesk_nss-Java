@@ -1,6 +1,6 @@
 package cz.cvut.fel.ear.helpdesk.exception;
 
-public class EarException extends RuntimeException{
+public class EarException extends RuntimeException {
     public EarException() {
     }
 

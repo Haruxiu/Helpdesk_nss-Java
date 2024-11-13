@@ -11,9 +11,10 @@ import java.util.Set;
 @Setter
 @Entity
 @Table(name = "customer")
-public class Customer {
+@DiscriminatorValue("2")
+public class Customer extends User {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id", nullable = false)
     private Long id;
 

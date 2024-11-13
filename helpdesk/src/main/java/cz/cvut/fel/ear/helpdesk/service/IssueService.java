@@ -2,7 +2,6 @@ package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
 import cz.cvut.fel.ear.helpdesk.model.Issue;
-import org.hibernate.jdbc.Expectation;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -55,6 +54,7 @@ public class IssueService {
         issue.setDeadline(newDeadline);
         issueDao.update(issue);
     }
+
     @Transactional
     public void updateIssuePriority(Long issueId, int newPriority) {
         Issue issue = issueDao.find(issueId);

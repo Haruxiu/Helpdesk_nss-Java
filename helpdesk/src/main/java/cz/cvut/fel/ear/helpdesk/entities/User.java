@@ -1,9 +1,6 @@
 package cz.cvut.fel.ear.helpdesk.entities;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,8 +8,11 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "\"user\"")
-public class User {
+@Inheritance(strategy = InheritanceType.JOINED)
+@DiscriminatorColumn(name = "user_type", discriminatorType = DiscriminatorType.INTEGER)
+public abstract class User {
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id", nullable = false)
     private Long id;
 
@@ -30,5 +30,11 @@ public class User {
 
     @Column(name = "phone_number", nullable = false, length = 50)
     private String phoneNumber;
+
+    @Column(name = "username", nullable = false, length = 100)
+    private String username;
+
+    @Column(name = "password", nullable = false, length = 200)
+    private String password;
 
 }

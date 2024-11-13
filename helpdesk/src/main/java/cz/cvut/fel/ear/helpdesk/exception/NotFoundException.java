@@ -1,6 +1,6 @@
 package cz.cvut.fel.ear.helpdesk.exception;
 
-public class NotFoundException extends EarException{
+public class NotFoundException extends EarException {
     public NotFoundException(String message) {
         super(message);
     }

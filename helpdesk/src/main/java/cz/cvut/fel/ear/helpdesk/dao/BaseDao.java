@@ -7,10 +7,11 @@ import jakarta.persistence.PersistenceException;
 import java.util.List;
 import java.util.Objects;
 
-public abstract class BaseDao<T> implements GenericDao<T>{
+public abstract class BaseDao<T> implements GenericDao<T> {
     @PersistenceContext
     protected EntityManager em;
     protected final Class<T> type;
+
     protected BaseDao(Class<T> type) {
         this.type = type;
     }
@@ -47,7 +48,7 @@ public abstract class BaseDao<T> implements GenericDao<T>{
             return;
         }
         try {
-            for(T entity : entities){
+            for (T entity : entities) {
                 em.persist(entity);
             }
         } catch (RuntimeException e) {

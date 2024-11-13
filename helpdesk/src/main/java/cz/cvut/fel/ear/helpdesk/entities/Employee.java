@@ -11,14 +11,15 @@ import java.util.Set;
 @Setter
 @Entity
 @Table(name = "employee")
-public class Employee {
+@DiscriminatorValue("1")
+public class Employee extends User {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id", nullable = false)
     private Long id;
 
     @Column(name = "role", nullable = false, length = 50)
-    private String role;
+    private Role role;
 
     @Column(name = "year_of_experience")
     private Integer yearOfExperience;

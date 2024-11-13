@@ -14,7 +14,7 @@ import java.util.Set;
 @Table(name = "issue_assignment")
 public class IssueAssignment {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id", nullable = false)
     private Long id;
 
