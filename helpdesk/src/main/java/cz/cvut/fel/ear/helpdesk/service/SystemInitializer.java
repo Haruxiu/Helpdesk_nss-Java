@@ -51,7 +51,6 @@ public class SystemInitializer {
         admin.setFirstName("System");
         admin.setLastName("Administrator");
         admin.setPassword("adm1n");
-        admin.setRole(Role.MANAGER);
         LOG.info("Generated admin user with credentials " + admin.getUsername() + "/" + admin.getPassword());
 
     }

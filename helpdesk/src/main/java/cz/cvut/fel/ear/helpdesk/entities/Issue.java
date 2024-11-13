@@ -1,17 +1,22 @@
-package cz.cvut.fel.ear.helpdesk.model;
+package cz.cvut.fel.ear.helpdesk.entities;
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.OffsetDateTime;
-import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Getter
 @Setter
 @Entity
-@Table(name = "\"Issue\"")
-public class Issue extends AbstractEntity{
+@Table(name = "issue")
+public class Issue {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Long id;
 
     @Column(name = "created_at", nullable = false)
     private OffsetDateTime createdAt;
@@ -36,21 +41,16 @@ public class Issue extends AbstractEntity{
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
-    @OneToMany(cascade = CascadeType.MERGE, orphanRemoval = true)
-    @JoinColumn(name = "issue_asignment_id")
-    private List<IssueAssignment> issueAssignments;
+    @OneToMany(mappedBy = "issue")
+    private Set<Comment> comments = new LinkedHashSet<>();
 
-    @ManyToMany
-    @JoinTable(name="\"Issue_status\"",
-            joinColumns=
-            @JoinColumn(name="issue_id"),
-            inverseJoinColumns=
-            @JoinColumn(name="status_id"))
-    private List<Status> statuses;
+    @OneToMany(mappedBy = "issue")
+    private Set<IssueAssignment> issueAssignments = new LinkedHashSet<>();
 
-    @OneToMany(cascade = CascadeType.MERGE, orphanRemoval = true)
-    @JoinColumn(name = "response_id")
-    private List<Response> responses;
+    @OneToMany(mappedBy = "issue")
+    private Set<IssueType> issueTypes = new LinkedHashSet<>();
 
+    @OneToMany(mappedBy = "issue")
+    private Set<Reaction> reactions = new LinkedHashSet<>();
 
 }

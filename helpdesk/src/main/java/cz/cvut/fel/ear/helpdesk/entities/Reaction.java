@@ -1,4 +1,4 @@
-package cz.cvut.fel.ear.helpdesk.model;
+package cz.cvut.fel.ear.helpdesk.entities;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -7,10 +7,14 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@Table(name = "\"Reaction\"")
-public class Reaction extends Response{
+@Table(name = "reaction")
+public class Reaction {
+    @Id
+    @Column(name = "id", nullable = false)
+    private Long id;
+
     @Column(name = "emoji", nullable = false, length = 50)
-    private Emoji emoji;
+    private String emoji;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "customer_id", nullable = false)

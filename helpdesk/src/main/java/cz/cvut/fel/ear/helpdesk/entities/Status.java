@@ -1,14 +1,20 @@
-package cz.cvut.fel.ear.helpdesk.model;
+package cz.cvut.fel.ear.helpdesk.entities;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
 @Entity
-@Table(name = "\"Status\"")
-public class Status extends AbstractEntity{
+@Table(name = "status")
+public class Status {
+    @Id
+    @Column(name = "id", nullable = false)
+    private Long id;
 
     @Column(name = "color", nullable = false, length = 50)
     private String color;
