@@ -4,7 +4,9 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 @Getter
@@ -33,9 +35,9 @@ public class Employee extends User {
 //    private User user;
 
     @OneToMany(mappedBy = "assignByManager")
-    private Set<IssueAssignment> issueAssignmentsAssignedByManager = new LinkedHashSet<>();
+    private List<IssueAssignment> issueAssignmentsAssignedByManager = new ArrayList<>();
     @OneToMany(mappedBy = "assignToEmployee")
-    private Set<IssueAssignment> issueAssignmentsAssignedToEmployee = new LinkedHashSet<>();
+    private List<IssueAssignment> issueAssignmentsAssignedToEmployee = new ArrayList<>();
 
     public void addAssignmentAssignByManager(IssueAssignment ia){
         issueAssignmentsAssignedToEmployee.add(ia);

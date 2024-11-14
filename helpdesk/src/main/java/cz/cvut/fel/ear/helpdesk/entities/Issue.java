@@ -5,7 +5,9 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 @Getter
@@ -42,16 +44,16 @@ public class Issue {
     private Customer customer;
 
     @OneToMany(mappedBy = "issue", cascade = CascadeType.REMOVE, orphanRemoval = true)
-    private Set<Comment> comments = new LinkedHashSet<>();
+    private List<Comment> comments = new ArrayList<>();
 
     @OneToMany(mappedBy = "issue", cascade = CascadeType.REMOVE, orphanRemoval = true)
-    private Set<Reaction> reactions = new LinkedHashSet<>();
+    private List<Reaction> reactions = new ArrayList<>();
 
     @OneToMany(mappedBy = "issue", cascade = CascadeType.REMOVE, orphanRemoval = true)
-    private Set<IssueAssignment> issueAssignments = new LinkedHashSet<>();
+    private List<IssueAssignment> issueAssignments = new ArrayList<>();
 
     @OneToMany(mappedBy = "issue")
-    private Set<IssueType> issueTypes = new LinkedHashSet<>();
+    private List<IssueType> issueTypes = new ArrayList<>();
 
     public void addComment(Comment c){
         comments.add(c);

@@ -5,8 +5,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.OffsetDateTime;
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
@@ -34,12 +34,13 @@ public class IssueAssignment {
     private Employee assignToEmployee;
 
     @OneToMany(mappedBy = "issueAssignment", cascade = CascadeType.REMOVE, orphanRemoval = true)
-    private Set<IssueUpdate> issueUpdates = new LinkedHashSet<>();
+    private List<IssueUpdate> issueUpdates = new ArrayList<>();
 
-    public void addIssueUpdate(IssueUpdate iu){
+    public void addIssueUpdate(IssueUpdate iu) {
         issueUpdates.add(iu);
     }
-    public void removeIssueUpdate(IssueUpdate iu){
+
+    public void removeIssueUpdate(IssueUpdate iu) {
         issueUpdates.remove(iu);
     }
 }

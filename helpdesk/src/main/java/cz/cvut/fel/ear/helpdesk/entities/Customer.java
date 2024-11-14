@@ -4,7 +4,9 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 @Getter
@@ -23,13 +25,13 @@ public class Customer extends User {
 //    private User user;
 
     @OneToMany(mappedBy = "customer")
-    private Set<Comment> comments = new LinkedHashSet<>();
+    private List<Comment> comments = new ArrayList<>();
 
     @OneToMany(mappedBy = "customer")
-    private Set<Issue> issues = new LinkedHashSet<>();
+    private List<Issue> issues = new ArrayList<>();
 
     @OneToMany(mappedBy = "customer")
-    private Set<Reaction> reactions = new LinkedHashSet<>();
+    private List<Reaction> reactions = new ArrayList<>();
 
     public void addReaction(Reaction r){
         reactions.add(r);
@@ -43,10 +45,10 @@ public class Customer extends User {
     public void removeReaction(Reaction r){
         reactions.remove(r);
     }
-    public void add(Issue i){
-        issues.remove(i);
+    public void addIssue(Issue i){
+        issues.add(i);
     }
-    public void remove(Issue i){
+    public void removeIssue(Issue i){
         issues.remove(i);
     }
 
