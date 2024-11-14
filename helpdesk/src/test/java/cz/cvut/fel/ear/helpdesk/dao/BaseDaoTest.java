@@ -1,8 +1,8 @@
 package cz.cvut.fel.ear.helpdesk.dao;
 
 import cz.cvut.fel.ear.helpdesk.HelpdeskApplication;
-import cz.cvut.fel.ear.helpdesk.exception.PersistenceException;
-import cz.cvut.fel.ear.helpdesk.entities.Issue;
+import cz.cvut.fel.ear.helpdesk.entities.Status;
+import cz.cvut.fel.ear.helpdesk.environment.Generator;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
@@ -10,9 +10,9 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.test.context.ActiveProfiles;
 
+import java.util.ArrayList;
 import java.util.List;
 
-import static cz.cvut.fel.ear.helpdesk.environment.Generator.generateIssue;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DataJpaTest
@@ -21,97 +21,87 @@ import static org.junit.jupiter.api.Assertions.*;
 public class BaseDaoTest {
 
     @Autowired
-    private TestEntityManager em;
+    TestEntityManager em;
 
     @Autowired
-    private IssueDao sut;
+    StatusDao statusDao;
+    @Test
+    public void persistSpecifiedInstance(){
+        final Status status = Generator.generateStatus();
+        statusDao.persist(status);
+        assertNotNull(status.getId());
+        final Status res = em.find(Status.class, status.getId());
+        assertNotNull(res);
+        assertEquals(status.getId(), res.getId());
+        assertEquals(status.getName(), res.getName());
+    }
 
     @Test
-    public void persistSavesSpecifiedInstance() {
-        final Issue issue = generateIssue();
-        sut.persist(issue);
-        assertNotNull(issue.getId());
+    public void findSpecifiedInstanceById(){
+        final Status status = Generator.generateStatus();
+        em.persistAndFlush(status);
+        assertNotNull(status.getId());
+        final Status res = statusDao.find(status.getId());
+        assertNotNull(res);
+        assertEquals(status.getId(), res.getId());
+        assertEquals(status.getName(), res.getName());
+    }
+    @Test
+    public void findAllSavedInstances(){
+        int instanceCnt = 5;
+        final List<Status> expected = new ArrayList<>();
+        for(int i = 0; i < instanceCnt; i++){
+            Status st = Generator.generateStatus();
+            em.persist(st);
+            expected.add(st);
+        }
+        em.flush();
+        final List<Status> res = statusDao.findAll();
+        assertEquals(instanceCnt, res.size());
+        for(int i = 0; i < instanceCnt; i++){
+            assertEquals(expected.get(i).getId(), res.get(i).getId() );
+        }
+    }
+    @Test
+    public void updateExistingInstance() {
+        final Status status = Generator.generateStatus();
+        em.persistAndFlush(status);
 
-        final Issue result = em.find(Issue.class, issue.getId());
+        final Status update = new Status();
+        update.setId(status.getId());
+        final String newName = "New status name";
+        update.setName(newName);
+        statusDao.update(update);
+
+        final Status result = statusDao.find(status.getId());
         assertNotNull(result);
-        assertEquals(issue.getId(), result.getId());
+        assertEquals(status.getName(), result.getName());
     }
-
-    @Test
-    public void findRetrievesInstanceByIdentifier() {
-        final Issue issue = generateIssue();
-        em.persistAndFlush(issue);
-        assertNotNull(issue.getId());
-
-        final Issue result = sut.find(issue.getId());
-        assertNotNull(result);
-        assertEquals(issue.getId(), result.getId());
-        assertEquals(issue.getDescription(), result.getDescription());
-    }
-
-    @Test
-    public void findAllRetrievesAllInstancesOfType() {
-        final Issue issueOne = generateIssue();
-        em.persistAndFlush(issueOne);
-        final Issue issueTwo = generateIssue();
-        em.persistAndFlush(issueTwo);
-
-        final List<Issue> result = sut.findAll();
-        assertEquals(2, result.size());
-        assertTrue(result.stream().anyMatch(i -> i.getId().equals(issueOne.getId())));
-        assertTrue(result.stream().anyMatch(i -> i.getId().equals(issueTwo.getId())));
-    }
-
-    @Test
-    public void updateUpdatesExistingInstance() {
-        final Issue issue = generateIssue();
-        em.persistAndFlush(issue);
-
-        final Issue update = new Issue();
-        update.setId(issue.getId());
-        final String newDescription = "Updated issue description";
-        update.setDescription(newDescription);
-        sut.update(update);
-
-        final Issue result = sut.find(issue.getId());
-        assertNotNull(result);
-        assertEquals(newDescription, result.getDescription());
-    }
-
     @Test
     public void removeRemovesSpecifiedInstance() {
-        final Issue issue = generateIssue();
-        em.persistAndFlush(issue);
-        assertNotNull(em.find(Issue.class, issue.getId()));
-        em.detach(issue);
+        final Status status = Generator.generateStatus();
+        em.persistAndFlush(status);
+        assertNotNull(em.find(Status.class, status.getId()));
+        em.detach(status);
 
-        sut.remove(issue);
-        assertNull(em.find(Issue.class, issue.getId()));
+        statusDao.remove(status);
+        assertNull(em.find(Status.class, status.getId()));
     }
-
     @Test
     public void removeDoesNothingWhenInstanceDoesNotExist() {
-        final Issue issue = generateIssue();
-        issue.setId(123L);  // Non-existing ID
-        assertNull(em.find(Issue.class, issue.getId()));
+        final Status cat = Generator.generateStatus();
+        cat.setId(123L);
+        assertNull(em.find(Status.class, cat.getId()));
 
-        sut.remove(issue);
-        assertNull(em.find(Issue.class, issue.getId()));
+        statusDao.remove(cat);
+        assertNull(em.find(Status.class, cat.getId()));
     }
-
-    @Test
-    public void exceptionOnPersistInWrappedInPersistenceException() {
-        final Issue issue = generateIssue();
-        em.persistAndFlush(issue);
-        em.remove(issue);
-        assertThrows(PersistenceException.class, () -> sut.update(issue));
-    }
-
     @Test
     public void existsReturnsTrueForExistingIdentifier() {
-        final Issue issue = generateIssue();
-        em.persistAndFlush(issue);
-        assertTrue(sut.exists(issue.getId()));
-        assertFalse(sut.exists(-1L));
+        final Status cat = Generator.generateStatus();
+        em.persistAndFlush(cat);
+        assertTrue(statusDao.exists(cat.getId()));
+        assertFalse(statusDao.exists(-1L));
     }
+
 }

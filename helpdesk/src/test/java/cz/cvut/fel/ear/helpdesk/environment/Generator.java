@@ -40,13 +40,15 @@ public class Generator {
         final Customer customer = new Customer();
         customer.setFirstName("FirstName" + randomInt());
         customer.setLastName("LastName" + randomInt());
-        customer.setEmail("username" + randomInt() + "@kbss.felk.cvut.cz");
+        customer.setAddress("Address " + randomInt());
+        customer.setUsername("username" + randomInt());
+        customer.setEmail("Username" + randomInt() + "@kbss.felk.cvut.cz");
         customer.setPassword(Integer.toString(randomInt()));
         customer.setPhoneNumber(numberString.toString());
         return customer;
 
     }
-    public static Employee generateEmployee(boolean isManager){
+    public static Employee generateEmployee(Role role, Department department){
         Random random = new Random();
         StringBuilder numberString = new StringBuilder();
         for (int i = 0; i < 9; i++) {
@@ -60,35 +62,33 @@ public class Generator {
         emp.setPassword(Integer.toString(randomInt()));
         emp.setPhoneNumber(numberString.toString());
         emp.setYearOfExperience(randomInt(10));
-        emp.setRole(isManager ? Role.MANAGER : Role.EMPLOYEE);
+        emp.setDepartment(department);
+        emp.setRole(role);
         return emp;
     }
     public static Department department(){
         Department department = new Department();
         department.setDescription("Description... ");
         department.setName("Department num " + randomInt());
-        for(int i = 0; i < 5;i ++){
-            department.addEmployee(generateEmployee(false));
-        }
         return department;
     }
-    public static Issue generateIssue() {
+    public static Issue generateIssue(Customer customer) {
         final Issue issue = new Issue();
         issue.setDescription("Test Issue " + System.currentTimeMillis());
         issue.setCreatedAt(OffsetDateTime.now());
-        issue.setCustomer(generateCustomer());
+        issue.setCustomer(customer);
         issue.setName("TestIssue " + randomInt());
         issue.setDeadline(OffsetDateTime.now().plusDays(randomInt(5)));
         issue.setPriority(randomInt());
         return issue;
     }
-    public static Comment generateComment(){
+    public static Comment generateComment(Issue issue){
         final Comment comment = new Comment();
         comment.setText("Text Text Text" + randomInt());
         comment.setCreatedAt(OffsetDateTime.now());
         comment.setIsPositive(randomBoolean());
-        comment.setCustomer(generateCustomer());
-        comment.setIssue(generateIssue());
+        comment.setCustomer(issue.getCustomer());
+        comment.setIssue(issue);
         return comment;
     }
     public static Status generateStatus(){
