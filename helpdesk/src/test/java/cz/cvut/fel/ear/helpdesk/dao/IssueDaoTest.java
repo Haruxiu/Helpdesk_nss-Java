@@ -3,7 +3,6 @@ package cz.cvut.fel.ear.helpdesk.dao;
 import cz.cvut.fel.ear.helpdesk.HelpdeskApplication;
 import cz.cvut.fel.ear.helpdesk.entities.Customer;
 import cz.cvut.fel.ear.helpdesk.environment.Generator;
-import cz.cvut.fel.ear.helpdesk.exception.PersistenceException;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +13,6 @@ import org.springframework.test.context.ActiveProfiles;
 
 import java.util.List;
 
-import static cz.cvut.fel.ear.helpdesk.environment.Generator.generateIssue;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DataJpaTest

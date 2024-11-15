@@ -52,8 +52,9 @@ public class Issue {
     @OneToMany(mappedBy = "issue", cascade = CascadeType.REMOVE, orphanRemoval = true)
     private List<IssueAssignment> issueAssignments = new ArrayList<>();
 
-    @OneToMany(mappedBy = "issue")
-    private List<IssueType> issueTypes = new ArrayList<>();
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "issue_type_id")
+    private IssueType issueType;
 
     public void addComment(Comment c){
         comments.add(c);
@@ -66,12 +67,6 @@ public class Issue {
     }
     public void removeReaction(Reaction r){
         reactions.remove(r);
-    }
-    public void addIssueType(IssueType it){
-        issueTypes.add(it);
-    }
-    public void removeIssueType(IssueType it){
-        issueTypes.remove(it);
     }
     public void addIssueAssignment(IssueAssignment ia){
         issueAssignments.add(ia);

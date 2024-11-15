@@ -10,9 +10,14 @@ import lombok.Setter;
 @Table(name = "reaction")
 @DiscriminatorValue("reaction")
 public class Reaction extends Response {
-    @Id
-    @Column(name = "id", nullable = false)
-    private Long id;
+//    @Id
+//    @Column(name = "id", nullable = false)
+//    private Long id;
+
+//    @MapsId
+//    @OneToOne(fetch = FetchType.LAZY, optional = false)
+//    @JoinColumn(name = "id", nullable = false)
+//    private Response response;
 
     @Column(name = "emoji", nullable = false, length = 50)
     private String emoji;
@@ -25,9 +30,6 @@ public class Reaction extends Response {
     @JoinColumn(name = "issue_id", nullable = false)
     private Issue issue;
 
-//    @MapsId
-//    @OneToOne(fetch = FetchType.LAZY, optional = false)
-//    @JoinColumn(name = "id", nullable = false)
-//    private Response response;
+
 
 }
