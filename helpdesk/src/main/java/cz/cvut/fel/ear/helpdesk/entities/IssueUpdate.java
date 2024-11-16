@@ -1,4 +1,4 @@
-package cz.cvut.fel.ear.helpdesk.model;
+package cz.cvut.fel.ear.helpdesk.entities;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -9,8 +9,13 @@ import java.time.OffsetDateTime;
 @Getter
 @Setter
 @Entity
-@Table(name = "\"Issue_update\"")
-public class IssueUpdate extends AbstractEntity {
+@Table(name = "issue_update")
+public class IssueUpdate {
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @Column(name = "id", nullable = false)
+    private Long id;
+
     @Column(name = "description", length = Integer.MAX_VALUE)
     private String description;
 

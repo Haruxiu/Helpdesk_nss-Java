@@ -1,9 +1,10 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.ResponseDao;
-import cz.cvut.fel.ear.helpdesk.model.Response;
+import cz.cvut.fel.ear.helpdesk.entities.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 
 @Service

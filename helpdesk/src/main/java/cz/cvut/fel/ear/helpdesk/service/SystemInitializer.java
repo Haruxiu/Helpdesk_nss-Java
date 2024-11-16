@@ -1,7 +1,6 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
-import cz.cvut.fel.ear.helpdesk.model.Role;
-import cz.cvut.fel.ear.helpdesk.model.User;
+import cz.cvut.fel.ear.helpdesk.entities.User;
 import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,11 +11,11 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 @Component
 public class SystemInitializer {
-        private static final Logger LOG = LoggerFactory.getLogger(SystemInitializer.class);
+    private static final Logger LOG = LoggerFactory.getLogger(SystemInitializer.class);
 
-        /**
-         * Default admin username
-         */
+    /**
+     * Default admin username
+     */
     private static final String ADMIN_USERNAME = "ear-admin@kbss.felk.cvut.cz";
 
     private final UserService userService;
@@ -46,13 +45,12 @@ public class SystemInitializer {
         if (userService.exists(ADMIN_USERNAME)) {
             return;
         }
-        final User admin = new User();
-        admin.setUsername(ADMIN_USERNAME);
-        admin.setFirstName("System");
-        admin.setLastName("Administrator");
-        admin.setPassword("adm1n");
-        admin.setRole(Role.MANAGER);
-        LOG.info("Generated admin user with credentials " + admin.getUsername() + "/" + admin.getPassword());
+//        final User admin = new User();
+//        admin.setUsername(ADMIN_USERNAME);
+//        admin.setFirstName("System");
+//        admin.setLastName("Administrator");
+//        admin.setPassword("adm1n");
+//        LOG.info("Generated admin user with credentials " + admin.getUsername() + "/" + admin.getPassword());
 
     }
 }

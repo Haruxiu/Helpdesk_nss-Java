@@ -2,10 +2,9 @@ package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.EmployeeDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
-import cz.cvut.fel.ear.helpdesk.model.Employee;
-
-import cz.cvut.fel.ear.helpdesk.model.Issue;
-import cz.cvut.fel.ear.helpdesk.model.IssueAssignment;
+import cz.cvut.fel.ear.helpdesk.entities.Employee;
+import cz.cvut.fel.ear.helpdesk.entities.Issue;
+import cz.cvut.fel.ear.helpdesk.entities.IssueAssignment;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -60,7 +59,7 @@ public class EmployeeService {
         }
 
         IssueAssignment assignmentToRemove = null;
-        for (IssueAssignment assignment : employee.getIssueAssignments()) {
+        for (IssueAssignment assignment : employee.getIssueAssignmentsAssignedByManager()) {
             if (assignment.getIssue().getId() == issueId) {
                 assignmentToRemove = assignment;
                 break;
@@ -71,7 +70,7 @@ public class EmployeeService {
             throw new IllegalArgumentException("Employee with ID " + employeeId + " is not assigned to the issue with ID " + issueId);
         }
 
-        employee.getIssueAssignments().remove(assignmentToRemove);
+        employee.getIssueAssignmentsAssignedToEmployee().remove(assignmentToRemove);
 
         employeeDao.update(employee);
     }
