@@ -25,7 +25,7 @@ public class Department {
     @Column(name = "name", nullable = false, length = 50)
     private String name;
 
-    @OneToMany(mappedBy = "department", cascade = CascadeType.PERSIST)
+    @OneToMany(mappedBy = "department", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
     private List<Employee> employees = new ArrayList<>();
 
     public void addEmployee(Employee emp){

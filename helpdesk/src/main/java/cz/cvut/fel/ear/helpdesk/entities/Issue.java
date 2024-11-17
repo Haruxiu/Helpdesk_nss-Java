@@ -21,10 +21,10 @@ public class Issue {
     private Long id;
 
     @Column(name = "created_at", nullable = false)
-    private OffsetDateTime createdAt;
+    private OffsetDateTime createdAt; // set when created
 
     @Column(name = "deadline")
-    private OffsetDateTime deadline;
+    private OffsetDateTime deadline; // set by manager
 
     @Column(name = "description", nullable = false, length = Integer.MAX_VALUE)
     private String description;
@@ -33,28 +33,29 @@ public class Issue {
     private String name;
 
     @Column(name = "priority")
-    private Integer priority;
+    private Integer priority; // set by manager
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "current_status_id")
-    private Status currentStatus;
+    private Status currentStatus; // start status in issueType when created
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
-    @OneToMany(mappedBy = "issue", cascade = CascadeType.REMOVE, orphanRemoval = true)
-    private List<Comment> comments = new ArrayList<>();
-
-    @OneToMany(mappedBy = "issue", cascade = CascadeType.REMOVE, orphanRemoval = true)
-    private List<Reaction> reactions = new ArrayList<>();
-
-    @OneToMany(mappedBy = "issue", cascade = CascadeType.REMOVE, orphanRemoval = true)
-    private List<IssueAssignment> issueAssignments = new ArrayList<>();
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "issue_type_id")
-    private IssueType issueType;
+    private IssueType issueType; // set by manager
+
+    @OneToMany(mappedBy = "issue", cascade = CascadeType.REMOVE, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Comment> comments = new ArrayList<>();
+
+    @OneToMany(mappedBy = "issue", cascade = CascadeType.REMOVE, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Reaction> reactions = new ArrayList<>();
+
+    @OneToMany(mappedBy = "issue", cascade = CascadeType.REMOVE, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<IssueAssignment> issueAssignments = new ArrayList<>();
+
 
     public void addComment(Comment c){
         comments.add(c);
@@ -68,10 +69,7 @@ public class Issue {
     public void removeReaction(Reaction r){
         reactions.remove(r);
     }
-    public void addIssueAssignment(IssueAssignment ia){
-        issueAssignments.add(ia);
-    }
-    public void removeIssueAssignment(IssueAssignment ia){
-        issueAssignments.remove(ia);
+    public void addIssueAssignment(IssueAssignment ia){issueAssignments.add(ia);}
+    public void removeIssueAssignment(IssueAssignment ia){issueAssignments.remove(ia);
     }
 }

@@ -2,7 +2,9 @@ package cz.cvut.fel.ear.helpdesk.dao;
 
 import cz.cvut.fel.ear.helpdesk.entities.Department;
 import cz.cvut.fel.ear.helpdesk.entities.Employee;
+import cz.cvut.fel.ear.helpdesk.entities.IssueAssignment;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -14,9 +16,14 @@ public class EmployeeDao extends BaseDao<Employee> {
     }
 
     public List<Employee> findEmployeesByIssue(Long issueId) {
-        return em.createNamedQuery("IssueAssignment.findByIssue", Employee.class)
+        return em.createNamedQuery("Employee.findByIssue", Employee.class)
                 .setParameter("issueId", issueId)
                 .getResultList();
+    }
+    public Employee findEmployeeByUserName(String username){
+        return em.createNamedQuery("Employee.findByUsername", Employee.class)
+                .setParameter("username", username)
+                .getSingleResult();
     }
 
     public List<Employee> findEmployeesByDepartment(Department department) {
@@ -30,4 +37,5 @@ public class EmployeeDao extends BaseDao<Employee> {
         return em.createQuery("SELECT e FROM Employee e", Employee.class)
                 .getResultList();
     }
+
 }

@@ -33,7 +33,7 @@ public class IssueAssignment {
     @JoinColumn(name = "assign_to_employee", nullable = false)
     private Employee assignToEmployee;
 
-    @OneToMany(mappedBy = "issueAssignment", cascade = CascadeType.REMOVE, orphanRemoval = true)
+    @OneToMany(mappedBy = "issueAssignment", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<IssueUpdate> issueUpdates = new ArrayList<>();
 
     public void addIssueUpdate(IssueUpdate iu) {

@@ -1,7 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.CustomerDao;
-import cz.cvut.fel.ear.helpdesk.entities.Customer;
+import cz.cvut.fel.ear.helpdesk.entities.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,26 +16,11 @@ public class CustomerService {
         this.customerDao = customerDao;
     }
 
-    @Transactional
-    public void createCustomer(Customer customer) {
-        customerDao.persist(customer);
+    public void removeReaction(Customer customer, Reaction reaction){
+        customer.removeReaction(reaction);
+    }
+    public void removeComment(Customer customer, Comment comment){
+        customer.removeComment(comment);
     }
 
-    public Customer getCustomer(Long id) {
-        return customerDao.find(id);
-    }
-
-    public List<Customer> getAllCustomers() {
-        return customerDao.findAll();
-    }
-
-    @Transactional
-    public Customer updateCustomer(Customer customer) {
-        return customerDao.update(customer);
-    }
-
-    @Transactional
-    public void deleteCustomer(Customer customer) {
-        customerDao.remove(customer);
-    }
 }

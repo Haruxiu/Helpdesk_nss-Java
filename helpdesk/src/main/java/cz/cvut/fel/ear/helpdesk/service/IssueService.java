@@ -1,20 +1,25 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
-import cz.cvut.fel.ear.helpdesk.entities.Issue;
+import cz.cvut.fel.ear.helpdesk.entities.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class IssueService {
 
     private final IssueDao issueDao;
-
-    public IssueService(IssueDao issueDao) {
+    private final IssueAssignmentService issueAssignmentService;
+    @Autowired
+    public IssueService(IssueDao issueDao, IssueAssignmentService issueAssignmentService)
+    {
         this.issueDao = issueDao;
+        this.issueAssignmentService = issueAssignmentService;
     }
 
     @Transactional
@@ -53,6 +58,20 @@ public class IssueService {
 
         issue.setDeadline(newDeadline);
         issueDao.update(issue);
+    }
+    @Transactional
+    public void assignIssueToEmployee(Long issueId, Employee manager, Employee employee){
+        Issue issue = issueDao.find(issueId);
+        IssueAssignment ia = issueAssignmentService.createIssueAssignment(issue, manager, employee);
+        employee.addAssignmentAssignToEmployee(ia);
+    }
+    @Transactional
+    public void assignIssueToDepartment(Long issueId, Employee manager, Department department){
+        Issue issue = issueDao.find(issueId);
+        department.getEmployees().forEach(employee -> {
+            IssueAssignment ia = issueAssignmentService.createIssueAssignment(issue, manager, employee);
+            employee.addAssignmentAssignToEmployee(ia);
+        });
     }
 
     @Transactional

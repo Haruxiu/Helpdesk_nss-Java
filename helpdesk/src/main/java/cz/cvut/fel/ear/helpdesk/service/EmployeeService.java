@@ -60,7 +60,7 @@ public class EmployeeService {
 
         IssueAssignment assignmentToRemove = null;
         for (IssueAssignment assignment : employee.getIssueAssignmentsAssignedByManager()) {
-            if (assignment.getIssue().getId() == issueId) {
+            if (assignment.getIssue().getId().equals(issueId)) {
                 assignmentToRemove = assignment;
                 break;
             }
@@ -70,7 +70,7 @@ public class EmployeeService {
             throw new IllegalArgumentException("Employee with ID " + employeeId + " is not assigned to the issue with ID " + issueId);
         }
 
-        employee.getIssueAssignmentsAssignedToEmployee().remove(assignmentToRemove);
+        employee.removeAssignmentAssignToEmployee(assignmentToRemove);
 
         employeeDao.update(employee);
     }

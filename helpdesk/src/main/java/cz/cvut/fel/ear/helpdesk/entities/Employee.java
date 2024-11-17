@@ -14,11 +14,19 @@ import java.util.Set;
 @Entity
 @Table(name = "employee")
 @DiscriminatorValue("1")
+@NamedQueries({
+        @NamedQuery(name = "Employee.findByUsername", query = "SELECT emp FROM Employee emp WHERE emp.username = :username")
+
+})
 public class Employee extends User {
-    @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    @Column(name = "id", nullable = false)
-    private Long id;
+//    @Id
+//    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+//    @Column(name = "id", nullable = false)
+//    private Long id;
+
+//    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+//    @JoinColumn(name = "user_id", nullable = false)
+//    private User user;
 
     @Column(name = "role", nullable = false, length = 50)
     private Role role;
@@ -29,10 +37,6 @@ public class Employee extends User {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "department_id", nullable = false)
     private Department department;
-
-//    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-//    @JoinColumn(name = "user_id", nullable = false)
-//    private User user;
 
     @OneToMany(mappedBy = "assignByManager")
     private List<IssueAssignment> issueAssignmentsAssignedByManager = new ArrayList<>();
