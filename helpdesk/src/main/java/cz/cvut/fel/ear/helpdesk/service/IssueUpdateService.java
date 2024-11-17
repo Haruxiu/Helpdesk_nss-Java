@@ -32,9 +32,11 @@ public class IssueUpdateService {
         if(!issueAssignment.getIssue().getIssueType().existStatus(status)){
             throw new NotFoundException("Cannot find " + status.getName() + " status in issue");
         }
-            issueUpdate.setStatus(status);
+        issueUpdate.setStatus(status);
         issueUpdate.setIssueAssignment(issueAssignment);
+        // set status for issue
         issueAssignment.getIssue().setCurrentStatus(status);
+        // add update to assignment
         issueAssignment.addIssueUpdate(issueUpdate);
         issueUpdateDao.persist(issueUpdate);
         return issueUpdate;

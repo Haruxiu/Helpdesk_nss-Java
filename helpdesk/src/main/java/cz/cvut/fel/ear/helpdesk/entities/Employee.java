@@ -16,7 +16,6 @@ import java.util.Set;
 @DiscriminatorValue("1")
 @NamedQueries({
         @NamedQuery(name = "Employee.findByUsername", query = "SELECT emp FROM Employee emp WHERE emp.username = :username")
-
 })
 public class Employee extends User {
 //    @Id

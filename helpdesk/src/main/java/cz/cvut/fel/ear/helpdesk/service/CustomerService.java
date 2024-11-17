@@ -15,12 +15,4 @@ public class CustomerService {
     public CustomerService(CustomerDao customerDao) {
         this.customerDao = customerDao;
     }
-
-    public void removeReaction(Customer customer, Reaction reaction){
-        customer.removeReaction(reaction);
-    }
-    public void removeComment(Customer customer, Comment comment){
-        customer.removeComment(comment);
-    }
-
 }

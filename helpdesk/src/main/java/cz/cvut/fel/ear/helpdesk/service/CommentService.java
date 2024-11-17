@@ -26,7 +26,9 @@ public class CommentService {
         Objects.requireNonNull(issue);
         Objects.requireNonNull(customer);
         final Comment comment = new Comment();
-
+        if(!customer.getId().equals(issue.getCustomer().getId())){
+            throw new IllegalArgumentException("Customer " + customer.getUsername() + " cannot comment on this issue" );
+        }
         comment.setCreatedAt(OffsetDateTime.now());
         comment.setText(text);
         comment.setIssue(issue);
@@ -36,5 +38,10 @@ public class CommentService {
         issue.addComment(comment);
         commentDao.persist(comment);
         return comment;
+    }
+    @Transactional
+    public void removeComment(Comment comment){
+        commentDao.remove(comment);
+        comment.getIssue().removeComment(comment);
     }
 }

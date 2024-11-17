@@ -40,10 +40,10 @@ public class Generator {
         final Customer customer = new Customer();
         customer.setFirstName("FirstName" + randomInt());
         customer.setLastName("LastName" + randomInt());
-        customer.setAddress("Address " + randomInt());
         customer.setUsername("username" + randomInt());
-        customer.setEmail("Username" + randomInt() + "@kbss.felk.cvut.cz");
         customer.setPassword(Integer.toString(randomInt()));
+        customer.setAddress("Address " + randomInt());
+        customer.setEmail("Username" + randomInt() + "@kbss.felk.cvut.cz");
         customer.setPhoneNumber(numberString.toString());
         return customer;
 
@@ -58,15 +58,17 @@ public class Generator {
         final Employee emp = new Employee();
         emp.setFirstName("FirstName" + randomInt());
         emp.setLastName("LastName" + randomInt());
-        emp.setEmail("username" + randomInt() + "@kbss.felk.cvut.cz");
+        emp.setUsername("username" + randomInt());
         emp.setPassword(Integer.toString(randomInt()));
+        emp.setEmail("username" + randomInt() + "@kbss.felk.cvut.cz");
+        emp.setAddress("Address " + randomInt());
         emp.setPhoneNumber(numberString.toString());
         emp.setYearOfExperience(randomInt(10));
         emp.setDepartment(department);
         emp.setRole(role);
         return emp;
     }
-    public static Department department(){
+    public static Department generateDepartment(){
         Department department = new Department();
         department.setDescription("Description... ");
         department.setName("Department num " + randomInt());
