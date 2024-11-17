@@ -5,10 +5,12 @@ import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
 import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
 import cz.cvut.fel.ear.helpdesk.entities.IssueAssignment;
+import cz.cvut.fel.ear.helpdesk.entities.Role;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class EmployeeService {
@@ -73,5 +75,18 @@ public class EmployeeService {
         employee.removeAssignmentAssignToEmployee(assignmentToRemove);
 
         employeeDao.update(employee);
+    }
+    public List<Issue> listIssues(Employee employee) {
+        if (employee.getRole() == Role.MANAGER) {
+            return issueDao.findAll()
+                    .stream()
+                    .sorted((i1, i2) -> Integer.compare(i1.getPriority(), i2.getPriority()))
+                    .collect(Collectors.toList());
+        } else {
+            return issueDao.findAllByAssignedEmployee(employee)
+                    .stream()
+                    .sorted((i1, i2) -> Integer.compare(i1.getPriority(), i2.getPriority()))
+                    .collect(Collectors.toList());
+        }
     }
 }
