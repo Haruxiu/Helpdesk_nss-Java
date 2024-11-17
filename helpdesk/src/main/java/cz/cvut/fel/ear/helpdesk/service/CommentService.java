@@ -21,7 +21,7 @@ public class CommentService {
         commentDao.persist(comment);
     }
 
-    public Comment getComment(Long id) {
+    public Comment getComment(Integer id) {
         return commentDao.find(id);
     }
 

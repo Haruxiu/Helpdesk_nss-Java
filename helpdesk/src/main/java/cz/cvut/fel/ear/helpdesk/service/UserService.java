@@ -20,16 +20,16 @@ public class UserService {
 
     }
 
-//    public User createUser(String username, String password, String firstName, String lastName, String email, Optional<String> address, Optional<String> phoneNumber) {
-//        User user = new User();
-//        user.setUsername(username);
-//        user.setPassword(password);
-//        user.setFirstName(firstName);
-//        user.setLastName(lastName);
-//        user.setEmail(email);
-//        userDao.persist(user);
-//        return user;
-//    }
+   /* public User createUser(String username, String password, String firstName, String lastName, String email, Optional<String> address, Optional<String> phoneNumber) {
+       User user = new User();
+       user.setUsername(username);
+       user.setPassword(password);
+       user.setFirstName(firstName);
+       user.setLastName(lastName);
+       user.setEmail(email);
+       userDao.persist(user);
+       return user;
+  }*/
 
     public void update(User user) {
         userDao.update(user);

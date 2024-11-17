@@ -22,7 +22,7 @@ public class IssueService {
         issueDao.persist(issue);
     }
 
-    public Issue getIssue(Long id) {
+    public Issue getIssue(Integer id) {
         return issueDao.find(id);
     }
 
@@ -41,7 +41,7 @@ public class IssueService {
     }
 
     @Transactional
-    public void updateIssueDeadline(Long issueId, OffsetDateTime newDeadline) {
+    public void updateIssueDeadline(Integer issueId, OffsetDateTime newDeadline) {
         Issue issue = issueDao.find(issueId);
         if (issue == null) {
             throw new IllegalArgumentException("Issue with ID " + issueId + " does not exist.");
@@ -56,7 +56,7 @@ public class IssueService {
     }
 
     @Transactional
-    public void updateIssuePriority(Long issueId, int newPriority) {
+    public void updateIssuePriority(Integer issueId, int newPriority) {
         Issue issue = issueDao.find(issueId);
         if (issue == null) {
             throw new IllegalArgumentException("Issue with ID " + issueId + " does not exist.");

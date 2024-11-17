@@ -96,7 +96,7 @@ public class IssueDaoTest {
     @Test
     public void removeDoesNothingWhenIssueDoesNotExist() {
         final Issue issue = generateIssue();
-        issue.setId(123L);  // Non-existing ID
+        issue.setId(123);  // Non-existing ID
         assertNull(em.find(Issue.class, issue.getId()));
 
         sut.remove(issue);
@@ -108,6 +108,6 @@ public class IssueDaoTest {
         final Issue issue = generateIssue();
         em.persistAndFlush(issue);
         assertTrue(sut.exists(issue.getId()));
-        assertFalse(sut.exists(-1L));
+        assertFalse(sut.exists(-1));
     }
 }

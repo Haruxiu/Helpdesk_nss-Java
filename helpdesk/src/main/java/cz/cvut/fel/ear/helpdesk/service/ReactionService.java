@@ -17,7 +17,7 @@ public class ReactionService {
         this.reactionDao = reactionDao;
     }
 
-    public Reaction findById(Long id) {
+    public Reaction findById(Integer id) {
         return reactionDao.find(id);
     }
 

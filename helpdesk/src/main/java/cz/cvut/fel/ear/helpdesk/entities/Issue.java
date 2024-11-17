@@ -18,7 +18,7 @@ public class Issue {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id", nullable = false)
-    private Long id;
+    private Integer id;
 
     @Column(name = "created_at", nullable = false)
     private OffsetDateTime createdAt;

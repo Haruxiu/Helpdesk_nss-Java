@@ -26,8 +26,8 @@ public class Generator {
     public static boolean randomBoolean() {
         return RAND.nextBoolean();
     }
-    public static Long generateRandomId() {
-        return (long) (Math.random() * 1_000_000);
+    public static Integer generateRandomId() {
+        return (int) (Math.random() * 1_000_000);
     }
 
     public static Customer generateCustomer() {
@@ -74,6 +74,7 @@ public class Generator {
     }
     public static Issue generateIssue(Customer customer) {
         final Issue issue = new Issue();
+
         issue.setDescription("Test Issue " + System.currentTimeMillis());
         issue.setCreatedAt(OffsetDateTime.now());
         issue.setCustomer(customer);

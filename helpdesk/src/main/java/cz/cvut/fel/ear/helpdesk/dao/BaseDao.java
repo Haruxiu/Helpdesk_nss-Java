@@ -4,11 +4,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.PersistenceException;
 
-import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 public abstract class BaseDao<T> implements GenericDao<T> {
     @PersistenceContext
@@ -18,9 +15,8 @@ public abstract class BaseDao<T> implements GenericDao<T> {
     protected BaseDao(Class<T> type) {
         this.type = type;
     }
-
     @Override
-    public T find(Long id) {
+    public T find(Integer id) {
         Objects.requireNonNull(id);
         return em.find(type, id);
     }
@@ -83,7 +79,7 @@ public abstract class BaseDao<T> implements GenericDao<T> {
     }
 
     @Override
-    public boolean exists(Long id) {
+    public boolean exists(Integer id) {
         return id != null && em.find(type, id) != null;
     }
 }

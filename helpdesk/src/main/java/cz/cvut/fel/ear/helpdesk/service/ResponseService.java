@@ -17,7 +17,7 @@ public class ResponseService {
         this.responseDao = responseDao;
     }
 
-    public Response findById(Long id) {
+    public Response findById(Integer id) {
         return responseDao.find(id);
     }
 

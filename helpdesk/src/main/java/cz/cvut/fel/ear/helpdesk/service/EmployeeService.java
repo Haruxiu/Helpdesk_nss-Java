@@ -2,13 +2,12 @@ package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.EmployeeDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
-import cz.cvut.fel.ear.helpdesk.entities.Employee;
-import cz.cvut.fel.ear.helpdesk.entities.Issue;
-import cz.cvut.fel.ear.helpdesk.entities.IssueAssignment;
+import cz.cvut.fel.ear.helpdesk.entities.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class EmployeeService {
@@ -27,7 +26,7 @@ public class EmployeeService {
         employeeDao.persist(employee);
     }
 
-    public Employee getEmployee(Long id) {
+    public Employee getEmployee(Integer id) {
         return employeeDao.find(id);
     }
 
@@ -46,7 +45,7 @@ public class EmployeeService {
     }
 
     @Transactional
-    public void removeIssueAssignmentFromEmployee(Long employeeId, Long issueId) {
+    public void removeIssueAssignmentFromEmployee(Integer employeeId, Integer issueId) {
         Employee employee = employeeDao.find(employeeId);
         Issue issue = issueDao.find(issueId);
 
@@ -74,4 +73,21 @@ public class EmployeeService {
 
         employeeDao.update(employee);
     }
+    public void deleteIssue(Integer issueId, Integer userId) {
+        Optional<Issue> issueOptional = Optional.ofNullable(issueDao.find(issueId));
+        if (!issueOptional.isPresent()) {
+            throw new IllegalArgumentException("Issue with ID " + issueId + " not found");
+        }
+        Issue issue = issueOptional.get();
+        Optional<Employee> employeeOptional = Optional.ofNullable(employeeDao.find(userId));
+        if (!employeeOptional.isPresent()) {
+            throw new IllegalArgumentException("Customer with ID " + userId + " not found");
+        }
+        Employee employee = employeeOptional.get();
+        if (employee.getRole() != Role.MANAGER) {
+            throw new SecurityException("Only managers can delete issues!");
+        }
+        issueDao.remove(issue);
+    }
+
 }
