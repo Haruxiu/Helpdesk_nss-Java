@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Set;
 
 public interface GenericDao<T> {
-    T find(Integer id);
+    T find(Long id);
 
     List<T> findAll();
 
@@ -16,5 +16,5 @@ public interface GenericDao<T> {
 
     void remove(T entity);
 
-    boolean exists(Integer id);
+    boolean exists(Long id);
 }

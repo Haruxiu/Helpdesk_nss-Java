@@ -109,7 +109,7 @@ public class BaseDaoTest {
         final Customer customer = generateCustomer();
         em.persistAndFlush(customer);
         final Issue issue = generateIssue(customer);
-        issue.setId(123);  // Non-existing ID
+        issue.setId(123L);  // Non-existing ID
         assertNull(em.find(Issue.class, issue.getId()));
 
         sut.remove(issue);
@@ -133,6 +133,6 @@ public class BaseDaoTest {
         final Issue issue = generateIssue(customer);
         em.persistAndFlush(issue);
         assertTrue(sut.exists(issue.getId()));
-        assertFalse(sut.exists(-1));
+        assertFalse(sut.exists(-1L));
     }
 }

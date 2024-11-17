@@ -2,12 +2,16 @@ package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.EmployeeDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
-import cz.cvut.fel.ear.helpdesk.entities.*;
+import cz.cvut.fel.ear.helpdesk.entities.Employee;
+import cz.cvut.fel.ear.helpdesk.entities.Issue;
+import cz.cvut.fel.ear.helpdesk.entities.IssueAssignment;
+import cz.cvut.fel.ear.helpdesk.entities.Role;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class EmployeeService {
@@ -26,7 +30,7 @@ public class EmployeeService {
         employeeDao.persist(employee);
     }
 
-    public Employee getEmployee(Integer id) {
+    public Employee getEmployee(Long id) {
         return employeeDao.find(id);
     }
 
@@ -45,7 +49,7 @@ public class EmployeeService {
     }
 
     @Transactional
-    public void removeIssueAssignmentFromEmployee(Integer employeeId, Integer issueId) {
+    public void removeIssueAssignmentFromEmployee(Long employeeId, Long issueId) {
         Employee employee = employeeDao.find(employeeId);
         Issue issue = issueDao.find(issueId);
 
@@ -59,7 +63,7 @@ public class EmployeeService {
 
         IssueAssignment assignmentToRemove = null;
         for (IssueAssignment assignment : employee.getIssueAssignmentsAssignedByManager()) {
-            if (assignment.getIssue().getId() == issueId) {
+            if (assignment.getIssue().getId().equals(issueId)) {
                 assignmentToRemove = assignment;
                 break;
             }
@@ -69,11 +73,11 @@ public class EmployeeService {
             throw new IllegalArgumentException("Employee with ID " + employeeId + " is not assigned to the issue with ID " + issueId);
         }
 
-        employee.getIssueAssignmentsAssignedToEmployee().remove(assignmentToRemove);
+        employee.removeAssignmentAssignToEmployee(assignmentToRemove);
 
         employeeDao.update(employee);
     }
-    public void deleteIssue(Integer issueId, Integer userId) {
+    public void deleteIssue(Long issueId, Long userId) {
         Optional<Issue> issueOptional = Optional.ofNullable(issueDao.find(issueId));
         if (!issueOptional.isPresent()) {
             throw new IllegalArgumentException("Issue with ID " + issueId + " not found");
@@ -90,4 +94,17 @@ public class EmployeeService {
         issueDao.remove(issue);
     }
 
+    public List<Issue> listIssues(Employee employee) {
+        if (employee.getRole() == Role.MANAGER) {
+            return issueDao.findAll()
+                    .stream()
+                    .sorted((i1, i2) -> Integer.compare(i1.getPriority(), i2.getPriority()))
+                    .collect(Collectors.toList());
+        } else {
+            return issueDao.findAllByAssignedEmployee(employee)
+                    .stream()
+                    .sorted((i1, i2) -> Integer.compare(i1.getPriority(), i2.getPriority()))
+                    .collect(Collectors.toList());
+        }
+    }
 }

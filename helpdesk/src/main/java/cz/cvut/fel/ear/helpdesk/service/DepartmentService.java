@@ -21,7 +21,7 @@ public class DepartmentService {
         departmentDao.persist(department);
     }
 
-    public Department getDepartment(Integer id) {
+    public Department getDepartment(Long id) {
         return departmentDao.find(id);
     }
 
