@@ -25,12 +25,12 @@ public class CustomerService {
     }
     public void deleteIssue(Long issueId, Long userId) {
         Optional<Issue> issueOptional = Optional.ofNullable(issueDao.find(issueId));
-        if (!issueOptional.isPresent()) {
+        if (issueOptional.isEmpty()) {
             throw new IllegalArgumentException("Issue with ID " + issueId + " not found");
         }
         Issue issue = issueOptional.get();
         Optional<Customer> customerOptional = Optional.ofNullable(customerDao.find(userId));
-        if (!customerOptional.isPresent()) {
+        if (customerOptional.isEmpty()) {
             throw new IllegalArgumentException("Customer with ID " + userId + " not found");
         }
         Customer customer = customerOptional.get();
@@ -64,28 +64,9 @@ public class CustomerService {
     public Customer findCustomerById(Long customerId) {
         return customerDao.find(customerId);
     }
-    @Transactional
-    public void createCustomer(Customer customer) {
-        customerDao.persist(customer);
-    }
 
-    public Customer getCustomer(Long id) {
-        return customerDao.find(id);
+    public List<Issue> getIssuesByCustomer(Long customerId) {
+        return customerDao.find(customerId).getIssues();
     }
-
-    public List<Customer> getAllCustomers() {
-        return customerDao.findAll();
-    }
-
-    @Transactional
-    public Customer updateCustomer(Customer customer) {
-        return customerDao.update(customer);
-    }
-
-    @Transactional
-    public void deleteCustomer(Customer customer) {
-        customerDao.remove(customer);
-    }
-
 
 }

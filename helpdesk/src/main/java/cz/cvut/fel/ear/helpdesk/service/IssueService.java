@@ -31,10 +31,6 @@ public class IssueService {
         return issueDao.find(id);
     }
 
-    public List<Issue> getAllIssues() {
-        return issueDao.findAll();
-    }
-
     @Transactional
     public Issue updateIssue(Issue issue) {
         return issueDao.update(issue);

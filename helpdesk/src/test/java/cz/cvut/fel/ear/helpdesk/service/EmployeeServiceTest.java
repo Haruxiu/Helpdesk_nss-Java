@@ -45,5 +45,4 @@ public class EmployeeServiceTest {
 
         assertTrue(employee.getIssueAssignmentsAssignedToEmployee().isEmpty());
     }
-
 }

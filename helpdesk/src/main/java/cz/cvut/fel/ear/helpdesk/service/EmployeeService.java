@@ -34,10 +34,6 @@ public class EmployeeService {
         return employeeDao.find(id);
     }
 
-    public List<Employee> getAllEmployees() {
-        return employeeDao.findAll();
-    }
-
     @Transactional
     public Employee updateEmployee(Employee employee) {
         return employeeDao.update(employee);
