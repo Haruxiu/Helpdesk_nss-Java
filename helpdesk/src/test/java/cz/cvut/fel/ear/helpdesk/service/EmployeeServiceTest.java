@@ -26,6 +26,9 @@ public class EmployeeServiceTest {
     @Autowired
     private EmployeeService sut;
 
+    @Autowired
+    IssueAssignmentService issueAssignmentService;
+
     @Test
     public void testRemoveAssigmentFromEmployee(){
         Customer customer = Generator.generateCustomer();
