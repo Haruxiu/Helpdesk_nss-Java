@@ -37,8 +37,11 @@ public class IssueService {
     }
 
     @Transactional
-    public void deleteIssue(Issue issue) {
-        issueDao.remove(issue);
+    public void deleteIssue(Long id) {
+        Issue issue = issueDao.find(id);
+        if(issue != null){
+            issueDao.remove(issue);
+        }
     }
 
     @Transactional

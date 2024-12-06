@@ -40,24 +40,8 @@ public class CustomerService {
         }
         issueDao.remove(issue);
     }
-    public Issue createIssue(String name, String description, Long customerId, Long issueTypeId) {
-        Customer customer = findCustomerById(customerId);
-        IssueType issueType = new IssueType();
-        final Status initialStatus = new Status();
-        initialStatus.setName(name);
-        initialStatus.setProgress(0);
-        initialStatus.setColor("orange");
-
-        Issue issue = new Issue();
-        issue.setName(name);
-        issue.setDescription(description);
+    public Issue createIssue(Issue issue) {
         issue.setCreatedAt(OffsetDateTime.now());
-        issue.setDeadline(null);
-        issue.setPriority(1);
-        issue.setCustomer(customer);
-        issue.setIssueType(issueType);
-        issue.setCurrentStatus(initialStatus);
-
         issueDao.persist(issue);
         return issue;
     }

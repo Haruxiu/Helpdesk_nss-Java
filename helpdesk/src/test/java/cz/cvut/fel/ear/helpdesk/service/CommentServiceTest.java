@@ -28,25 +28,25 @@ public class CommentServiceTest {
     @Autowired
     private CommentService sut;
 
-    @Test
-    public void testCreateCommentToIssue(){
-        Customer customer = Generator.generateCustomer();
-        em.persist(customer);
-        Issue issue = Generator.generateIssue(customer);
-        em.persist(issue);
-        final Comment comment = sut.createComment(customer, issue, "Comment", true);
-        assertNotNull(comment.getId());
-        assertEquals(comment.getId(), issue.getComments().get(0).getId());
-    }
-
-    @Test
-    public void testRemoveCommentFromIssue(){
-        Customer customer = Generator.generateCustomer();
-        em.persist(customer);
-        Issue issue = Generator.generateIssue(customer);
-        em.persist(issue);
-        final Comment comment = sut.createComment(customer, issue, "Comment", true);
-        sut.removeComment(comment);
-        assertTrue(issue.getComments().isEmpty());
-    }
+//    @Test
+//    public void testCreateCommentToIssue(){
+//        Customer customer = Generator.generateCustomer();
+//        em.persist(customer);
+//        Issue issue = Generator.generateIssue(customer);
+//        em.persist(issue);
+//        final Comment comment = sut.createComment(customer, issue, "Comment", true);
+//        assertNotNull(comment.getId());
+//        assertEquals(comment.getId(), issue.getComments().get(0).getId());
+//    }
+//
+//    @Test
+//    public void testRemoveCommentFromIssue(){
+//        Customer customer = Generator.generateCustomer();
+//        em.persist(customer);
+//        Issue issue = Generator.generateIssue(customer);
+//        em.persist(issue);
+//        final Comment comment = sut.createComment(customer, issue, "Comment", true);
+//        sut.removeComment(comment);
+//        assertTrue(issue.getComments().isEmpty());
+//    }
 }

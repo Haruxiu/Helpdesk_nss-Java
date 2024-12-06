@@ -39,8 +39,6 @@ public class IssueTypeService {
             }else{
                 throw new IllegalArgumentException("Issue type is still used by some issues");
             }
-        }else{
-            throw new NotFoundException("Cannot find issue type with id: " + id);
         }
     }
 }

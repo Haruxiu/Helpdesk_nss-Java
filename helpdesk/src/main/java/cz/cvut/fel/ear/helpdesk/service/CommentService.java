@@ -5,6 +5,8 @@ import cz.cvut.fel.ear.helpdesk.entities.Comment;
 import cz.cvut.fel.ear.helpdesk.entities.Customer;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
 import cz.cvut.fel.ear.helpdesk.entities.Reaction;
+import cz.cvut.fel.ear.helpdesk.exception.AlreadyExistsException;
+import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,26 +18,20 @@ import java.util.Objects;
 public class CommentService {
 
     private final CommentDao commentDao;
+    private final CommentDao customerDao;
 
-    public CommentService(CommentDao commentDao) {
+    public CommentService(CommentDao commentDao, CommentDao customerDao) {
         this.commentDao = commentDao;
+        this.customerDao = customerDao;
     }
 
     @Transactional
-    public Comment createComment(Customer customer, Issue issue, String text, Boolean isPositive){
-        Objects.requireNonNull(issue);
-        Objects.requireNonNull(customer);
-        final Comment comment = new Comment();
-        if(!customer.getId().equals(issue.getCustomer().getId())){
-            throw new IllegalArgumentException("Customer " + customer.getUsername() + " cannot comment on this issue" );
+    public Comment createComment(Comment comment){
+        Objects.requireNonNull(comment);
+        if(customerDao.find(comment.getCustomer().getId()) == null){
+            throw new NotFoundException("Customer id:" + comment.getCustomer().getId() + " does not exist" );
         }
-        comment.setCreatedAt(OffsetDateTime.now());
-        comment.setText(text);
-        comment.setIssue(issue);
-        comment.setCustomer(customer);
-        comment.setIsPositive(isPositive);
-
-        issue.addComment(comment);
+        comment.getIssue().addComment(comment);
         commentDao.persist(comment);
         return comment;
     }
