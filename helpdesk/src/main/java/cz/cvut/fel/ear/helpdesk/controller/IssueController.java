@@ -1,7 +1,9 @@
 package cz.cvut.fel.ear.helpdesk.controller;
 
+import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
 import cz.cvut.fel.ear.helpdesk.entities.IssueAssignment;
+import cz.cvut.fel.ear.helpdesk.entities.IssueUpdate;
 import cz.cvut.fel.ear.helpdesk.service.IssueAssignmentService;
 import cz.cvut.fel.ear.helpdesk.service.IssueService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,15 +31,16 @@ public class IssueController {
         return issueService.getIssue(id);
     }
 
-    @GetMapping("/{id}/issueAssignments")
-    public List<IssueAssignment> getAllIssueAssignmentsFromIssue(@PathVariable Long id){
-        return issueService.getAllIssueAssignmentsFromIssue(id);
+    @GetMapping("/{id}/employeeAssignTo")
+    public List<Employee> getAllIssueAssignmentsFromIssue(@PathVariable Long id){
+        return issueService.getEmployeesAssignToIssue(id);
     }
+
     @GetMapping("/{id}/issueUpdates")
-    public List<IssueAssignment> getAllIssueUpdatesFromIssue(@PathVariable Long id){
+    public List<IssueUpdate> getAllIssueUpdatesFromIssue(@PathVariable Long id){
         return issueService.getAllIssueUpdatesFromIssue(id);
     }
-    @PostMapping(consumes = "application/json")
+    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Void> createIssue(@RequestBody Issue issue){
         issueService.createIssue(issue);
         return ResponseEntity.ok().build();

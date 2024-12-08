@@ -13,7 +13,10 @@ import java.util.Set;
 @Setter
 @Entity
 @Table(name = "customer")
-@DiscriminatorValue("2")
+@DiscriminatorValue("customer")
+@NamedQueries({
+        @NamedQuery(name = "Customer.findByUsername", query = "SELECT c FROM Customer c WHERE c.username = :username")
+})
 public class Customer extends User {
 //    @Id
 //    @GeneratedValue(strategy = GenerationType.SEQUENCE)

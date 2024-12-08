@@ -9,7 +9,7 @@ import lombok.Setter;
 @Entity
 @Table(name = "\"user\"")
 @Inheritance(strategy = InheritanceType.JOINED)
-@DiscriminatorColumn(name = "user_type", discriminatorType = DiscriminatorType.INTEGER)
+@DiscriminatorColumn(name = "user_type", discriminatorType = DiscriminatorType.STRING)
 public abstract class User {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -36,5 +36,9 @@ public abstract class User {
 
     @Column(name = "password", nullable = false, length = 200)
     private String password;
+
+    public void erasePassword() {
+        this.password = null;
+    }
 
 }

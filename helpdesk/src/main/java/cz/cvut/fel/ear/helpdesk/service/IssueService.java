@@ -8,7 +8,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class IssueService {
@@ -82,5 +84,37 @@ public class IssueService {
 
         issue.setPriority(newPriority);
         issueDao.update(issue);
+    }
+
+    /**
+     * Get all employees assigned to issue
+     * @param id ID of issue
+     * @return List of employees
+     */
+    public List<Employee> getEmployeesAssignToIssue(Long id) {
+        Issue issue = issueDao.find(id);
+        if (issue == null) {
+            throw new IllegalArgumentException("Issue with ID " + id + " does not exist.");
+        }
+        return issue.getIssueAssignments().stream()
+                .map(IssueAssignment::getAssignToEmployee)
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Get all issue updates from issue through issue assignments sorted by date of update
+     * @param id ID of issue
+     * @return List of issue updates
+     */
+    public List<IssueUpdate> getAllIssueUpdatesFromIssue(Long id) {
+        Issue issue = issueDao.find(id);
+        if (issue == null) {
+            throw new IllegalArgumentException("Issue with ID " + id + " does not exist.");
+        }
+        return issue.getIssueAssignments().stream()
+                .map(IssueAssignment::getIssueUpdates)
+                .flatMap(List::stream)
+                .sorted(Comparator.comparing(IssueUpdate::getUpdateAt))
+                .collect(Collectors.toList());
     }
 }

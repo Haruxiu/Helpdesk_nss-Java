@@ -1,5 +1,6 @@
 package cz.cvut.fel.ear.helpdesk.dao;
 
+import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.PersistenceException;
@@ -69,10 +70,11 @@ public abstract class BaseDao<T> implements GenericDao<T> {
     public void remove(T entity) {
         Objects.requireNonNull(entity);
         try {
-            final T toRemove = em.merge(entity);
-            if (toRemove != null) {
-                em.remove(toRemove);
+            T toRemove = em.merge(entity);
+            if(toRemove == null){
+                throw new NotFoundException("Cannot remove entity that does not exist");
             }
+            em.remove(entity);
         } catch (RuntimeException e) {
             throw new PersistenceException(e);
         }

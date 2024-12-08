@@ -2,23 +2,18 @@ package cz.cvut.fel.ear.helpdesk.config;
 
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import cz.cvut.kbss.ear.eshop.security.AuthenticationFailure;
-import cz.cvut.kbss.ear.eshop.security.AuthenticationSuccess;
-import cz.cvut.kbss.ear.eshop.security.DefaultAuthenticationProvider;
-import cz.cvut.kbss.ear.eshop.service.security.UserDetailsService;
-import org.springframework.beans.factory.annotation.Autowired;
+import cz.cvut.fel.ear.helpdesk.security.authentication.AuthenticationFailure;
+import cz.cvut.fel.ear.helpdesk.security.authentication.AuthenticationSuccess;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.web.cors.CorsConfiguration;

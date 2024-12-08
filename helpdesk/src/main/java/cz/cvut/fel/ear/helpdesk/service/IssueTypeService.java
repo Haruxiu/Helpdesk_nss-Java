@@ -2,6 +2,7 @@ package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.IssueTypeDao;
 import cz.cvut.fel.ear.helpdesk.dao.StatusDao;
+import cz.cvut.fel.ear.helpdesk.dto.IssueTypeRequest;
 import cz.cvut.fel.ear.helpdesk.entities.IssueType;
 import cz.cvut.fel.ear.helpdesk.entities.Status;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
@@ -20,14 +21,25 @@ public class IssueTypeService {
         this.statusDao = statusDao;
     }
     @Transactional
-    public IssueType createIssueType(List<Status> statuses){
+    public IssueType createIssueType(IssueTypeRequest issueTypeRequest){
         // Issue type must have status with 0% and 100%
         IssueType issueType = new IssueType();
+        List<Status> statuses  = issueTypeRequest.getStatuses();
         if(statuses.stream().noneMatch(status -> status.getProgress().equals(0) || status.getProgress().equals(100))){
             throw new IllegalArgumentException("Missing statuses with 0% and 100%");
         }
         statuses.forEach(issueType::addStatus);
         issueTypeDao.persist(issueType);
+        return issueType;
+    }
+    @Transactional
+    public IssueType updateIssueType(Long id, IssueTypeRequest issueTypeRequest){
+        IssueType issueType = issueTypeDao.find(id);
+        if(issueType == null){
+            throw new NotFoundException("Issue type not found");
+        }
+        issueType.setStatuses(issueTypeRequest.getStatuses());
+        issueTypeDao.update(issueType);
         return issueType;
     }
     @Transactional

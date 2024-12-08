@@ -20,7 +20,7 @@ public class EmployeeDao extends BaseDao<Employee> {
                 .setParameter("issueId", issueId)
                 .getResultList();
     }
-    public Employee findEmployeeByUserName(String username){
+    public Employee findByUsername(String username){
         return em.createNamedQuery("Employee.findByUsername", Employee.class)
                 .setParameter("username", username)
                 .getSingleResult();

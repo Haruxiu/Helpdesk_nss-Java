@@ -10,9 +10,12 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+@Entity
+@NamedQueries({
+        @NamedQuery(name = "Issue.getIssuesByCustomerId", query = "SELECT i FROM Issue i WHERE i.customer.id = :id ORDER BY i.createdAt DESC"),
+})
 @Getter
 @Setter
-@Entity
 @Table(name = "issue")
 public class Issue {
     @Id

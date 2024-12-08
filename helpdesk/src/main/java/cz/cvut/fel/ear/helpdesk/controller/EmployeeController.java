@@ -1,6 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.controller;
 
 import cz.cvut.fel.ear.helpdesk.controller.utils.RestUtils;
+import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
 import cz.cvut.fel.ear.helpdesk.service.EmployeeService;
 import cz.cvut.fel.ear.helpdesk.service.IssueService;
@@ -32,29 +33,23 @@ public class EmployeeController {
     public List<Issue> getIssuesByEmployee(@PathVariable Long id,
                                            @RequestParam(value = "status", required = false) String status,
                                            @RequestParam(value = "orderBy", defaultValue = "createdDate") String orderBy,
-                                           @RequestParam(value = "order", defaultValue = "asc") String order
+                                           @RequestParam(value = "order", defaultValue = "asc") String order,
+                                           @RequestParam(value = "page", defaultValue = "0") Integer page
     ){
         if(status != null){
-            return employeeService.getAllIssuesFromEmployee(id);
+            return employeeService.getIssuesFromEmployeeByStatus(id, status, orderBy, order, page);
         }
-        return employeeService.getIssuesFromEmployeeByStatus(id, status);
+        return employeeService.getIssuesFromEmployee(id, orderBy, order, page);
     }
-    @PostMapping(value = "/{id}/issues", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Void> createIssue(@PathVariable Long id, @RequestBody Issue issue){
-        issueService.createIssue(issue);
-        logger.info("Created issue {}");
-        final HttpHeaders headers = RestUtils.createLocationHeaderFromCurrentUri("/{id}", issue.getId());
-        return new ResponseEntity(headers, HttpStatus.CREATED);
+    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
+    public Employee createEmployee(@RequestBody Employee employee){
+        employeeService.createEmployee(employee);
+        return employee;
     }
-    @DeleteMapping(value = "/{id}/issues/{issueId}")
+    @DeleteMapping
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteIssue(@PathVariable Long id, @PathVariable Long issueId){
-        issueService.deleteIssue(issueId);
-        logger.log(Level.INFO, "Deleted issue with id: {0}", issueId);
-    }
-    @GetMapping(value = "/{id}/issuesAssigment", produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<Issue> getIssueAssignment(@PathVariable Long id, @RequestParam){
-        return employeeService.getIssuesAssignmentByEmployee(id);
+    public void deleteEmployee(@RequestParam Long id){
+        employeeService.deleteEmployee(id);
     }
 
 

@@ -9,6 +9,8 @@ import cz.cvut.fel.ear.helpdesk.entities.Role;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.swing.*;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -40,7 +42,11 @@ public class EmployeeService {
     }
 
     @Transactional
-    public void deleteEmployee(Employee employee) {
+    public void deleteEmployee(Long id) {
+        Employee employee = employeeDao.find(id);
+        if (employee == null) {
+            throw new IllegalArgumentException("Employee with ID " + id + " does not exist.");
+        }
         employeeDao.remove(employee);
     }
 
@@ -75,12 +81,12 @@ public class EmployeeService {
     }
     public void deleteIssue(Long issueId, Long userId) {
         Optional<Issue> issueOptional = Optional.ofNullable(issueDao.find(issueId));
-        if (!issueOptional.isPresent()) {
+        if (issueOptional.isEmpty()) {
             throw new IllegalArgumentException("Issue with ID " + issueId + " not found");
         }
         Issue issue = issueOptional.get();
         Optional<Employee> employeeOptional = Optional.ofNullable(employeeDao.find(userId));
-        if (!employeeOptional.isPresent()) {
+        if (employeeOptional.isEmpty()) {
             throw new IllegalArgumentException("Customer with ID " + userId + " not found");
         }
         Employee employee = employeeOptional.get();
@@ -102,5 +108,53 @@ public class EmployeeService {
                     .sorted((i1, i2) -> Integer.compare(i1.getPriority(), i2.getPriority()))
                     .collect(Collectors.toList());
         }
+    }
+    private Comparator<Issue> getComparator(String orderBy, String order) {
+        Comparator<Issue> comparator = switch (orderBy) {
+            case "createdDate" -> Comparator.comparing(Issue::getCreatedAt);
+            case "deadline" -> Comparator.comparing(Issue::getDeadline);
+            case "priority" -> Comparator.comparing(Issue::getPriority);
+            default -> throw new IllegalArgumentException("Invalid orderBy parameter");
+        };
+        return order.equalsIgnoreCase("asc") ? comparator : comparator.reversed();
+    }
+    public List<Issue> getIssuesFromEmployee(Long id, String orderBy, String order, Integer page) {
+        Employee employee = employeeDao.find(id);
+        if(employee == null){
+            throw new IllegalArgumentException("Employee with ID " + id + " does not exist.");
+        }
+        if(employee.getRole().equals(Role.MANAGER)){
+            return issueDao.findIssuesAssignedByManager(employee)
+                    .stream()
+                    .sorted(getComparator(orderBy, order))
+                    .limit((page + 1) * 5L)
+                    .collect(Collectors.toList());
+        }
+        return issueDao.findAllByAssignedEmployee(employee)
+                .stream()
+                .sorted(getComparator(orderBy, order))
+                .limit((page + 1) * 5L)
+                .collect(Collectors.toList());
+    }
+
+    public List<Issue> getIssuesFromEmployeeByStatus(Long id, String status, String orderBy, String order, Integer page) {
+        Employee employee = employeeDao.find(id);
+        if(employee == null){
+            throw new IllegalArgumentException("Employee with ID " + id + " does not exist.");
+        }
+        if(employee.getRole().equals(Role.MANAGER)){
+            return issueDao.findIssuesAssignedByManager(employee)
+                    .stream()
+                    .filter(i -> i.getCurrentStatus().getName().equals(status))
+                    .sorted(getComparator(orderBy, order))
+                    .limit((page + 1) * 5L)
+                    .collect(Collectors.toList());
+        }
+        return issueDao.findAllByAssignedEmployee(employee)
+                .stream()
+                .filter(i -> i.getCurrentStatus().getName().equals(status))
+                .sorted(getComparator(orderBy, order))
+                .limit((page + 1) * 5L)
+                .collect(Collectors.toList());
     }
 }

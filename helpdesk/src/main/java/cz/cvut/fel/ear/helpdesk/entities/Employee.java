@@ -13,7 +13,7 @@ import java.util.Set;
 @Setter
 @Entity
 @Table(name = "employee")
-@DiscriminatorValue("1")
+@DiscriminatorValue("employee")
 @NamedQueries({
         @NamedQuery(name = "Employee.findByUsername", query = "SELECT emp FROM Employee emp WHERE emp.username = :username")
 })
