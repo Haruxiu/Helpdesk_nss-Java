@@ -9,7 +9,6 @@ import cz.cvut.fel.ear.helpdesk.entities.Role;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.swing.*;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -79,6 +78,7 @@ public class EmployeeService {
 
         employeeDao.update(employee);
     }
+
     public void deleteIssue(Long issueId, Long userId) {
         Optional<Issue> issueOptional = Optional.ofNullable(issueDao.find(issueId));
         if (issueOptional.isEmpty()) {
@@ -109,6 +109,7 @@ public class EmployeeService {
                     .collect(Collectors.toList());
         }
     }
+
     private Comparator<Issue> getComparator(String orderBy, String order) {
         Comparator<Issue> comparator = switch (orderBy) {
             case "createdDate" -> Comparator.comparing(Issue::getCreatedAt);
@@ -118,12 +119,13 @@ public class EmployeeService {
         };
         return order.equalsIgnoreCase("asc") ? comparator : comparator.reversed();
     }
+
     public List<Issue> getIssuesFromEmployee(Long id, String orderBy, String order, Integer page) {
         Employee employee = employeeDao.find(id);
-        if(employee == null){
+        if (employee == null) {
             throw new IllegalArgumentException("Employee with ID " + id + " does not exist.");
         }
-        if(employee.getRole().equals(Role.MANAGER)){
+        if (employee.getRole().equals(Role.MANAGER)) {
             return issueDao.findIssuesAssignedByManager(employee)
                     .stream()
                     .sorted(getComparator(orderBy, order))
@@ -139,10 +141,10 @@ public class EmployeeService {
 
     public List<Issue> getIssuesFromEmployeeByStatus(Long id, String status, String orderBy, String order, Integer page) {
         Employee employee = employeeDao.find(id);
-        if(employee == null){
+        if (employee == null) {
             throw new IllegalArgumentException("Employee with ID " + id + " does not exist.");
         }
-        if(employee.getRole().equals(Role.MANAGER)){
+        if (employee.getRole().equals(Role.MANAGER)) {
             return issueDao.findIssuesAssignedByManager(employee)
                     .stream()
                     .filter(i -> i.getCurrentStatus().getName().equals(status))

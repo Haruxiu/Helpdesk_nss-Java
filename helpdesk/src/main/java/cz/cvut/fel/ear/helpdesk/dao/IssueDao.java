@@ -8,7 +8,6 @@ import jakarta.persistence.TypedQuery;
 import org.springframework.data.util.Pair;
 import org.springframework.stereotype.Repository;
 
-import java.util.Collection;
 import java.util.List;
 
 @Repository
@@ -22,6 +21,7 @@ public class IssueDao extends BaseDao<Issue> {
 
     /**
      * Find all issues assigned to employee
+     *
      * @param employee employee
      * @return list of issues
      */
@@ -33,8 +33,10 @@ public class IssueDao extends BaseDao<Issue> {
         query.setParameter("employee", employee);
         return query.getResultList();
     }
+
     /**
      * Find issues assigned by manager
+     *
      * @param employee manager
      * @return list of issues
      */
@@ -46,18 +48,20 @@ public class IssueDao extends BaseDao<Issue> {
                 .setParameter("employee", employee)
                 .getResultList();
     }
+
     /**
      * Check ordering criteria before insert into query
+     *
      * @param orderBy orderby criteria
-     * @param order ascending or descending
+     * @param order   ascending or descending
      * @return Pair of order by and order
      */
-    private Pair<String, String> checkOrderCriteria(String orderBy, String order){
+    private Pair<String, String> checkOrderCriteria(String orderBy, String order) {
 
-        if(!orderBy.equals("createdAt") && !orderBy.equals("deadline") && !orderBy.equals("priority")){
+        if (!orderBy.equals("createdAt") && !orderBy.equals("deadline") && !orderBy.equals("priority")) {
             throw new IllegalArgumentException("Invalid orderBy parameter");
         }
-        if(orderBy.equals("createdAt")){
+        if (orderBy.equals("createdAt")) {
             orderBy = "created_at";
         }
         order = order.equalsIgnoreCase("asc") ? "asc" : "desc";
@@ -66,46 +70,48 @@ public class IssueDao extends BaseDao<Issue> {
 
     /**
      * Get issues by customer
-     * @param id customer id
+     *
+     * @param id      customer id
      * @param orderBy order by issue criteria
-     * @param order order ascending or descending
-     * @param page page number
-     * @param size size of each page
+     * @param order   order ascending or descending
+     * @param page    page number
+     * @param size    size of each page
      * @return list of issues
      */
-    public List<Issue> getIssuesByCustomer(Long id, String orderBy, String order, Integer page, int size){
+    public List<Issue> getIssuesByCustomer(Long id, String orderBy, String order, Integer page, int size) {
         Pair<String, String> orderCriteria = checkOrderCriteria(orderBy, order);
         return entityManager.createQuery(
-                "SELECT i FROM Issue i WHERE i.customer.id = :id ORDER BY i." + orderCriteria.getFirst() + " " + orderCriteria.getSecond(),
-                Issue.class
-        )
-        .setParameter("id", id)
-        .setFirstResult(page * size)
-        .setMaxResults(size)
-        .getResultList();
+                        "SELECT i FROM Issue i WHERE i.customer.id = :id ORDER BY i." + orderCriteria.getFirst() + " " + orderCriteria.getSecond(),
+                        Issue.class
+                )
+                .setParameter("id", id)
+                .setFirstResult(page * size)
+                .setMaxResults(size)
+                .getResultList();
     }
 
     /**
      * Get issues by customer and status
-     * @param id customer id
-     * @param status issue status
+     *
+     * @param id      customer id
+     * @param status  issue status
      * @param orderBy order by issue criteria
-     * @param order order ascending or descending
-     * @param page page number
-     * @param size size of each page
+     * @param order   order ascending or descending
+     * @param page    page number
+     * @param size    size of each page
      * @return list of issues
      */
-    public List<Issue> getIssuesByCustomerAndStatus(Long id, String status, String orderBy, String order, Integer page, int size){
+    public List<Issue> getIssuesByCustomerAndStatus(Long id, String status, String orderBy, String order, Integer page, int size) {
         Pair<String, String> orderCriteria = checkOrderCriteria(orderBy, order);
         return entityManager.createQuery(
-                "SELECT i FROM Issue i WHERE i.customer.id = :id AND i.currentStatus.name = :status ORDER BY i." + orderCriteria.getFirst() + " " + orderCriteria.getSecond(),
-                Issue.class
-        )
-        .setParameter("id", id)
-        .setParameter("status", status)
-        .setFirstResult(page * size)
-        .setMaxResults(size)
-        .getResultList();
+                        "SELECT i FROM Issue i WHERE i.customer.id = :id AND i.currentStatus.name = :status ORDER BY i." + orderCriteria.getFirst() + " " + orderCriteria.getSecond(),
+                        Issue.class
+                )
+                .setParameter("id", id)
+                .setParameter("status", status)
+                .setFirstResult(page * size)
+                .setMaxResults(size)
+                .getResultList();
     }
 
 

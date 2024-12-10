@@ -16,6 +16,7 @@ public abstract class BaseDao<T> implements GenericDao<T> {
     protected BaseDao(Class<T> type) {
         this.type = type;
     }
+
     @Override
     public T find(Long id) {
         Objects.requireNonNull(id);
@@ -71,7 +72,7 @@ public abstract class BaseDao<T> implements GenericDao<T> {
         Objects.requireNonNull(entity);
         try {
             T toRemove = em.merge(entity);
-            if(toRemove == null){
+            if (toRemove == null) {
                 throw new NotFoundException("Cannot remove entity that does not exist");
             }
             em.remove(entity);

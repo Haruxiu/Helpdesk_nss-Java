@@ -27,7 +27,7 @@ public class AuthenticationSuccess implements AuthenticationSuccessHandler, Logo
                                         Authentication authentication) throws IOException {
         final String username = getUsername(authentication);
         if (LOG.isLoggable(Level.FINEST)) {
-            LOG.log(Level.FINEST,"Successfully authenticated user {}", username);
+            LOG.log(Level.FINEST, "Successfully authenticated user {}", username);
         }
         final LoginStatus loginStatus = new LoginStatus(true, authentication.isAuthenticated(), username, null);
         mapper.writeValue(httpServletResponse.getOutputStream(), loginStatus);
@@ -44,7 +44,7 @@ public class AuthenticationSuccess implements AuthenticationSuccessHandler, Logo
     public void onLogoutSuccess(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse,
                                 Authentication authentication) throws IOException {
         if (LOG.isLoggable(Level.FINEST)) {
-            LOG.log(Level.FINEST,"Successfully logout user {}", getUsername(authentication));
+            LOG.log(Level.FINEST, "Successfully logout user {}", getUsername(authentication));
         }
         final LoginStatus loginStatus = new LoginStatus(false, true, null, null);
         mapper.writeValue(httpServletResponse.getOutputStream(), loginStatus);

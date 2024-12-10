@@ -5,9 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 
 @Getter
 @Setter
@@ -42,16 +40,19 @@ public class Employee extends User {
     @OneToMany(mappedBy = "assignToEmployee")
     private List<IssueAssignment> issueAssignmentsAssignedToEmployee = new ArrayList<>();
 
-    public void addAssignmentAssignByManager(IssueAssignment ia){
+    public void addAssignmentAssignByManager(IssueAssignment ia) {
         issueAssignmentsAssignedToEmployee.add(ia);
     }
-    public void removeAssignmentAssignByManager(IssueAssignment ia){
+
+    public void removeAssignmentAssignByManager(IssueAssignment ia) {
         issueAssignmentsAssignedByManager.remove(ia);
     }
-    public void removeAssignmentAssignToEmployee(IssueAssignment ia){
+
+    public void removeAssignmentAssignToEmployee(IssueAssignment ia) {
         issueAssignmentsAssignedToEmployee.remove(ia);
     }
-    public void addAssignmentAssignToEmployee(IssueAssignment ia){
+
+    public void addAssignmentAssignToEmployee(IssueAssignment ia) {
         issueAssignmentsAssignedToEmployee.add(ia);
     }
 

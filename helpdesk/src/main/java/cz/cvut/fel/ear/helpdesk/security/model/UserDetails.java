@@ -25,6 +25,7 @@ public class UserDetails implements org.springframework.security.core.userdetail
         this.authorities = new HashSet<>();
         this.authorities.addAll(authorities);
     }
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return Collections.unmodifiableCollection(authorities);

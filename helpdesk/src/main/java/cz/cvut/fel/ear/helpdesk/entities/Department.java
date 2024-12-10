@@ -5,9 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 
 @Getter
 @Setter
@@ -28,7 +26,7 @@ public class Department {
     @OneToMany(mappedBy = "department", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
     private List<Employee> employees = new ArrayList<>();
 
-    public void addEmployee(Employee emp){
+    public void addEmployee(Employee emp) {
         employees.add(emp);
     }
 }

@@ -31,5 +31,4 @@ public class Reaction extends Response {
     private Issue issue;
 
 
-
 }

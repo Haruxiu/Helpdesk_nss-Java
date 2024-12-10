@@ -2,7 +2,6 @@ package cz.cvut.fel.ear.helpdesk.service.security;
 
 import cz.cvut.fel.ear.helpdesk.dao.CustomerDao;
 import cz.cvut.fel.ear.helpdesk.entities.Customer;
-import cz.cvut.fel.ear.helpdesk.entities.User;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import cz.cvut.fel.ear.helpdesk.security.model.UserDetails;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +17,7 @@ public class CustomerDetailsService implements UserDetailsService {
     public CustomerDetailsService(CustomerDao customerDao) {
         this.customerDao = customerDao;
     }
+
     @Override
     public UserDetails loadUserByUsername(String username) throws NotFoundException {
         final Customer customer = customerDao.findByUsername(username);

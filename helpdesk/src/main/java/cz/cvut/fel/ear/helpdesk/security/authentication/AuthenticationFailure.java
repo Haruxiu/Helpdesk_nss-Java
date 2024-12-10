@@ -13,19 +13,19 @@ import java.io.IOException;
 
 public class AuthenticationFailure implements AuthenticationFailureHandler {
 
-        private static final Logger LOG = LoggerFactory.getLogger(AuthenticationFailure.class);
+    private static final Logger LOG = LoggerFactory.getLogger(AuthenticationFailure.class);
 
-        private final ObjectMapper mapper;
+    private final ObjectMapper mapper;
 
-        public AuthenticationFailure(ObjectMapper mapper) {
-            this.mapper = mapper;
-        }
+    public AuthenticationFailure(ObjectMapper mapper) {
+        this.mapper = mapper;
+    }
 
-        @Override
-        public void onAuthenticationFailure(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse,
-                                            AuthenticationException e) throws IOException {
-            LOG.debug("Login failed for user {}.", httpServletRequest.getParameter("username"));
-            final LoginStatus status = new LoginStatus(false, false, null, e.getMessage());
-            mapper.writeValue(httpServletResponse.getOutputStream(), status);
-        }
+    @Override
+    public void onAuthenticationFailure(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse,
+                                        AuthenticationException e) throws IOException {
+        LOG.debug("Login failed for user {}.", httpServletRequest.getParameter("username"));
+        final LoginStatus status = new LoginStatus(false, false, null, e.getMessage());
+        mapper.writeValue(httpServletResponse.getOutputStream(), status);
+    }
 }

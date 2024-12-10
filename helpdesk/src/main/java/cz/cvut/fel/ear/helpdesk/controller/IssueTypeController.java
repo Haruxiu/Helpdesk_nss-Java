@@ -23,22 +23,22 @@ public class IssueTypeController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<IssueType> createIssueType(@RequestBody IssueTypeRequest issueTypeRequest){
+    public ResponseEntity<IssueType> createIssueType(@RequestBody IssueTypeRequest issueTypeRequest) {
         // use dto for param instead of entity
         IssueType issueType = issueTypeService.createIssueType(issueTypeRequest);
         return ResponseEntity.ok(issueType);
     }
+
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<IssueType> updateIssueType(@PathVariable Long id, @RequestBody IssueTypeRequest issueTypeRequest){
+    public ResponseEntity<IssueType> updateIssueType(@PathVariable Long id, @RequestBody IssueTypeRequest issueTypeRequest) {
         IssueType issueType = issueTypeService.updateIssueType(id, issueTypeRequest);
         return ResponseEntity.ok(issueType);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteIssueType(@PathVariable Long id){
+    public void deleteIssueType(@PathVariable Long id) {
         issueTypeService.deleteIssueType(id);
     }
-
 
 
 }

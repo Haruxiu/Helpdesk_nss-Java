@@ -5,9 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 
 @Getter
 @Setter
@@ -25,13 +23,15 @@ public class IssueType {
     @OneToMany(mappedBy = "issueType", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Status> statuses = new ArrayList<>();
 
-    public void addStatus(Status status){
+    public void addStatus(Status status) {
         statuses.add(status);
     }
-    public void removeStatus(Status status){
+
+    public void removeStatus(Status status) {
         statuses.remove(status);
     }
-    public boolean existStatus (Status status){
+
+    public boolean existStatus(Status status) {
         for (Status value : statuses) {
             if (value.getId().equals(status.getId())) {
                 return true;

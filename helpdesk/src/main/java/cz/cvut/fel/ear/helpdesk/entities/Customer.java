@@ -5,9 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 
 @Getter
 @Setter
@@ -36,22 +34,27 @@ public class Customer extends User {
     @OneToMany(mappedBy = "customer")
     private List<Reaction> reactions = new ArrayList<>();
 
-    public void addReaction(Reaction r){
+    public void addReaction(Reaction r) {
         reactions.add(r);
     }
-    public void addComment(Comment c){
+
+    public void addComment(Comment c) {
         comments.add(c);
     }
-    public void removeComment(Comment c){
+
+    public void removeComment(Comment c) {
         comments.remove(c);
     }
-    public void removeReaction(Reaction r){
+
+    public void removeReaction(Reaction r) {
         reactions.remove(r);
     }
-    public void addIssue(Issue i){
+
+    public void addIssue(Issue i) {
         issues.add(i);
     }
-    public void removeIssue(Issue i){
+
+    public void removeIssue(Issue i) {
         issues.remove(i);
     }
 

@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -17,9 +16,9 @@ public class IssueService {
 
     private final IssueDao issueDao;
     private final IssueAssignmentService issueAssignmentService;
+
     @Autowired
-    public IssueService(IssueDao issueDao, IssueAssignmentService issueAssignmentService)
-    {
+    public IssueService(IssueDao issueDao, IssueAssignmentService issueAssignmentService) {
         this.issueDao = issueDao;
         this.issueAssignmentService = issueAssignmentService;
     }
@@ -41,7 +40,7 @@ public class IssueService {
     @Transactional
     public void deleteIssue(Long id) {
         Issue issue = issueDao.find(id);
-        if(issue != null){
+        if (issue != null) {
             issueDao.remove(issue);
         }
     }
@@ -60,14 +59,16 @@ public class IssueService {
         issue.setDeadline(newDeadline);
         issueDao.update(issue);
     }
+
     @Transactional
-    public void assignIssueToEmployee(Long issueId, Employee manager, Employee employee){
+    public void assignIssueToEmployee(Long issueId, Employee manager, Employee employee) {
         Issue issue = issueDao.find(issueId);
         IssueAssignment ia = issueAssignmentService.createIssueAssignment(issue, manager, employee);
         employee.addAssignmentAssignToEmployee(ia);
     }
+
     @Transactional
-    public void assignIssueToDepartment(Long issueId, Employee manager, Department department){
+    public void assignIssueToDepartment(Long issueId, Employee manager, Department department) {
         Issue issue = issueDao.find(issueId);
         department.getEmployees().forEach(employee -> {
             IssueAssignment ia = issueAssignmentService.createIssueAssignment(issue, manager, employee);
@@ -88,6 +89,7 @@ public class IssueService {
 
     /**
      * Get all employees assigned to issue
+     *
      * @param id ID of issue
      * @return List of employees
      */
@@ -103,6 +105,7 @@ public class IssueService {
 
     /**
      * Get all issue updates from issue through issue assignments sorted by date of update
+     *
      * @param id ID of issue
      * @return List of issue updates
      */

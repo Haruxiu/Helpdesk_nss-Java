@@ -6,9 +6,7 @@ import lombok.Setter;
 
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 
 @Entity
 @NamedQueries({
@@ -60,19 +58,27 @@ public class Issue {
     private List<IssueAssignment> issueAssignments = new ArrayList<>();
 
 
-    public void addComment(Comment c){
+    public void addComment(Comment c) {
         comments.add(c);
     }
-    public void removeComment(Comment c){
+
+    public void removeComment(Comment c) {
         comments.remove(c);
     }
-    public void addReaction(Reaction r){
+
+    public void addReaction(Reaction r) {
         reactions.add(r);
     }
-    public void removeReaction(Reaction r){
+
+    public void removeReaction(Reaction r) {
         reactions.remove(r);
     }
-    public void addIssueAssignment(IssueAssignment ia){issueAssignments.add(ia);}
-    public void removeIssueAssignment(IssueAssignment ia){issueAssignments.remove(ia);
+
+    public void addIssueAssignment(IssueAssignment ia) {
+        issueAssignments.add(ia);
+    }
+
+    public void removeIssueAssignment(IssueAssignment ia) {
+        issueAssignments.remove(ia);
     }
 }

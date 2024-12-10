@@ -9,7 +9,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
-import java.util.List;
 import java.util.Objects;
 
 @Service
@@ -21,11 +20,13 @@ public class ReactionService {
     public ReactionService(ReactionDao reactionDao) {
         this.reactionDao = reactionDao;
     }
+
     public Reaction findById(Long id) {
         return reactionDao.find(id);
     }
+
     @Transactional
-    public Reaction createReaction(Customer customer, Issue issue, String emoji, Boolean isPositive){
+    public Reaction createReaction(Customer customer, Issue issue, String emoji, Boolean isPositive) {
         Objects.requireNonNull(issue);
         Objects.requireNonNull(customer);
         final Reaction reaction = new Reaction();

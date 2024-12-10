@@ -14,12 +14,14 @@ public class StatusService {
     public StatusService(StatusDao statusDao) {
         this.statusDao = statusDao;
     }
+
     @Transactional
     public Status createStatus(Status status) {
         Objects.requireNonNull(status);
         statusDao.persist(status);
         return status;
     }
+
     @Transactional
     public Status updateStatus(Status status) {
         Objects.requireNonNull(status);
@@ -29,7 +31,7 @@ public class StatusService {
     @Transactional
     public void deleteStatus(Long id) {
         Status status = statusDao.find(id);
-        if(status == null) {
+        if (status == null) {
             throw new IllegalArgumentException("Status with id " + id + " not found");
         }
         statusDao.remove(status);

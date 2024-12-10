@@ -18,17 +18,17 @@ public class StatusController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
-    public void createStatus(@RequestBody Status status){
+    public void createStatus(@RequestBody Status status) {
         statusService.createStatus(status);
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public void updateStatus(@PathVariable Long id, @RequestBody Status status){
+    public void updateStatus(@PathVariable Long id, @RequestBody Status status) {
         statusService.updateStatus(status);
     }
 
     @DeleteMapping(value = "/{id}")
-    public void deleteStatus(@PathVariable Long id){
+    public void deleteStatus(@PathVariable Long id) {
         statusService.deleteStatus(id);
     }
 }
