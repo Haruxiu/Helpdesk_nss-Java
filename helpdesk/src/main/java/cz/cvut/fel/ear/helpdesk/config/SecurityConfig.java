@@ -2,13 +2,17 @@ package cz.cvut.fel.ear.helpdesk.config;
 
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import cz.cvut.fel.ear.helpdesk.security.DefaultAuthenticationProvider;
 import cz.cvut.fel.ear.helpdesk.security.authentication.AuthenticationFailure;
 import cz.cvut.fel.ear.helpdesk.security.authentication.AuthenticationSuccess;
+import org.hibernate.event.internal.DefaultAutoFlushEventListener;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -29,13 +33,11 @@ import java.util.List;
 public class SecurityConfig {
 
     private final ObjectMapper objectMapper;
+    private final DefaultAuthenticationProvider defaultAuthenticationProvider;
 
-    // Uncomment this to use a custom authentication provider
-//    @Autowired
-//    private AuthenticationProvider authenticationProvider;
-
-    public SecurityConfig(ObjectMapper objectMapper) {
+    public SecurityConfig(ObjectMapper objectMapper, DefaultAuthenticationProvider defaultAuthenticationProvider) {
         this.objectMapper = objectMapper;
+        this.defaultAuthenticationProvider = defaultAuthenticationProvider;
     }
 
     @Bean
@@ -43,8 +45,7 @@ public class SecurityConfig {
         final AuthenticationSuccess authSuccess = authenticationSuccess();
         // Allow through everything, it will be dealt with using security annotations on methods
         http.authorizeHttpRequests((auth) -> auth.anyRequest().permitAll())
-                // Uncomment this to use a custom authentication provider
-//            .authenticationProvider(authenticationProvider)
+                .authenticationProvider(defaultAuthenticationProvider)
                 // Return 401 by default when attempting to access a secured endpoint
                 .exceptionHandling(ehc -> ehc.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 // Disable CSRF for simplicity

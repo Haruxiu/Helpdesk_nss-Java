@@ -14,6 +14,8 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.OffsetDateTime;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -43,8 +45,16 @@ public class IssueUpdateTest {
         em.persist(issueAssignment);
         Status status = Generator.generateStatus();
         issue.getIssueType().addStatus(status);
+        em.persist(status);
 
-        IssueUpdate issueUpdate = sut.createIssueUpdate(issueAssignment, "Name", "desc", 3, status);
+        IssueUpdate issueUpdate = new IssueUpdate();
+        issueUpdate.setIssueAssignment(issueAssignment);
+        issueUpdate.setStatus(status);
+        issueUpdate.setName("Name");
+        issueUpdate.setDescription("desc");
+        issueUpdate.setTimeSpent(3);
+
+        sut.createIssueUpdate(issueUpdate);
 
         assertNotNull(issueUpdate.getId());
         assertEquals(issueAssignment.getIssueUpdates().get(0).getId(), issueUpdate.getId());

@@ -63,16 +63,24 @@ public class IssueService {
     @Transactional
     public void assignIssueToEmployee(Long issueId, Employee manager, Employee employee) {
         Issue issue = issueDao.find(issueId);
-        IssueAssignment ia = issueAssignmentService.createIssueAssignment(issue, manager, employee);
+        IssueAssignment ia = new IssueAssignment();
+        ia.setIssue(issue);
+        ia.setAssignByManager(manager);
+        ia.setAssignToEmployee(employee);
         employee.addAssignmentAssignToEmployee(ia);
+        issueAssignmentService.createIssueAssignment(ia);
     }
 
     @Transactional
     public void assignIssueToDepartment(Long issueId, Employee manager, Department department) {
         Issue issue = issueDao.find(issueId);
+        IssueAssignment ia = new IssueAssignment();
+        ia.setIssue(issue);
+        ia.setAssignByManager(manager);
         department.getEmployees().forEach(employee -> {
-            IssueAssignment ia = issueAssignmentService.createIssueAssignment(issue, manager, employee);
+            ia.setAssignToEmployee(employee);
             employee.addAssignmentAssignToEmployee(ia);
+            issueAssignmentService.createIssueAssignment(ia);
         });
     }
 

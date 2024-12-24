@@ -26,6 +26,7 @@ public class Employee extends User {
 //    private User user;
 
     @Column(name = "role", nullable = false, length = 50)
+    @Enumerated(EnumType.STRING)
     private Role role;
 
     @Column(name = "year_of_experience")

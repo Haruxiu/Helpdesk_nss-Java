@@ -1,6 +1,8 @@
 package cz.cvut.fel.ear.helpdesk.security;
 
 import cz.cvut.fel.ear.helpdesk.security.model.UserDetails;
+import cz.cvut.fel.ear.helpdesk.service.security.CustomerDetailsService;
+import cz.cvut.fel.ear.helpdesk.service.security.EmployeeDetailsService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +14,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.context.SecurityContextImpl;
-import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -20,15 +22,18 @@ import org.springframework.stereotype.Service;
 public class DefaultAuthenticationProvider implements AuthenticationProvider {
     private static final Logger LOG = LoggerFactory.getLogger(DefaultAuthenticationProvider.class);
 
-    private final UserDetailsService userDetailsService;
+    private final CustomerDetailsService customerDetailsService;
+    private final EmployeeDetailsService employeeDetailsService;
 
     private final PasswordEncoder passwordEncoder;
 
     @Autowired
-    public DefaultAuthenticationProvider(UserDetailsService userDetailsService, PasswordEncoder passwordEncoder) {
-        this.userDetailsService = userDetailsService;
+    public DefaultAuthenticationProvider(CustomerDetailsService customerDetailsService, EmployeeDetailsService employeeDetailsService, PasswordEncoder passwordEncoder) {
+        this.customerDetailsService = customerDetailsService;
+        this.employeeDetailsService = employeeDetailsService;
         this.passwordEncoder = passwordEncoder;
     }
+
 
     @Override
     public Authentication authenticate(Authentication authentication) throws AuthenticationException {
@@ -36,8 +41,13 @@ public class DefaultAuthenticationProvider implements AuthenticationProvider {
         if (LOG.isDebugEnabled()) {
             LOG.debug("Authenticating user {}", username);
         }
+        UserDetails userDetails;
+        try {
+            userDetails = customerDetailsService.loadUserByUsername(username);
+        } catch (UsernameNotFoundException e) {
+            userDetails = employeeDetailsService.loadUserByUsername(username);
+        }
 
-        final UserDetails userDetails = (UserDetails) userDetailsService.loadUserByUsername(username);
         final String password = (String) authentication.getCredentials();
         if (!passwordEncoder.matches(password, userDetails.getPassword())) {
             throw new BadCredentialsException("Provided credentials don't match.");

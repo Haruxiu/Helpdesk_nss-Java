@@ -38,9 +38,14 @@ public class EmployeeServiceTest {
         Department department = Generator.generateDepartment();
         Employee manager = Generator.generateEmployee(Role.MANAGER, department);
         Employee employee = Generator.generateEmployee(Role.EMPLOYEE, department);
-
-        IssueAssignment issueAssignment = issueAssignmentService.createIssueAssignment(issue, manager, employee);
-
+        em.persist(manager);
+        em.persist(employee);
+        em.persist(department);
+        IssueAssignment issueAssignment = new IssueAssignment();
+        issueAssignment.setAssignByManager(manager);
+        issueAssignment.setAssignToEmployee(employee);
+        issueAssignment.setIssue(issue);
+        issueAssignmentService.createIssueAssignment(issueAssignment);
         sut.removeIssueAssignmentFromEmployee(employee.getId(), issue.getId());
 
         assertTrue(employee.getIssueAssignmentsAssignedToEmployee().isEmpty());
