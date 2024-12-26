@@ -9,7 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/issueAssignments")
+@RequestMapping("/api/v1/issueAssignments")
 public class IssueAssignmentController {
     private IssueAssignmentService issueAssignmentService;
 

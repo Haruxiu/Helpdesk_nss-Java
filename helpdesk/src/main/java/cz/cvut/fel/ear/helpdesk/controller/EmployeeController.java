@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.logging.Logger;
 
 
-@RequestMapping("/rest/employees")
+@RequestMapping("/api/v1/employees")
 @RestController
 public class EmployeeController {
     private static final Logger logger = Logger.getLogger(EmployeeController.class.getName());

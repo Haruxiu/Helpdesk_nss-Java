@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.logging.Logger;
 
 @RestController
-@RequestMapping("/issues")
+@RequestMapping("/api/v1/issues")
 public class IssueController {
     private static Logger LOG = Logger.getLogger(IssueController.class.getName());
     private IssueService issueService;

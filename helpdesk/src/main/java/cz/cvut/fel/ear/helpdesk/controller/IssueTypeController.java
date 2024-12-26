@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.logging.Logger;
 
 @RestController
-@RequestMapping("/issueTypes")
+@RequestMapping("/api/v1/issueTypes")
 public class IssueTypeController {
     private static Logger LOG = Logger.getLogger(IssueController.class.getName());
     private IssueTypeService issueTypeService;

@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/issueUpdates")
+@RequestMapping("/api/v1/issueUpdates")
 public class IssueUpdateController {
     IssueUpdateService issueUpdateService;
 

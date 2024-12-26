@@ -5,14 +5,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import cz.cvut.fel.ear.helpdesk.security.DefaultAuthenticationProvider;
 import cz.cvut.fel.ear.helpdesk.security.authentication.AuthenticationFailure;
 import cz.cvut.fel.ear.helpdesk.security.authentication.AuthenticationSuccess;
-import org.hibernate.event.internal.DefaultAutoFlushEventListener;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -44,7 +42,10 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         final AuthenticationSuccess authSuccess = authenticationSuccess();
         // Allow through everything, it will be dealt with using security annotations on methods
-        http.authorizeHttpRequests((auth) -> auth.anyRequest().permitAll())
+        http.authorizeHttpRequests((auth) -> {
+            auth.requestMatchers("/api/v1/test").permitAll();
+            auth.anyRequest().authenticated();
+        })
                 .authenticationProvider(defaultAuthenticationProvider)
                 // Return 401 by default when attempting to access a secured endpoint
                 .exceptionHandling(ehc -> ehc.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
@@ -55,8 +56,10 @@ public class SecurityConfig {
                 .headers(customizer -> customizer.frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin))
                 // Use custom success and failure handlers (return JSON for React frontend)
                 .formLogin(fl -> fl.successHandler(authSuccess)
-                        .failureHandler(authenticationFailureHandler()))
-                .logout(lgt -> lgt.logoutSuccessHandler(authSuccess));
+                        .failureHandler(authenticationFailureHandler())
+                        .permitAll()
+                )
+                .logout(lgt -> lgt.logoutSuccessHandler(authSuccess).permitAll());
         return http.build();
     }
 
@@ -74,10 +77,10 @@ public class SecurityConfig {
         // This behavior can be restricted later.
         CorsConfiguration configuration = new CorsConfiguration();
         // AllowCredentials requires a particular origin configured, * is rejected by the browser
-//        configuration.setAllowCredentials(true);
+        configuration.setAllowCredentials(true);
 //        configuration.setAllowedOrigins(List.of("http://localhost:3000"));
-        configuration.setAllowedOrigins(List.of("*"));
-        configuration.setAllowedMethods(List.of("*"));
+//        configuration.setAllowedOrigins(List.of("*"));
+//        configuration.setAllowedMethods(List.of("*"));
         configuration.addExposedHeader(HttpHeaders.LOCATION);
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);

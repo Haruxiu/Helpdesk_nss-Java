@@ -1,8 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.security;
 
 import cz.cvut.fel.ear.helpdesk.security.model.UserDetails;
-import cz.cvut.fel.ear.helpdesk.service.security.CustomerDetailsService;
-import cz.cvut.fel.ear.helpdesk.service.security.EmployeeDetailsService;
+import cz.cvut.fel.ear.helpdesk.service.security.UserDetailsService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,18 +21,14 @@ import org.springframework.stereotype.Service;
 public class DefaultAuthenticationProvider implements AuthenticationProvider {
     private static final Logger LOG = LoggerFactory.getLogger(DefaultAuthenticationProvider.class);
 
-    private final CustomerDetailsService customerDetailsService;
-    private final EmployeeDetailsService employeeDetailsService;
-
+    private final UserDetailsService userDetailsService;
     private final PasswordEncoder passwordEncoder;
 
     @Autowired
-    public DefaultAuthenticationProvider(CustomerDetailsService customerDetailsService, EmployeeDetailsService employeeDetailsService, PasswordEncoder passwordEncoder) {
-        this.customerDetailsService = customerDetailsService;
-        this.employeeDetailsService = employeeDetailsService;
+    public DefaultAuthenticationProvider(UserDetailsService userDetailsService, PasswordEncoder passwordEncoder) {
+        this.userDetailsService = userDetailsService;
         this.passwordEncoder = passwordEncoder;
     }
-
 
     @Override
     public Authentication authenticate(Authentication authentication) throws AuthenticationException {
@@ -43,9 +38,9 @@ public class DefaultAuthenticationProvider implements AuthenticationProvider {
         }
         UserDetails userDetails;
         try {
-            userDetails = customerDetailsService.loadUserByUsername(username);
+            userDetails = userDetailsService.loadUserByUsername(username);
         } catch (UsernameNotFoundException e) {
-            userDetails = employeeDetailsService.loadUserByUsername(username);
+            throw new BadCredentialsException("User not found.");
         }
 
         final String password = (String) authentication.getCredentials();
