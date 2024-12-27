@@ -22,12 +22,12 @@ public class EmployeeDao extends BaseDao<Employee> {
     }
 
     public Optional<Employee> findByUsername(String username) {
-        try{
+        try {
             Employee employee = em.createNamedQuery("Employee.findByUsername", Employee.class)
                     .setParameter("username", username)
                     .getSingleResult();
             return Optional.of(employee);
-        }catch(NoResultException e){
+        } catch (NoResultException e) {
             return Optional.empty();
         }
     }

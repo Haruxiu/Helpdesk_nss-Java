@@ -1,7 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.entities;
 
 public enum Role {
-    MANAGER("ROLE_MANAGER"), EMPLOYEE("ROLE_EMPLOYEE");
+    MANAGER("ROLE_MANAGER"), EMPLOYEE("ROLE_NORMAL_EMPLOYEE");
     private final String name;
 
     Role(String name) {

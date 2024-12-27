@@ -10,7 +10,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -21,8 +20,6 @@ import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-
-import java.util.List;
 
 @Configuration
 @EnableWebSecurity     // Allows Spring Security
@@ -43,9 +40,9 @@ public class SecurityConfig {
         final AuthenticationSuccess authSuccess = authenticationSuccess();
         // Allow through everything, it will be dealt with using security annotations on methods
         http.authorizeHttpRequests((auth) -> {
-            auth.requestMatchers("/api/v1/test").permitAll();
-            auth.anyRequest().authenticated();
-        })
+                    auth.requestMatchers("/api/v1/test").permitAll();
+                    auth.anyRequest().authenticated();
+                })
                 .authenticationProvider(defaultAuthenticationProvider)
                 // Return 401 by default when attempting to access a secured endpoint
                 .exceptionHandling(ehc -> ehc.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))

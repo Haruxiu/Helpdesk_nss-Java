@@ -1,7 +1,12 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
+import cz.cvut.fel.ear.helpdesk.dao.CustomerDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
+import cz.cvut.fel.ear.helpdesk.dao.IssueTypeDao;
+import cz.cvut.fel.ear.helpdesk.dto.CreateIssueRequest;
+import cz.cvut.fel.ear.helpdesk.dto.UpdateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.entities.*;
+import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,15 +21,28 @@ public class IssueService {
 
     private final IssueDao issueDao;
     private final IssueAssignmentService issueAssignmentService;
+    private final CustomerDao customerDao;
+    private final IssueTypeDao issueTypeDao;
 
     @Autowired
-    public IssueService(IssueDao issueDao, IssueAssignmentService issueAssignmentService) {
+    public IssueService(IssueDao issueDao, IssueAssignmentService issueAssignmentService, CustomerDao customerDao) {
+
         this.issueDao = issueDao;
         this.issueAssignmentService = issueAssignmentService;
+        this.customerDao = customerDao;
     }
 
     @Transactional
-    public void createIssue(Issue issue) {
+    public void createIssue(CreateIssueRequest request, Long customerId) {
+        Issue issue = new Issue();
+        Customer customer = customerDao.find(customerId);
+        if (customer == null) {
+            throw new NotFoundException("Customer with ID " + customerId + " does not exist.");
+        }
+        issue.setCustomer(customer);
+        issue.setCreatedAt(OffsetDateTime.now());
+        issue.setName(request.getName());
+        issue.setDescription(request.getDescription());
         issueDao.persist(issue);
     }
 
@@ -33,8 +51,22 @@ public class IssueService {
     }
 
     @Transactional
-    public Issue updateIssue(Issue issue) {
-        return issueDao.update(issue);
+    public void updateIssue(Long issueId, UpdateIssueRequest request) {
+        Issue issue = issueDao.find(issueId);
+        if (issue == null) {
+            throw new NotFoundException("Issue with ID " + issueId + " does not exist.");
+        }
+        IssueType issueType = issueTypeDao.find(request.getIssueTypeId());
+        if(issueType == null){
+            throw new NotFoundException("IssueType with ID " + request.getIssueTypeId() + " does not exist.");
+        }
+        issue.setName(request.getName());
+        issue.setDescription(request.getDescription());
+        issue.setDeadline(request.getDeadline());
+        issue.setPriority(request.getPriority());
+        issue.setIssueType(issueType);
+        issue.setCurrentStatus(issueType.getStatuses().getFirst());
+        issueDao.update(issue);
     }
 
     @Transactional

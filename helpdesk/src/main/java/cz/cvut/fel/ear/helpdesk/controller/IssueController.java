@@ -1,8 +1,12 @@
 package cz.cvut.fel.ear.helpdesk.controller;
 
+import cz.cvut.fel.ear.helpdesk.dto.CreateIssueRequest;
+import cz.cvut.fel.ear.helpdesk.dto.UpdateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
 import cz.cvut.fel.ear.helpdesk.entities.IssueUpdate;
+import cz.cvut.fel.ear.helpdesk.entities.User;
+import cz.cvut.fel.ear.helpdesk.security.SecurityUtils;
 import cz.cvut.fel.ear.helpdesk.service.IssueService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -24,34 +28,39 @@ public class IssueController {
         this.issueService = issueService;
     }
 
-    @GetMapping("/{id}")
+    @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public Issue getIssue(@PathVariable Long id) {
         return issueService.getIssue(id);
     }
 
-    @GetMapping("/{id}/employeeAssignTo")
+    @GetMapping(value = "/{id}/employeeAssignTo", produces = MediaType.APPLICATION_JSON_VALUE)
     public List<Employee> getAllIssueAssignmentsFromIssue(@PathVariable Long id) {
         return issueService.getEmployeesAssignToIssue(id);
     }
 
-    @GetMapping("/{id}/issueUpdates")
+    @GetMapping(value = "/{id}/issueUpdates", produces = MediaType.APPLICATION_JSON_VALUE)
     public List<IssueUpdate> getAllIssueUpdatesFromIssue(@PathVariable Long id) {
         return issueService.getAllIssueUpdatesFromIssue(id);
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Void> createIssue(@RequestBody Issue issue) {
-        issueService.createIssue(issue);
-        return ResponseEntity.ok().build();
+    @ResponseStatus(HttpStatus.CREATED)
+    public ResponseEntity<String> createIssue(@RequestBody CreateIssueRequest request) {
+        User user = SecurityUtils.getCurrentUser();
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Error: Logged in to create an issue");
+        }
+        if (user instanceof Employee) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Error: Employee cannot create an issue");
+        }
+        issueService.createIssue(request, user.getId());
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void updateIssue(@PathVariable Long id, @RequestBody Issue issue) {
-        if (issue.getId().equals(id)) {
-            throw new IllegalArgumentException("Id in path and in request body do not match");
-        }
-        issueService.updateIssue(issue);
+    public void updateIssue(@PathVariable Long id, @RequestBody UpdateIssueRequest request) {
+        issueService.updateIssue(id, request);
     }
 
     @DeleteMapping("/{id}")

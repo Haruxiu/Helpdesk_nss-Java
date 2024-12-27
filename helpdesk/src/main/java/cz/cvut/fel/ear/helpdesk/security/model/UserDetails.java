@@ -1,8 +1,10 @@
 package cz.cvut.fel.ear.helpdesk.security.model;
 
+import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.entities.User;
 import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
 import java.util.*;
 
@@ -16,6 +18,10 @@ public class UserDetails implements org.springframework.security.core.userdetail
         Objects.requireNonNull(user);
         this.user = user;
         this.authorities = new HashSet<>();
+        authorities.add(new SimpleGrantedAuthority("ROLE_" + user.getClass().getSimpleName().toUpperCase()));
+        if (user instanceof Employee employee) {
+            authorities.add(new SimpleGrantedAuthority(employee.getRole().toString()));
+        }
     }
 
     public UserDetails(User user, Collection<GrantedAuthority> authorities) {
