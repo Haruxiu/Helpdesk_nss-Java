@@ -22,7 +22,7 @@ public class ReactionService {
     }
 
     public Reaction findById(Long id) {
-        return reactionDao.find(id);
+        return reactionDao.find(id).orElse(null);
     }
 
     @Transactional

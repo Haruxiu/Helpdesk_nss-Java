@@ -2,6 +2,7 @@ package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.StatusDao;
 import cz.cvut.fel.ear.helpdesk.entities.Status;
+import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,10 +17,9 @@ public class StatusService {
     }
 
     @Transactional
-    public Status createStatus(Status status) {
+    public void createStatus(Status status) {
         Objects.requireNonNull(status);
         statusDao.persist(status);
-        return status;
     }
 
     @Transactional
@@ -30,10 +30,8 @@ public class StatusService {
 
     @Transactional
     public void deleteStatus(Long id) {
-        Status status = statusDao.find(id);
-        if (status == null) {
-            throw new IllegalArgumentException("Status with id " + id + " not found");
-        }
+        Status status = statusDao.find(id)
+                .orElseThrow(() -> new NotFoundException("Status with id " + id + " not found"));
         statusDao.remove(status);
     }
 }

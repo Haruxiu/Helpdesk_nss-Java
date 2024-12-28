@@ -1,6 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.controller;
 
 import cz.cvut.fel.ear.helpdesk.dto.CreateIssueRequest;
+import cz.cvut.fel.ear.helpdesk.dto.IssueAssignmentRequest;
 import cz.cvut.fel.ear.helpdesk.dto.UpdateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
@@ -21,7 +22,7 @@ import java.util.logging.Logger;
 @RequestMapping("/api/v1/issues")
 public class IssueController {
     private static Logger LOG = Logger.getLogger(IssueController.class.getName());
-    private IssueService issueService;
+    private final IssueService issueService;
 
     @Autowired
     public IssueController(IssueService issueService) {
@@ -38,6 +39,7 @@ public class IssueController {
         return issueService.getEmployeesAssignToIssue(id);
     }
 
+
     @GetMapping(value = "/{id}/issueUpdates", produces = MediaType.APPLICATION_JSON_VALUE)
     public List<IssueUpdate> getAllIssueUpdatesFromIssue(@PathVariable Long id) {
         return issueService.getAllIssueUpdatesFromIssue(id);
@@ -45,14 +47,9 @@ public class IssueController {
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
-    public ResponseEntity<String> createIssue(@RequestBody CreateIssueRequest request) {
+    // todo need authorized user
+    public ResponseEntity<Void> createIssue(@RequestBody CreateIssueRequest request) {
         User user = SecurityUtils.getCurrentUser();
-        if (user == null) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Error: Logged in to create an issue");
-        }
-        if (user instanceof Employee) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Error: Employee cannot create an issue");
-        }
         issueService.createIssue(request, user.getId());
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
@@ -65,7 +62,26 @@ public class IssueController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    // todo need authorized user
     public void deleteIssue(@PathVariable Long id) {
         issueService.deleteIssue(id);
+    }
+
+    @PostMapping(value = "/{id}/issueAssignments", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseStatus(HttpStatus.CREATED)
+    //todo need authorized user
+    public void createIssueAssignment(@PathVariable Long id, @RequestBody IssueAssignmentRequest request) {
+        if (request.getDepartmentId() != null) {
+            issueService.createIssueAssignmentForDepartment(id, request, (Employee) SecurityUtils.getCurrentUser());
+            return;
+        }
+        issueService.createIssueAssignmentForEmployee(id, request, (Employee) SecurityUtils.getCurrentUser());
+    }
+
+    @DeleteMapping("/{id}/issueAssignments/{assignmentId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    //todo need authorized user
+    public void deleteIssueAssignment(@PathVariable Long assignmentId) {
+        issueService.deleteIssueAssignment(assignmentId, (Employee) SecurityUtils.getCurrentUser());
     }
 }

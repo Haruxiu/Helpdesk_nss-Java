@@ -16,6 +16,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import java.util.List;
 import java.util.Random;
 
 @Component
@@ -97,10 +98,12 @@ public class SystemInitializer {
     public void generateEmployee(Role role) {
         if (employeeDao.findByUsername(employeeUsername).isEmpty()) {
             LOG.info("Generating default employee");
-            Department department = departmentDao.find(1L);
-            if (department == null) {
-                department = generateDepartment();
+            List<Department> departments = departmentDao.findAll();
+            if (departments.isEmpty()) {
+                departments.add(generateDepartment());
             }
+            departmentDao.persist(departments.get(0));
+            Department department = departments.get(0);
             Random random = new Random();
             StringBuilder numberString = new StringBuilder();
             for (int i = 0; i < 9; i++) {

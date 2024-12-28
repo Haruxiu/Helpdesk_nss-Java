@@ -24,6 +24,7 @@ public class IssueType {
     private List<Status> statuses = new ArrayList<>();
 
     public void addStatus(Status status) {
+        status.setIssueType(this);
         statuses.add(status);
     }
 

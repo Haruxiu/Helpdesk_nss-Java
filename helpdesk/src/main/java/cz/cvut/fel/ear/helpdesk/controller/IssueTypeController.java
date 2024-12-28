@@ -1,9 +1,9 @@
 package cz.cvut.fel.ear.helpdesk.controller;
 
 import cz.cvut.fel.ear.helpdesk.dto.IssueTypeRequest;
-import cz.cvut.fel.ear.helpdesk.entities.IssueType;
 import cz.cvut.fel.ear.helpdesk.service.IssueTypeService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,16 +23,18 @@ public class IssueTypeController {
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<IssueType> createIssueType(@RequestBody IssueTypeRequest issueTypeRequest) {
+    @ResponseStatus(HttpStatus.CREATED)
+    public ResponseEntity<Void> createIssueType(@RequestBody IssueTypeRequest issueTypeRequest) {
+        LOG.info("Creating issue type");
         // use dto for param instead of entity
-        IssueType issueType = issueTypeService.createIssueType(issueTypeRequest);
-        return ResponseEntity.ok(issueType);
+        issueTypeService.createIssueType(issueTypeRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<IssueType> updateIssueType(@PathVariable Long id, @RequestBody IssueTypeRequest issueTypeRequest) {
-        IssueType issueType = issueTypeService.updateIssueType(id, issueTypeRequest);
-        return ResponseEntity.ok(issueType);
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void updateIssueType(@PathVariable Long id, @RequestBody IssueTypeRequest issueTypeRequest) {
+        issueTypeService.updateIssueType(id, issueTypeRequest);
     }
 
     @DeleteMapping("/{id}")

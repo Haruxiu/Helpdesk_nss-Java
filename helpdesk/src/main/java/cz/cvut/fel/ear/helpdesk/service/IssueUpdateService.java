@@ -19,7 +19,7 @@ public class IssueUpdateService {
     }
 
     @Transactional
-    public IssueUpdate createIssueUpdate(IssueUpdate issueUpdate) {
+    public void createIssueUpdate(IssueUpdate issueUpdate) {
         issueUpdate.setUpdateAt(OffsetDateTime.now());
         // check if status exists in issue type
         if (!issueUpdate.getIssueAssignment().getIssue().getIssueType().existStatus(issueUpdate.getStatus())) {
@@ -30,7 +30,6 @@ public class IssueUpdateService {
         // add update to assignment
         issueUpdate.getIssueAssignment().addIssueUpdate(issueUpdate);
         issueUpdateDao.persist(issueUpdate);
-        return issueUpdate;
     }
 
 }

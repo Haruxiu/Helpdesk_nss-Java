@@ -1,9 +1,10 @@
 package cz.cvut.fel.ear.helpdesk.dao;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface GenericDao<T> {
-    T find(Long id);
+    Optional<T> find(Long id);
 
     List<T> findAll();
 

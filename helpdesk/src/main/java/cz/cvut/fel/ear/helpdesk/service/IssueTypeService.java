@@ -5,11 +5,13 @@ import cz.cvut.fel.ear.helpdesk.dao.StatusDao;
 import cz.cvut.fel.ear.helpdesk.dto.IssueTypeRequest;
 import cz.cvut.fel.ear.helpdesk.entities.IssueType;
 import cz.cvut.fel.ear.helpdesk.entities.Status;
+import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class IssueTypeService {
@@ -22,37 +24,38 @@ public class IssueTypeService {
     }
 
     @Transactional
-    public IssueType createIssueType(IssueTypeRequest issueTypeRequest) {
+    public void createIssueType(IssueTypeRequest issueTypeRequest) {
         // Issue type must have status with 0% and 100%
         IssueType issueType = new IssueType();
         List<Status> statuses = issueTypeRequest.getStatuses();
         if (statuses.stream().noneMatch(status -> status.getProgress().equals(0) || status.getProgress().equals(100))) {
-            throw new IllegalArgumentException("Missing statuses with 0% and 100%");
+            throw new LogicException("Missing statuses with 0% and 100%");
         }
-        statuses.forEach(issueType::addStatus);
+        statuses.forEach(status -> status.setIssueType(issueType));
+        issueType.setStatuses(statuses);
         issueTypeDao.persist(issueType);
-        return issueType;
     }
 
     @Transactional
-    public IssueType updateIssueType(Long id, IssueTypeRequest issueTypeRequest) {
-        IssueType issueType = issueTypeDao.find(id);
-        if (issueType == null) {
-            throw new NotFoundException("Issue type not found");
-        }
-        issueType.setStatuses(issueTypeRequest.getStatuses());
+    public void updateIssueType(Long id, IssueTypeRequest issueTypeRequest) {
+        IssueType issueType = issueTypeDao.find(id)
+                .orElseThrow(() -> new NotFoundException("Issue type with ID " + id + " does not exist."));
+
+        List<Status> statuses = issueTypeRequest.getStatuses();
+        statuses.forEach(status -> status.setIssueType(issueType));
+        issueType.getStatuses().clear();
+        issueType.getStatuses().addAll(statuses);
         issueTypeDao.update(issueType);
-        return issueType;
     }
 
     @Transactional
     public void deleteIssueType(Long id) {
-        IssueType issueType = issueTypeDao.find(id);
-        if (issueType != null) {
-            if (issueType.getIssues().isEmpty()) {
-                issueTypeDao.remove(issueType);
+        Optional<IssueType> issueType = issueTypeDao.find(id);
+        if (issueType.isPresent()) {
+            if (issueType.get().getIssues().isEmpty()) {
+                issueTypeDao.remove(issueType.get());
             } else {
-                throw new IllegalArgumentException("Issue type is still used by some issues");
+                throw new LogicException("Issue type is still used by some issues");
             }
         }
     }

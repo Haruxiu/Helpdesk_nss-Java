@@ -23,7 +23,7 @@ public class CommentService {
     @Transactional
     public Comment createComment(Comment comment) {
         Objects.requireNonNull(comment);
-        if (customerDao.find(comment.getCustomer().getId()) == null) {
+        if (customerDao.find(comment.getCustomer().getId()).isEmpty()) {
             throw new NotFoundException("Customer id:" + comment.getCustomer().getId() + " does not exist");
         }
         comment.getIssue().addComment(comment);
@@ -32,7 +32,8 @@ public class CommentService {
     }
 
     public Comment getComment(Long id) {
-        return commentDao.find(id);
+        return commentDao.find(id)
+                .orElseThrow(() -> new NotFoundException("Comment with ID " + id + " does not exist."));
     }
 
     public List<Comment> getAllComments() {

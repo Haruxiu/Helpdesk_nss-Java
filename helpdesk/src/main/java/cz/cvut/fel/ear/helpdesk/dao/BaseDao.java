@@ -7,6 +7,7 @@ import jakarta.persistence.PersistenceException;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 public abstract class BaseDao<T> implements GenericDao<T> {
     @PersistenceContext
@@ -18,9 +19,13 @@ public abstract class BaseDao<T> implements GenericDao<T> {
     }
 
     @Override
-    public T find(Long id) {
+    public Optional<T> find(Long id) {
         Objects.requireNonNull(id);
-        return em.find(type, id);
+        try {
+            return Optional.ofNullable(em.find(type, id));
+        } catch (RuntimeException e) {
+            throw new PersistenceException(e);
+        }
     }
 
     @Override

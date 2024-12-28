@@ -18,7 +18,7 @@ public class ResponseService {
     }
 
     public Response findById(Long id) {
-        return responseDao.find(id);
+        return responseDao.find(id).orElse(null);
     }
 
     public List<Response> findAll() {
