@@ -1,7 +1,9 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
+import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueUpdateDao;
-import cz.cvut.fel.ear.helpdesk.entities.IssueUpdate;
+import cz.cvut.fel.ear.helpdesk.dto.IssueUpdateRequest;
+import cz.cvut.fel.ear.helpdesk.entities.*;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -12,6 +14,7 @@ import java.time.OffsetDateTime;
 @Service
 public class IssueUpdateService {
     IssueUpdateDao issueUpdateDao;
+    IssueDao issueDao;
 
     @Autowired
     public IssueUpdateService(IssueUpdateDao issueUpdateDao) {
@@ -19,17 +22,28 @@ public class IssueUpdateService {
     }
 
     @Transactional
-    public void createIssueUpdate(IssueUpdate issueUpdate) {
+    public void createIssueUpdate(Long issueId, IssueUpdateRequest request, Employee employee) {
+        Issue issue = issueDao.find(issueId)
+                .orElseThrow(() -> new NotFoundException("Issue with ID " + issueId + " does not exist."));
+
+        IssueAssignment issueAssignment = issueDao.findIssueAssignmentByIssueAndEmployee(issueId, employee.getId())
+                .orElseThrow(() -> new NotFoundException("Issue with ID " + issueId + " is not assigned to employee with ID " + employee.getId()));
+
+        Status status = issueDao.findStatusFromIssue(issueId, request.getStatusId())
+                .orElseThrow(() -> new NotFoundException("Status with ID " + request.getStatusId() + " does not exist in issue with ID " + issueId));
+
+        IssueUpdate issueUpdate = new IssueUpdate();
+
+        issue.setCurrentStatus(status);
+        issueUpdate.setStatus(status);
+
+        issueUpdate.setDescription(request.getDescription());
+        issueUpdate.setName(request.getName());
+        issueUpdate.setTimeSpent(request.getTimeSpent());
         issueUpdate.setUpdateAt(OffsetDateTime.now());
-        // check if status exists in issue type
-        if (!issueUpdate.getIssueAssignment().getIssue().getIssueType().existStatus(issueUpdate.getStatus())) {
-            throw new NotFoundException("Cannot find " + issueUpdate.getStatus().getName() + " status in issue");
-        }
-        // set status for issue
-        issueUpdate.getIssueAssignment().getIssue().setCurrentStatus(issueUpdate.getStatus());
-        // add update to assignment
-        issueUpdate.getIssueAssignment().addIssueUpdate(issueUpdate);
+        issueUpdate.setIssueAssignment(issueAssignment);
+
+        issueAssignment.addIssueUpdate(issueUpdate);
         issueUpdateDao.persist(issueUpdate);
     }
-
 }

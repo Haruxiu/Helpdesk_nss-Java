@@ -2,6 +2,8 @@ package cz.cvut.fel.ear.helpdesk.dao;
 
 import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
+import cz.cvut.fel.ear.helpdesk.entities.IssueAssignment;
+import cz.cvut.fel.ear.helpdesk.entities.Status;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
@@ -9,6 +11,7 @@ import org.springframework.data.util.Pair;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class IssueDao extends BaseDao<Issue> {
@@ -115,4 +118,33 @@ public class IssueDao extends BaseDao<Issue> {
     }
 
 
+    public Optional<Status> findStatusFromIssue(Long issueId, Long statusId) {
+        try {
+            Status status = entityManager.createQuery(
+                            "SELECT s FROM Issue i JOIN i.issueType it JOIN it.statuses s WHERE i.id = :issueId AND s.id = :statusId",
+                            Status.class
+                    )
+                    .setParameter("issueId", issueId)
+                    .setParameter("statusId", statusId)
+                    .getSingleResult();
+            return Optional.of(status);
+        } catch (Exception e) {
+            return Optional.empty();
+        }
+    }
+
+    public Optional<IssueAssignment> findIssueAssignmentByIssueAndEmployee(Long issueId, Long employeeId) {
+        try {
+            IssueAssignment issueAssignment = entityManager.createQuery(
+                            "SELECT ia FROM Issue i JOIN i.issueAssignments ia WHERE i.id = :issueId AND ia.assignToEmployee.id = :employeeId",
+                            IssueAssignment.class
+                    )
+                    .setParameter("issueId", issueId)
+                    .setParameter("employeeId", employeeId)
+                    .getSingleResult();
+            return Optional.of(issueAssignment);
+        } catch (Exception e) {
+            return Optional.empty();
+        }
+    }
 }

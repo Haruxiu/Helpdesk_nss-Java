@@ -12,6 +12,7 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.test.context.ActiveProfiles;
 
 import java.util.List;
+import java.util.Optional;
 
 import static cz.cvut.fel.ear.helpdesk.environment.Generator.generateCustomer;
 import static cz.cvut.fel.ear.helpdesk.environment.Generator.generateIssue;
@@ -50,10 +51,10 @@ public class BaseDaoTest {
         em.persistAndFlush(issue);
         assertNotNull(issue.getId());
 
-        final Issue result = sut.find(issue.getId());
-        assertNotNull(result);
-        assertEquals(issue.getId(), result.getId());
-        assertEquals(issue.getDescription(), result.getDescription());
+        final Optional<Issue> result = sut.find(issue.getId());
+        assertTrue(result.isPresent());
+        assertEquals(issue.getId(), result.get().getId());
+        assertEquals(issue.getDescription(), result.get().getDescription());
     }
 
     @Test
@@ -86,9 +87,9 @@ public class BaseDaoTest {
         update.setDescription(newDescription);
         sut.update(update);
 
-        final Issue result = sut.find(issue.getId());
-        assertNotNull(result);
-        assertEquals(newDescription, result.getDescription());
+        final Optional<Issue> result = sut.find(issue.getId());
+        assertTrue(result.isPresent());
+        assertEquals(newDescription, result.get().getDescription());
     }
 
     @Test

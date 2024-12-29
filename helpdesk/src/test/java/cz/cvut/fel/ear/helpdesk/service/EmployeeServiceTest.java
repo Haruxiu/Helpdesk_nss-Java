@@ -35,7 +35,7 @@ public class EmployeeServiceTest {
 //        em.persist(issue);
 //        Department department = Generator.generateDepartment();
 //        Employee manager = Generator.generateEmployee(Role.MANAGER, department);
-//        Employee employee = Generator.generateEmployee(Role.EMPLOYEE, department);
+//        Employee employee = Generator.generateEmployee(Role.NORMAL_EMPLOYEE, department);
 //        em.persist(manager);
 //        em.persist(employee);
 //        em.persist(department);

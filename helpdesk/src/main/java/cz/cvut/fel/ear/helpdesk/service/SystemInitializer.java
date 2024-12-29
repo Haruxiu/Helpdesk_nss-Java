@@ -53,18 +53,19 @@ public class SystemInitializer {
         TransactionTemplate txTemplate = new TransactionTemplate(txManager);
         txTemplate.execute((status) -> {
             generateCustomer();
-            generateEmployee(Role.EMPLOYEE);
+            generateEmployee();
+            generateManager();
             return null;
         });
     }
 
     private static final Random RAND = new Random();
 
-    public static int randomInt() {
+    private static int randomInt() {
         return RAND.nextInt();
     }
 
-    public void generateCustomer() {
+    private void generateCustomer() {
         if (customerDao.findByUsername(customerUsername).isEmpty()) {
             LOG.info("Generating default customer");
             Random random = new Random();
@@ -85,7 +86,7 @@ public class SystemInitializer {
         }
     }
 
-    public Department generateDepartment() {
+    private Department generateDepartment() {
         LOG.info("Generating default department");
         Random random = new Random();
         Department department = new Department();
@@ -95,7 +96,7 @@ public class SystemInitializer {
         return department;
     }
 
-    public void generateEmployee(Role role) {
+    private void generateEmployee() {
         if (employeeDao.findByUsername(employeeUsername).isEmpty()) {
             LOG.info("Generating default employee");
             List<Department> departments = departmentDao.findAll();
@@ -120,7 +121,31 @@ public class SystemInitializer {
             employee.setEmail("Username" + randomInt() + "@cvut.cz");
             employee.setPhoneNumber(numberString.toString());
             employee.setDepartment(department);
-            employee.setRole(role);
+            employee.setRole(Role.NORMAL_EMPLOYEE);
+            employeeDao.persist(employee);
+        }
+
+    }
+
+    private void generateManager() {
+        if (employeeDao.findByUsername(managerUsername).isEmpty()) {
+            LOG.info("Generating default manager");
+            Random random = new Random();
+            StringBuilder numberString = new StringBuilder();
+            for (int i = 0; i < 9; i++) {
+                // generate phone number
+                numberString.append(random.nextInt(10)); // Generates a number between 0 and 9
+            }
+
+            Employee employee = new Employee();
+            employee.setUsername(managerUsername);
+            employee.setPassword(passwordEncoder.encode("password"));
+            employee.setFirstName("FirstName" + randomInt());
+            employee.setLastName("LastName" + randomInt());
+            employee.setAddress("Address " + randomInt());
+            employee.setEmail("Username" + randomInt() + "@cvut.cz");
+            employee.setPhoneNumber(numberString.toString());
+            employee.setRole(Role.MANAGER);
             employeeDao.persist(employee);
         }
     }

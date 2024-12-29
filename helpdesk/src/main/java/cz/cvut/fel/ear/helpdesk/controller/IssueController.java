@@ -2,13 +2,16 @@ package cz.cvut.fel.ear.helpdesk.controller;
 
 import cz.cvut.fel.ear.helpdesk.dto.CreateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.dto.IssueAssignmentRequest;
+import cz.cvut.fel.ear.helpdesk.dto.IssueUpdateRequest;
 import cz.cvut.fel.ear.helpdesk.dto.UpdateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
 import cz.cvut.fel.ear.helpdesk.entities.IssueUpdate;
 import cz.cvut.fel.ear.helpdesk.entities.User;
 import cz.cvut.fel.ear.helpdesk.security.SecurityUtils;
+import cz.cvut.fel.ear.helpdesk.service.IssueAssignmentService;
 import cz.cvut.fel.ear.helpdesk.service.IssueService;
+import cz.cvut.fel.ear.helpdesk.service.IssueUpdateService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -23,10 +26,14 @@ import java.util.logging.Logger;
 public class IssueController {
     private static Logger LOG = Logger.getLogger(IssueController.class.getName());
     private final IssueService issueService;
+    private final IssueUpdateService issueUpdateService;
+    private final IssueAssignmentService issueAssignmentService;
 
     @Autowired
-    public IssueController(IssueService issueService) {
+    public IssueController(IssueService issueService, IssueUpdateService issueUpdateService, IssueAssignmentService issueAssignmentService) {
         this.issueService = issueService;
+        this.issueUpdateService = issueUpdateService;
+        this.issueAssignmentService = issueAssignmentService;
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -72,16 +79,25 @@ public class IssueController {
     //todo need authorized user
     public void createIssueAssignment(@PathVariable Long id, @RequestBody IssueAssignmentRequest request) {
         if (request.getDepartmentId() != null) {
-            issueService.createIssueAssignmentForDepartment(id, request, (Employee) SecurityUtils.getCurrentUser());
+            LOG.info("Creating issue assignment for department");
+            issueAssignmentService.createIssueAssignmentForDepartment(id, request, (Employee) SecurityUtils.getCurrentUser());
             return;
         }
-        issueService.createIssueAssignmentForEmployee(id, request, (Employee) SecurityUtils.getCurrentUser());
+        LOG.info("Creating issue assignment for employee");
+        issueAssignmentService.createIssueAssignmentForEmployee(id, request, (Employee) SecurityUtils.getCurrentUser());
     }
 
     @DeleteMapping("/{id}/issueAssignments/{assignmentId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     //todo need authorized user
     public void deleteIssueAssignment(@PathVariable Long assignmentId) {
-        issueService.deleteIssueAssignment(assignmentId, (Employee) SecurityUtils.getCurrentUser());
+        LOG.info("Deleting issue assignment");
+        issueAssignmentService.deleteIssueAssignment(assignmentId, (Employee) SecurityUtils.getCurrentUser());
+    }
+
+    @PostMapping(value = "/{id}/issueUpdates", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseStatus(HttpStatus.CREATED)
+    public void createIssueUpdate(@PathVariable Long id, @RequestBody IssueUpdateRequest request) {
+        issueUpdateService.createIssueUpdate(id, request, (Employee) SecurityUtils.getCurrentUser());
     }
 }

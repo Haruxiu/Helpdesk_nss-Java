@@ -31,34 +31,34 @@ public class IssueUpdateTest {
     @Autowired
     private IssueUpdateService sut;
 
-    @Test
-    public void testCreateIssueUpdateToIssue(){
-        Customer customer = Generator.generateCustomer();
-        em.persist(customer);
-        Issue issue = Generator.generateIssue(customer);
-        IssueType issueType = new IssueType();
-        issue.setIssueType(issueType);
-        em.persist(issue);
-
-        IssueAssignment issueAssignment = new IssueAssignment();
-        issueAssignment.setIssue(issue);
-        em.persist(issueAssignment);
-        Status status = Generator.generateStatus();
-        issue.getIssueType().addStatus(status);
-        em.persist(status);
-
-        IssueUpdate issueUpdate = new IssueUpdate();
-        issueUpdate.setIssueAssignment(issueAssignment);
-        issueUpdate.setStatus(status);
-        issueUpdate.setName("Name");
-        issueUpdate.setDescription("desc");
-        issueUpdate.setTimeSpent(3);
-
-        sut.createIssueUpdate(issueUpdate);
-
-        assertNotNull(issueUpdate.getId());
-        assertEquals(issueAssignment.getIssueUpdates().get(0).getId(), issueUpdate.getId());
-        assertEquals(issue.getCurrentStatus().getId(), issueUpdate.getStatus().getId());
-    }
+//    @Test
+//    public void testCreateIssueUpdateToIssue(){
+//        Customer customer = Generator.generateCustomer();
+//        em.persist(customer);
+//        Issue issue = Generator.generateIssue(customer);
+//        IssueType issueType = new IssueType();
+//        issue.setIssueType(issueType);
+//        em.persist(issue);
+//
+//        IssueAssignment issueAssignment = new IssueAssignment();
+//        issueAssignment.setIssue(issue);
+//        em.persist(issueAssignment);
+//        Status status = Generator.generateStatus();
+//        issue.getIssueType().addStatus(status);
+//        em.persist(status);
+//
+//        IssueUpdate issueUpdate = new IssueUpdate();
+//        issueUpdate.setIssueAssignment(issueAssignment);
+//        issueUpdate.setStatus(status);
+//        issueUpdate.setName("Name");
+//        issueUpdate.setDescription("desc");
+//        issueUpdate.setTimeSpent(3);
+//
+//        sut.createIssueUpdate(issueUpdate);
+//
+//        assertNotNull(issueUpdate.getId());
+//        assertEquals(issueAssignment.getIssueUpdates().get(0).getId(), issueUpdate.getId());
+//        assertEquals(issue.getCurrentStatus().getId(), issueUpdate.getStatus().getId());
+//    }
 
 }

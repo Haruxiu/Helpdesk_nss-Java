@@ -47,7 +47,7 @@ public class IssueServiceTest {
 //    public void testAssigningIssueToEmployee(){
 //        final Department department = Generator.generateDepartment();
 //        em.persist(department);
-//        final Employee employee = Generator.generateEmployee(Role.EMPLOYEE, department);
+//        final Employee employee = Generator.generateEmployee(Role.NORMAL_EMPLOYEE, department);
 //        final Employee manager = Generator.generateEmployee(Role.MANAGER, department);
 //        em.persist(employee);
 //        em.persist(manager);
@@ -63,7 +63,7 @@ public class IssueServiceTest {
 //        int numberEmployee = 3;
 //        Department department = Generator.generateDepartment();
 //        for(int i = 0; i < numberEmployee; i++){
-//            department.addEmployee(Generator.generateEmployee(Role.EMPLOYEE, department));
+//            department.addEmployee(Generator.generateEmployee(Role.NORMAL_EMPLOYEE, department));
 //        }
 //        em.persist(department);
 //        Department departmentManager = Generator.generateDepartment();

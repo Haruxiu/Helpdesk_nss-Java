@@ -32,8 +32,8 @@ public class Employee extends User {
     @Column(name = "year_of_experience")
     private Integer yearOfExperience;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "department_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "department_id")
     private Department department;
 
     @OneToMany(mappedBy = "assignByManager")
