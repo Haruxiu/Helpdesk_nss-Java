@@ -8,6 +8,7 @@ import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -36,6 +37,7 @@ public class CustomerService {
         issueDao.remove(issue);
     }
 
+    @Transactional
     public void createCustomer(Customer customer) {
         customerDao.persist(customer);
     }
