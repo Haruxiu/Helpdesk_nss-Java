@@ -1,6 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.CommentDao;
+import cz.cvut.fel.ear.helpdesk.dao.CustomerDao;
 import cz.cvut.fel.ear.helpdesk.entities.Comment;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import org.springframework.stereotype.Service;
@@ -13,9 +14,9 @@ import java.util.Objects;
 public class CommentService {
 
     private final CommentDao commentDao;
-    private final CommentDao customerDao;
+    private final CustomerDao customerDao;
 
-    public CommentService(CommentDao commentDao, CommentDao customerDao) {
+    public CommentService(CommentDao commentDao, CustomerDao customerDao) {
         this.commentDao = commentDao;
         this.customerDao = customerDao;
     }

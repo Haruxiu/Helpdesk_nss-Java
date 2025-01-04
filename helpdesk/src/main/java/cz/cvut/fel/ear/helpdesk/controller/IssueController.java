@@ -17,7 +17,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.util.List;
 import java.util.logging.Logger;
 
@@ -54,12 +57,18 @@ public class IssueController {
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
-    // todo need authorized user
     public ResponseEntity<Void> createIssue(@RequestBody CreateIssueRequest request) {
         User user = SecurityUtils.getCurrentUser();
-        issueService.createIssue(request, user.getId());
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+        Issue createdIssue = issueService.createIssue(request, user.getId());
+
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(createdIssue.getId())
+                .toUri();
+
+        return ResponseEntity.created(location).build();
     }
+
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.NO_CONTENT)

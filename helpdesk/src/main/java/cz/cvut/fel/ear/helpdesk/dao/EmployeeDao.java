@@ -32,6 +32,8 @@ public class EmployeeDao extends BaseDao<Employee> {
         }
     }
 
+
+
     public List<Employee> findEmployeesByDepartment(Department department) {
         return em.createQuery(
                         "SELECT e FROM Employee e WHERE e.department = :department", Employee.class)

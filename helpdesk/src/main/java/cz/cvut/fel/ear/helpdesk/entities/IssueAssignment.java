@@ -38,9 +38,10 @@ public class IssueAssignment {
 
     public void addIssueUpdate(IssueUpdate iu) {
         issueUpdates.add(iu);
+        iu.setIssueAssignment(this);
     }
-
     public void removeIssueUpdate(IssueUpdate iu) {
         issueUpdates.remove(iu);
+        iu.setIssueAssignment(null);
     }
 }

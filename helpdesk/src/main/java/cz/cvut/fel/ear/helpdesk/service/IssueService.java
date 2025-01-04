@@ -32,7 +32,7 @@ public class IssueService {
     }
 
     @Transactional
-    public void createIssue(CreateIssueRequest request, Long customerId) {
+    public Issue createIssue(CreateIssueRequest request, Long customerId) {
         Issue issue = new Issue();
         Customer customer = customerDao.find(customerId)
                 .orElseThrow(() -> new NotFoundException("Customer with ID " + customerId + " does not exist."));
@@ -42,6 +42,7 @@ public class IssueService {
         issue.setName(request.getName());
         issue.setDescription(request.getDescription());
         issueDao.persist(issue);
+        return issue;
     }
 
     public Issue getIssue(Long id) {

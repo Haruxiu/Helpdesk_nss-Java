@@ -36,9 +36,11 @@ public class IssueAssignmentService {
 
         IssueAssignment issueAssignment = new IssueAssignment();
         issueAssignment.setAssignAt(OffsetDateTime.now());
-        issueAssignment.setIssue(issue); // optional
+        issueAssignment.setIssue(issue);
         issueAssignment.setAssignByManager(manager);
-        manager.addAssignmentAssignByManager(issueAssignment); // optional
+
+        // Correct method call
+        manager.addAssignmentAssignByManager(issueAssignment);
 
         Employee employee = employeeDao.find(request.getAssignToEmployeeId())
                 .orElseThrow(() -> new NotFoundException("Employee with ID " + request.getAssignToEmployeeId() + " does not exist."));
@@ -52,9 +54,9 @@ public class IssueAssignmentService {
     }
 
     @Transactional
-    public void createIssueAssignmentForDepartment(Long issueId, IssueAssignmentRequest issueAssignmentRequest, Employee manager) {
-        Department department = departmentDao.find(issueAssignmentRequest.getDepartmentId())
-                .orElseThrow(() -> new NotFoundException("Department with ID " + issueAssignmentRequest.getDepartmentId() + " does not exist."));
+    public void createIssueAssignmentForDepartment(Long issueId, IssueAssignmentRequest request, Employee manager) {
+        Department department = departmentDao.find(request.getDepartmentId())
+                .orElseThrow(() -> new NotFoundException("Department with ID " + request.getDepartmentId() + " does not exist."));
 
         Issue issue = issueDao.find(issueId)
                 .orElseThrow(() -> new NotFoundException("Issue with ID " + issueId + " does not exist."));
@@ -67,8 +69,15 @@ public class IssueAssignmentService {
                         issueAssignment.setAssignAt(now);
                         issueAssignment.setIssue(issue);
                         issueAssignment.setAssignByManager(manager);
-                        manager.addAssignmentAssignByManager(issueAssignment); // optional
+
+                        // Correct method call
+                        manager.addAssignmentAssignByManager(issueAssignment);
+
                         issueAssignment.setAssignToEmployee(employee);
+
+                        if (issueAssignment.getAssignByManager().getRole() != Role.MANAGER) {
+                            throw new LogicException("Role: " + issueAssignment.getAssignByManager().getRole() + " cannot assign issue");
+                        }
                         employee.addAssignmentAssignToEmployee(issueAssignment);
                         issueAssignmentDao.persist(issueAssignment);
                     }
@@ -81,7 +90,7 @@ public class IssueAssignmentService {
                 .orElseThrow(() -> new NotFoundException("IssueAssignment with ID " + id + " does not exist."));
         Issue issue = issueAssignment.getIssue();
         issue.removeIssueAssignment(issueAssignment);
-        manager.removeAssignmentAssignByManager(issueAssignment); //optional
+        manager.removeAssignmentAssignByManager(issueAssignment); // corrected method name
         issueAssignment.getAssignToEmployee().removeAssignmentAssignToEmployee(issueAssignment);
 
         issueAssignmentDao.remove(issueAssignment);
