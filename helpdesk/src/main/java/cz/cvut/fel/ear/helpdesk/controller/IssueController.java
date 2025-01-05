@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -57,6 +58,7 @@ public class IssueController {
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('CUSTOMER')")
     public ResponseEntity<Void> createIssue(@RequestBody CreateIssueRequest request) {
         User user = SecurityUtils.getCurrentUser();
         Issue createdIssue = issueService.createIssue(request, user.getId());
@@ -72,20 +74,21 @@ public class IssueController {
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('EMPLOYEE')")
     public void updateIssue(@PathVariable Long id, @RequestBody UpdateIssueRequest request) {
         issueService.updateIssue(id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    // todo need authorized user
+    @PreAuthorize("hasRole('MANAGER')")
     public void deleteIssue(@PathVariable Long id) {
         issueService.deleteIssue(id, SecurityUtils.getCurrentUser().getId());
     }
 
     @PostMapping(value = "/{id}/issueAssignments", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
-    //todo need authorized user
+    @PreAuthorize("hasRole('MANAGER')")
     public void createIssueAssignment(@PathVariable Long id, @RequestBody IssueAssignmentRequest request) {
         if (request.getDepartmentId() != null) {
             LOG.info("Creating issue assignment for department");
@@ -98,7 +101,7 @@ public class IssueController {
 
     @DeleteMapping("/{id}/issueAssignments/{assignmentId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    //todo need authorized user
+    @PreAuthorize("hasRole('MANAGER')")
     public void deleteIssueAssignment(@PathVariable Long assignmentId) {
         LOG.info("Deleting issue assignment");
         issueAssignmentService.deleteIssueAssignment(assignmentId, (Employee) SecurityUtils.getCurrentUser());
@@ -106,6 +109,7 @@ public class IssueController {
 
     @PostMapping(value = "/{id}/issueUpdates", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('EMPLOYEE')")
     public void createIssueUpdate(@PathVariable Long id, @RequestBody IssueUpdateRequest request) {
         issueUpdateService.createIssueUpdate(id, request, (Employee) SecurityUtils.getCurrentUser());
     }

@@ -40,9 +40,11 @@ public class SecurityConfig {
         final AuthenticationSuccess authSuccess = authenticationSuccess();
         // Allow through everything, it will be dealt with using security annotations on methods
         http.authorizeHttpRequests((auth) -> {
-//                    auth.requestMatchers("/api/v1/test").permitAll();
-//                    auth.anyRequest().authenticated();
-                    auth.anyRequest().permitAll(); // for development
+                    auth.requestMatchers("/api/v1/test").permitAll();
+                    auth.requestMatchers("/api/v1/employees").hasAnyRole("EMPLOYEE");
+                    auth.requestMatchers("/api/v1/customers").hasAnyRole("CUSTOMER");
+                    auth.anyRequest().authenticated();
+//                    auth.anyRequest().permitAll(); // for development
                 })
                 .authenticationProvider(defaultAuthenticationProvider)
                 // Return 401 by default when attempting to access a secured endpoint
