@@ -21,3 +21,15 @@ Systém bude sloužit pro správu úkolů (issues) s kalendářovou integrací, 
 - Zaměstnanec
 - Manažer 
 - Zákazník
+
+### Použití aplikace
+
+1. Kompilace
+`cd helpdesk
+mvn clean package`
+2. Inicializace databáze a naplnění testovací data
+spustit DDL skripty nacházející se v `/src/main/resources/ddl`
+3. Spuštění
+`docker compose up --build`
+4. ukončení
+`docker compose down`

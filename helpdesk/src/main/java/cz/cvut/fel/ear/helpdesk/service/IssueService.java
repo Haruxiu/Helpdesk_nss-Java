@@ -1,68 +1,126 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
+import cz.cvut.fel.ear.helpdesk.dao.CustomerDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
-import cz.cvut.fel.ear.helpdesk.model.Issue;
-import org.hibernate.jdbc.Expectation;
+import cz.cvut.fel.ear.helpdesk.dao.IssueTypeDao;
+import cz.cvut.fel.ear.helpdesk.dto.Issue.CreateIssueRequest;
+import cz.cvut.fel.ear.helpdesk.dto.Issue.UpdateIssueRequest;
+import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;
+import cz.cvut.fel.ear.helpdesk.entities.*;
+import cz.cvut.fel.ear.helpdesk.exception.LogicException;
+import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class IssueService {
-
     private final IssueDao issueDao;
+    private final CustomerDao customerDao;
+    private final IssueTypeDao issueTypeDao;
 
-    public IssueService(IssueDao issueDao) {
+    @Autowired
+    public IssueService(IssueDao issueDao, CustomerDao customerDao, IssueTypeDao issueTypeDao) {
         this.issueDao = issueDao;
+        this.customerDao = customerDao;
+        this.issueTypeDao = issueTypeDao;
     }
 
     @Transactional
-    public void createIssue(Issue issue) {
+    public Issue createIssue(CreateIssueRequest request, Long customerId) {
+        Issue issue = new Issue();
+        Customer customer = customerDao.find(customerId)
+                .orElseThrow(() -> new NotFoundException("Customer with ID " + customerId + " does not exist."));
+
+        issue.setCustomer(customer);
+        issue.setCreatedAt(OffsetDateTime.now());
+        issue.setName(request.getName());
+        issue.setDescription(request.getDescription());
         issueDao.persist(issue);
+        return issue;
     }
 
     public Issue getIssue(Long id) {
-        return issueDao.find(id);
-    }
-
-    public List<Issue> getAllIssues() {
-        return issueDao.findAll();
+        return issueDao.find(id)
+                .orElseThrow(() -> new NotFoundException("Issue with ID " + id + " does not exist."));
     }
 
     @Transactional
-    public Issue updateIssue(Issue issue) {
-        return issueDao.update(issue);
+    public void updateIssue(Long issueId, UpdateIssueRequest request) {
+        Issue issue = issueDao.find(issueId)
+                .orElseThrow(() -> new NotFoundException("Issue with ID " + issueId + " does not exist."));
+
+        IssueType issueType = issueTypeDao.find(request.getIssueTypeId())
+                .orElseThrow(() -> new NotFoundException("IssueType with ID " + request.getIssueTypeId() + " does not exist."));
+
+        issue.setName(request.getName());
+        issue.setDescription(request.getDescription());
+        issue.setDeadline(request.getDeadline());
+        issue.setPriority(request.getPriority());
+        issue.setIssueType(issueType);
+        issue.setCurrentStatus(issueType.getStatuses().get(0));
+
+        issueDao.update(issue);
     }
 
     @Transactional
-    public void deleteIssue(Issue issue) {
-        issueDao.remove(issue);
+    public void deleteIssue(Long id, Long customerId) {
+        Optional<Issue> issue = issueDao.find(id);
+        if (issue.isPresent() && !issue.get().getCustomer().getId().equals(customerId)) {
+            throw new LogicException("You can only delete issues you created.");
+        }
+        issue.ifPresent(issueDao::remove);
     }
 
     @Transactional
     public void updateIssueDeadline(Long issueId, OffsetDateTime newDeadline) {
-        Issue issue = issueDao.find(issueId);
-        if (issue == null) {
-            throw new IllegalArgumentException("Issue with ID " + issueId + " does not exist.");
-        }
+        Issue issue = issueDao.find(issueId)
+                .orElseThrow(() -> new NotFoundException("Issue with ID " + issueId + " does not exist."));
 
         if (newDeadline == null || newDeadline.isBefore(OffsetDateTime.now())) {
-            throw new IllegalArgumentException("The deadline must be a future date and time.");
+            throw new LogicException("The deadline must be a future date and time.");
         }
 
         issue.setDeadline(newDeadline);
         issueDao.update(issue);
     }
+
     @Transactional
     public void updateIssuePriority(Long issueId, int newPriority) {
-        Issue issue = issueDao.find(issueId);
-        if (issue == null) {
-            throw new IllegalArgumentException("Issue with ID " + issueId + " does not exist.");
-        }
+        Issue issue = issueDao.find(issueId)
+                .orElseThrow(() -> new NotFoundException("Issue with ID " + issueId + " does not exist."));
 
         issue.setPriority(newPriority);
         issueDao.update(issue);
     }
+
+    /**
+     * Get all employees assigned to issue
+     *
+     * @param id ID of issue
+     * @return List of employees
+     */
+    public List<Employee> getEmployeesAssignToIssue(Long id) {
+        Issue issue = issueDao.find(id)
+                .orElseThrow(() -> new NotFoundException("Issue with ID " + id + " does not exist."));
+        return issue.getIssueAssignments().stream()
+                .map(IssueAssignment::getAssignToEmployee)
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Get all issue updates from issue through issue assignments sorted by date of update
+     *
+     * @param id ID of issue
+     * @return List of issue updates
+     */
+    public List<IssueUpdateResponse> getAllIssueUpdatesFromIssue(Long id) {
+        return issueDao.findAllIssueUpdatesOrderByUpdateAt(id);
+    }
+
 }

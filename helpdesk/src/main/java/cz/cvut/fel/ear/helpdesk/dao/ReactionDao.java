@@ -1,6 +1,6 @@
 package cz.cvut.fel.ear.helpdesk.dao;
 
-import cz.cvut.fel.ear.helpdesk.model.Reaction;
+import cz.cvut.fel.ear.helpdesk.entities.Reaction;
 import org.springframework.stereotype.Repository;
 
 @Repository
