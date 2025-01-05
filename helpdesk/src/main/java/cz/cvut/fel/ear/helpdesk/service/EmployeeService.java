@@ -56,7 +56,7 @@ public class EmployeeService {
      */
     private Comparator<Issue> getComparator(String orderBy, String order) {
         Comparator<Issue> comparator = switch (orderBy) {
-            case "createdDate" -> Comparator.comparing(Issue::getCreatedAt);
+            case "createdAt" -> Comparator.comparing(Issue::getCreatedAt);
             case "deadline" -> Comparator.comparing(Issue::getDeadline);
             case "priority" -> Comparator.comparing(Issue::getPriority);
             default -> throw new IllegalArgumentException("Invalid orderBy parameter");

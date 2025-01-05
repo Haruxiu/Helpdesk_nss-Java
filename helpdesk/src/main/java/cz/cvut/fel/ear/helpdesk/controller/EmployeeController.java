@@ -38,7 +38,7 @@ public class EmployeeController {
     @GetMapping(value = "/{id}/issues", produces = MediaType.APPLICATION_JSON_VALUE)
     public List<GetIssueResponse> getIssuesByEmployee(@PathVariable Long id,
                                                       @RequestParam(value = "resolved", required = false) Boolean resolved,
-                                                      @RequestParam(value = "orderBy", defaultValue = "createdDate") String orderBy,
+                                                      @RequestParam(value = "orderBy", defaultValue = "createdAt") String orderBy,
                                                       @RequestParam(value = "order", defaultValue = "asc") String order,
                                                       @RequestParam(value = "page", defaultValue = "0") Integer page
     ) {

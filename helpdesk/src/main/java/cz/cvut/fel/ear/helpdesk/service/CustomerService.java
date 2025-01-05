@@ -39,7 +39,6 @@ public class CustomerService {
         return customerDao.find(customerId)
                 .orElseThrow(() -> new NotFoundException("Customer with ID " + customerId + " not found"));
     }
-
     public List<Issue> getIssuesFromCustomer(Long id, String orderBy, String order, Integer page, Boolean resolved) {
         if (page < 0) {
             throw new LogicException("Page must be greater than 0");

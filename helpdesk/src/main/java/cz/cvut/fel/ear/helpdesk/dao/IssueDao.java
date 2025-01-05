@@ -60,12 +60,8 @@ public class IssueDao extends BaseDao<Issue> {
      * @return Pair of order by and order
      */
     private Pair<String, String> checkOrderCriteria(String orderBy, String order) {
-
         if (!orderBy.equals("createdAt") && !orderBy.equals("deadline") && !orderBy.equals("priority")) {
             throw new LogicException("Invalid orderBy parameter");
-        }
-        if (orderBy.equals("createdAt")) {
-            orderBy = "created_at";
         }
         order = order.equalsIgnoreCase("asc") ? "asc" : "desc";
         return Pair.of(orderBy, order);

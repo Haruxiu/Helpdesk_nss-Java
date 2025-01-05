@@ -55,6 +55,8 @@ INSERT INTO helpdesk.issue_type VALUES (2);
 INSERT INTO helpdesk.status VALUES ('red', 'start', 1, 102, 2);
 INSERT INTO helpdesk.status VALUES ('green', 'end', 100, 103, 2);
 INSERT INTO helpdesk.status VALUES ('green', 'in progress', 50, 104, 2);
+INSERT INTO helpdesk.status VALUES ('green', 'in progress', 25, 105, 2);
+INSERT INTO helpdesk.status VALUES ('green', 'in progress', 75, 106, 2);
 
 
 --
@@ -62,12 +64,12 @@ INSERT INTO helpdesk.status VALUES ('green', 'in progress', 50, 104, 2);
 --
 
 INSERT INTO helpdesk.issue VALUES ('2024-12-27 20:05:05.915531+00', '2025-12-12 12:12:12+00', 'Update description', 'Update name1', 1, 2, 103, 202, 2);
-INSERT INTO helpdesk.issue VALUES ('2024-12-26 20:05:05.915531+00', '2025-12-12 12:12:12+00', 'Update description', 'Update name2', 10, 3, 103, 202, 2);
-INSERT INTO helpdesk.issue VALUES ('2024-12-25 20:05:05.915531+00', '2025-12-12 12:12:12+00', 'Update description', 'Update name3', 3, 4, 103, 202, 2);
-INSERT INTO helpdesk.issue VALUES ('2024-12-24 20:05:05.915531+00', '2025-12-12 12:12:12+00', 'Update description', 'Update name4', 4, 5, 103, 202, 2);
-INSERT INTO helpdesk.issue VALUES ('2024-12-23 20:05:05.915531+00', '2025-12-12 12:12:12+00', 'Update description', 'Update name5', 5, 6, 103, 202, 2);
-INSERT INTO helpdesk.issue VALUES ('2024-12-22 20:05:05.915531+00', '2025-12-12 12:12:12+00', 'Update description', 'Update name6', 7, 7, 103, 202, 2);
-INSERT INTO helpdesk.issue VALUES ('2024-12-21 20:05:05.915531+00', '2025-12-12 12:12:12+00', 'Update description', 'Update name7', 5, 8, 103, 202, 2);
+INSERT INTO helpdesk.issue VALUES ('2024-12-26 20:05:05.915531+00', '2025-12-11 12:12:12+00', 'Update description', 'Update name2', 10, 3, 103, 202, 2);
+INSERT INTO helpdesk.issue VALUES ('2024-12-25 20:05:05.915531+00', '2025-12-10 12:12:12+00', 'Update description', 'Update name3', 3, 4, 103, 202, 2);
+INSERT INTO helpdesk.issue VALUES ('2024-12-24 20:05:05.915531+00', '2025-12-9 12:12:12+00', 'Update description', 'Update name4', 4, 5, 103, 202, 2);
+INSERT INTO helpdesk.issue VALUES ('2024-12-23 20:05:05.915531+00', '2025-12-8 12:12:12+00', 'Update description', 'Update name5', 5, 6, 103, 202, 2);
+INSERT INTO helpdesk.issue VALUES ('2024-12-22 20:05:05.915531+00', '2025-12-7 12:12:12+00', 'Update description', 'Update name6', 7, 7, 103, 202, 2);
+INSERT INTO helpdesk.issue VALUES ('2024-12-21 20:05:05.915531+00', '2025-12-6 12:12:12+00', 'Update description', 'Update name7', 5, 8, 103, 202, 2);
 
 
 --

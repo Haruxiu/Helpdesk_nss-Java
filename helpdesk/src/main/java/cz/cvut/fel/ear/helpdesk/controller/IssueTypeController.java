@@ -1,6 +1,8 @@
 package cz.cvut.fel.ear.helpdesk.controller;
 
 import cz.cvut.fel.ear.helpdesk.dto.IssueTypeRequest;
+import cz.cvut.fel.ear.helpdesk.dto.IssueTypeResponse;
+import cz.cvut.fel.ear.helpdesk.dto.StatusResponse;
 import cz.cvut.fel.ear.helpdesk.service.IssueTypeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -8,6 +10,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.logging.Logger;
 
 @RestController
@@ -16,15 +19,14 @@ public class IssueTypeController {
     private static Logger LOG = Logger.getLogger(IssueController.class.getName());
     private IssueTypeService issueTypeService;
 
-
     @Autowired
     public IssueTypeController(IssueTypeService issueTypeService) {
         this.issueTypeService = issueTypeService;
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<IssueTypeRequest> getIssueType(@PathVariable Long id) {
-        return ResponseEntity.ok(issueTypeService.getIssueType(id));
+    public IssueTypeResponse getIssueType(@PathVariable Long id) {
+        return new IssueTypeResponse(issueTypeService.getIssueType(id));
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
