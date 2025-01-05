@@ -23,9 +23,9 @@ public class StatusService {
     }
 
     @Transactional
-    public Status updateStatus(Status status) {
+    public void updateStatus(Status status) {
         Objects.requireNonNull(status);
-        return statusDao.update(status);
+        statusDao.update(status);
     }
 
     @Transactional

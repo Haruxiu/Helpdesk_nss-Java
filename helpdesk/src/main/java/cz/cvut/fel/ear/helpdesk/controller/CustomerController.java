@@ -1,7 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.controller;
 
+import cz.cvut.fel.ear.helpdesk.dto.Issue.GetIssueResponse;
 import cz.cvut.fel.ear.helpdesk.entities.Customer;
-import cz.cvut.fel.ear.helpdesk.entities.Issue;
 import cz.cvut.fel.ear.helpdesk.service.CustomerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -24,16 +24,15 @@ public class CustomerController {
     }
 
     @GetMapping(value = "/{id}/issues", produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<Issue> getIssuesByCustomer(@PathVariable Long id,
-                                           @RequestParam(value = "status", required = false) String status,
-                                           @RequestParam(value = "orderBy", defaultValue = "createdAt") String orderBy,
-                                           @RequestParam(value = "order", defaultValue = "asc") String order,
-                                           @RequestParam(value = "page", defaultValue = "0") Integer page
+    public List<GetIssueResponse> getIssuesByCustomer(@PathVariable Long id,
+                                                      @RequestParam(value = "resolved", required = false) Boolean resolved,
+                                                      @RequestParam(value = "orderBy", defaultValue = "createdAt") String orderBy,
+                                                      @RequestParam(value = "order", defaultValue = "asc") String order,
+                                                      @RequestParam(value = "page", defaultValue = "0") Integer page
     ) {
-        if (status != null) {
-            return customerService.getIssuesFromCustomerByStatus(id, status, orderBy, order, page);
-        }
-        return customerService.getIssuesFromCustomer(id, orderBy, order, page);
+        return customerService.getIssuesFromCustomer(id, orderBy, order, page, resolved).stream()
+                .map(GetIssueResponse::new)
+                .toList();
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)

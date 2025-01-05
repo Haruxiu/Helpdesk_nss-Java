@@ -21,6 +21,7 @@ public class IssueType {
     private List<Issue> issues = new ArrayList<>();
 
     @OneToMany(mappedBy = "issueType", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("progress ASC")
     private List<Status> statuses = new ArrayList<>();
 
     public void addStatus(Status status) {

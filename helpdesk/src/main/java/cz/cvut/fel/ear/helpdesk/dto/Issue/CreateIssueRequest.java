@@ -1,4 +1,4 @@
-package cz.cvut.fel.ear.helpdesk.dto;
+package cz.cvut.fel.ear.helpdesk.dto.Issue;
 
 import lombok.Getter;
 import lombok.Setter;

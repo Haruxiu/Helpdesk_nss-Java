@@ -1,7 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.controller;
 
+import cz.cvut.fel.ear.helpdesk.dto.Issue.GetIssueResponse;
 import cz.cvut.fel.ear.helpdesk.entities.Employee;
-import cz.cvut.fel.ear.helpdesk.entities.Issue;
 import cz.cvut.fel.ear.helpdesk.service.EmployeeService;
 import cz.cvut.fel.ear.helpdesk.service.IssueService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,16 +26,15 @@ public class EmployeeController {
     }
 
     @GetMapping(value = "/{id}/issues", produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<Issue> getIssuesByEmployee(@PathVariable Long id,
-                                           @RequestParam(value = "status", required = false) String status,
-                                           @RequestParam(value = "orderBy", defaultValue = "createdDate") String orderBy,
-                                           @RequestParam(value = "order", defaultValue = "asc") String order,
-                                           @RequestParam(value = "page", defaultValue = "0") Integer page
+    public List<GetIssueResponse> getIssuesByEmployee(@PathVariable Long id,
+                                                      @RequestParam(value = "resolved", required = false) Boolean resolved,
+                                                      @RequestParam(value = "orderBy", defaultValue = "createdDate") String orderBy,
+                                                      @RequestParam(value = "order", defaultValue = "asc") String order,
+                                                      @RequestParam(value = "page", defaultValue = "0") Integer page
     ) {
-        if (status != null) {
-            return employeeService.getIssuesFromEmployeeByStatus(id, status, orderBy, order, page);
-        }
-        return employeeService.getIssuesFromEmployee(id, orderBy, order, page);
+        return employeeService.getIssuesFromEmployee(id, orderBy, order, page, resolved).stream()
+                .map(GetIssueResponse::new)
+                .toList();
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)

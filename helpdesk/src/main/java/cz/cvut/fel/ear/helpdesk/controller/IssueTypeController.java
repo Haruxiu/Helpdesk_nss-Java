@@ -22,6 +22,11 @@ public class IssueTypeController {
         this.issueTypeService = issueTypeService;
     }
 
+    @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<IssueTypeRequest> getIssueType(@PathVariable Long id) {
+        return ResponseEntity.ok(issueTypeService.getIssueType(id));
+    }
+
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<Void> createIssueType(@RequestBody IssueTypeRequest issueTypeRequest) {

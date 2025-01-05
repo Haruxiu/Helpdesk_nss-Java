@@ -59,4 +59,10 @@ public class IssueTypeService {
             }
         }
     }
+
+    public IssueTypeRequest getIssueType(Long id) {
+        return issueTypeDao.find(id)
+                .map(IssueTypeRequest::new)
+                .orElseThrow(() -> new NotFoundException("Issue type with ID " + id + " does not exist."));
+    }
 }

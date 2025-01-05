@@ -3,8 +3,9 @@ package cz.cvut.fel.ear.helpdesk.service;
 import cz.cvut.fel.ear.helpdesk.dao.CustomerDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueTypeDao;
-import cz.cvut.fel.ear.helpdesk.dto.CreateIssueRequest;
-import cz.cvut.fel.ear.helpdesk.dto.UpdateIssueRequest;
+import cz.cvut.fel.ear.helpdesk.dto.Issue.CreateIssueRequest;
+import cz.cvut.fel.ear.helpdesk.dto.Issue.UpdateIssueRequest;
+import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;
 import cz.cvut.fel.ear.helpdesk.entities.*;
 import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
@@ -13,7 +14,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -69,8 +69,11 @@ public class IssueService {
     }
 
     @Transactional
-    public void deleteIssue(Long id) {
+    public void deleteIssue(Long id, Long customerId) {
         Optional<Issue> issue = issueDao.find(id);
+        if (issue.isPresent() && !issue.get().getCustomer().getId().equals(customerId)) {
+            throw new LogicException("You can only delete issues you created.");
+        }
         issue.ifPresent(issueDao::remove);
     }
 
@@ -116,15 +119,8 @@ public class IssueService {
      * @param id ID of issue
      * @return List of issue updates
      */
-    public List<IssueUpdate> getAllIssueUpdatesFromIssue(Long id) {
-        Issue issue = issueDao.find(id)
-                .orElseThrow(() -> new NotFoundException("Issue with ID " + id + " does not exist."));
-
-        return issue.getIssueAssignments().stream()
-                .map(IssueAssignment::getIssueUpdates)
-                .flatMap(List::stream)
-                .sorted(Comparator.comparing(IssueUpdate::getUpdateAt))
-                .collect(Collectors.toList());
+    public List<IssueUpdateResponse> getAllIssueUpdatesFromIssue(Long id) {
+        return issueDao.findAllIssueUpdatesOrderByUpdateAt(id);
     }
 
 }

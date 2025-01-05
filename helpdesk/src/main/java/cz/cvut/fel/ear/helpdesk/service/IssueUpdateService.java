@@ -2,7 +2,7 @@ package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueUpdateDao;
-import cz.cvut.fel.ear.helpdesk.dto.IssueUpdateRequest;
+import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateRequest;
 import cz.cvut.fel.ear.helpdesk.entities.*;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,8 +17,9 @@ public class IssueUpdateService {
     IssueDao issueDao;
 
     @Autowired
-    public IssueUpdateService(IssueUpdateDao issueUpdateDao) {
+    public IssueUpdateService(IssueUpdateDao issueUpdateDao, IssueDao issueDao) {
         this.issueUpdateDao = issueUpdateDao;
+        this.issueDao = issueDao;
     }
 
     @Transactional

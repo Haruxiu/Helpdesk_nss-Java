@@ -15,7 +15,6 @@ import java.util.List;
 
 @Service
 public class CustomerService {
-
     private final CustomerDao customerDao;
     private final IssueDao issueDao;
 
@@ -23,18 +22,6 @@ public class CustomerService {
     public CustomerService(CustomerDao customerDao, IssueDao issueDao) {
         this.customerDao = customerDao;
         this.issueDao = issueDao;
-    }
-
-    public void deleteIssue(Long issueId, Long userId) {
-        Issue issue = issueDao.find(issueId)
-                .orElseThrow(() -> new NotFoundException("Issue with ID " + issueId + " not found"));
-        Customer customer = customerDao.find(userId)
-                .orElseThrow(() -> new NotFoundException("Customer with ID " + userId + " not found"));
-
-        if (!issue.getCustomer().getId().equals(customer.getId())) {
-            throw new LogicException("You can only delete issues you created.");
-        }
-        issueDao.remove(issue);
     }
 
     @Transactional
@@ -53,22 +40,15 @@ public class CustomerService {
                 .orElseThrow(() -> new NotFoundException("Customer with ID " + customerId + " not found"));
     }
 
-    public List<Issue> getIssuesFromCustomer(Long id, String orderBy, String order, Integer page) {
+    public List<Issue> getIssuesFromCustomer(Long id, String orderBy, String order, Integer page, Boolean resolved) {
         if (page < 0) {
             throw new LogicException("Page must be greater than 0");
         }
-        // 5 issue per page
-        return issueDao.getIssuesByCustomer(id, orderBy, order, page, 5);
-
-    }
-
-    public List<Issue> getIssuesFromCustomerByStatus(Long id, String status, String orderBy, String order, Integer page) {
-        if (page < 0) {
-            throw new LogicException("Page must be greater than 0");
+        if(resolved == null) {
+            return issueDao.getIssuesByCustomer(id, orderBy, order, page, 5);
         }
         // 5 issue per page
-        return issueDao.getIssuesByCustomerAndStatus(id, status, orderBy, order, page, 5);
-
+        return issueDao.getIssuesByCustomer(id, orderBy, order, page, 5, resolved);
     }
 
 }

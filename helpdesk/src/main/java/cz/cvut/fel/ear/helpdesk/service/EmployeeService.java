@@ -4,9 +4,7 @@ import cz.cvut.fel.ear.helpdesk.dao.EmployeeDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
 import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
-import cz.cvut.fel.ear.helpdesk.entities.IssueAssignment;
 import cz.cvut.fel.ear.helpdesk.entities.Role;
-import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -49,57 +47,6 @@ public class EmployeeService {
         employeeDao.remove(employee);
     }
 
-    @Transactional
-    public void removeIssueAssignmentFromEmployee(Long employeeId, Long issueId) {
-        Employee employee = employeeDao.find(employeeId)
-                .orElseThrow(() -> new NotFoundException("Employee with ID " + employeeId + " does not exist."));
-        Issue issue = issueDao.find(issueId)
-                .orElseThrow(() -> new NotFoundException("Issue with ID " + issueId + " does not exist."));
-
-        IssueAssignment assignmentToRemove = null;
-        for (IssueAssignment assignment : employee.getIssueAssignmentsAssignedByManager()) {
-            if (assignment.getIssue().getId().equals(issueId)) {
-                assignmentToRemove = assignment;
-                break;
-            }
-        }
-
-        if (assignmentToRemove == null) {
-            throw new LogicException("Employee with ID " + employeeId + " is not assigned to the issue with ID " + issueId);
-        }
-
-        employee.removeAssignmentAssignToEmployee(assignmentToRemove);
-
-        employeeDao.update(employee);
-    }
-
-    public void deleteIssue(Long issueId, Long userId) {
-        Issue issue = issueDao.find(issueId)
-                .orElseThrow(() -> new NotFoundException("Issue with ID " + issueId + " not found"));
-
-        Employee employee = employeeDao.find(userId)
-                .orElseThrow(() -> new NotFoundException("Employee with ID " + userId + " not found"));
-
-        if (employee.getRole() != Role.MANAGER) {
-            throw new LogicException("Only managers can delete issues!");
-        }
-        issueDao.remove(issue);
-    }
-
-    public List<Issue> listIssues(Employee employee) {
-        if (employee.getRole() == Role.MANAGER) {
-            return issueDao.findAll()
-                    .stream()
-                    .sorted((i1, i2) -> Integer.compare(i1.getPriority(), i2.getPriority()))
-                    .collect(Collectors.toList());
-        } else {
-            return issueDao.findAllByAssignedEmployee(employee)
-                    .stream()
-                    .sorted((i1, i2) -> Integer.compare(i1.getPriority(), i2.getPriority()))
-                    .collect(Collectors.toList());
-        }
-    }
-
     private Comparator<Issue> getComparator(String orderBy, String order) {
         Comparator<Issue> comparator = switch (orderBy) {
             case "createdDate" -> Comparator.comparing(Issue::getCreatedAt);
@@ -110,41 +57,28 @@ public class EmployeeService {
         return order.equalsIgnoreCase("asc") ? comparator : comparator.reversed();
     }
 
-    public List<Issue> getIssuesFromEmployee(Long id, String orderBy, String order, Integer page) {
+    private List<Issue> getIssuesFromId(Long id) {
         Employee employee = employeeDao.find(id)
                 .orElseThrow(() -> new NotFoundException("Employee with ID " + id + " does not exist."));
-
         if (employee.getRole().equals(Role.MANAGER)) {
-            return issueDao.findIssuesAssignedByManager(employee)
-                    .stream()
-                    .sorted(getComparator(orderBy, order))
-                    .limit((page + 1) * 5L)
-                    .collect(Collectors.toList());
+            return issueDao.findIssuesAssignedByManager(employee);
         }
-        return issueDao.findAllByAssignedEmployee(employee)
-                .stream()
-                .sorted(getComparator(orderBy, order))
-                .limit((page + 1) * 5L)
-                .collect(Collectors.toList());
+        return issueDao.findIssuesAssignedToEmployee(employee);
     }
-
-    public List<Issue> getIssuesFromEmployeeByStatus(Long id, String status, String orderBy, String order, Integer page) {
-        Employee employee = employeeDao.find(id)
-                .orElseThrow(() -> new NotFoundException("Employee with ID " + id + " does not exist."));
-
-        if (employee.getRole().equals(Role.MANAGER)) {
-            return issueDao.findIssuesAssignedByManager(employee)
-                    .stream()
-                    .filter(i -> i.getCurrentStatus().getName().equals(status))
+    public List<Issue> getIssuesFromEmployee(Long id, String orderBy, String order, Integer page, Boolean resolved) {
+        List<Issue> issues = getIssuesFromId(id);
+        if(resolved == null){
+            return issues.stream()
                     .sorted(getComparator(orderBy, order))
-                    .limit((page + 1) * 5L)
+                    .skip(page * 5L)
+                    .limit(5)
                     .collect(Collectors.toList());
         }
-        return issueDao.findAllByAssignedEmployee(employee)
-                .stream()
-                .filter(i -> i.getCurrentStatus().getName().equals(status))
+        return issues.stream()
+                .filter(i -> resolved ? i.getCurrentStatus().getProgress().equals(100) : i.getCurrentStatus().getProgress() < 100)
                 .sorted(getComparator(orderBy, order))
-                .limit((page + 1) * 5L)
+                .skip(page * 5L)
+                .limit(5)
                 .collect(Collectors.toList());
     }
 }

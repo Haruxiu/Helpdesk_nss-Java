@@ -1,12 +1,12 @@
 package cz.cvut.fel.ear.helpdesk.dao;
 
-import cz.cvut.fel.ear.helpdesk.entities.Employee;
-import cz.cvut.fel.ear.helpdesk.entities.Issue;
-import cz.cvut.fel.ear.helpdesk.entities.IssueAssignment;
-import cz.cvut.fel.ear.helpdesk.entities.Status;
+import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;
+import cz.cvut.fel.ear.helpdesk.entities.*;
+import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.*;
 import org.springframework.data.util.Pair;
 import org.springframework.stereotype.Repository;
 
@@ -28,7 +28,7 @@ public class IssueDao extends BaseDao<Issue> {
      * @param employee employee
      * @return list of issues
      */
-    public List<Issue> findAllByAssignedEmployee(Employee employee) {
+    public List<Issue> findIssuesAssignedToEmployee(Employee employee) {
         TypedQuery<Issue> query = entityManager.createQuery(
                 "SELECT i FROM Issue i JOIN i.issueAssignments ia WHERE ia.assignToEmployee = :employee",
                 Issue.class
@@ -55,14 +55,14 @@ public class IssueDao extends BaseDao<Issue> {
     /**
      * Check ordering criteria before insert into query
      *
-     * @param orderBy orderby criteria
+     * @param orderBy order by criteria
      * @param order   ascending or descending
      * @return Pair of order by and order
      */
     private Pair<String, String> checkOrderCriteria(String orderBy, String order) {
 
         if (!orderBy.equals("createdAt") && !orderBy.equals("deadline") && !orderBy.equals("priority")) {
-            throw new IllegalArgumentException("Invalid orderBy parameter");
+            throw new LogicException("Invalid orderBy parameter");
         }
         if (orderBy.equals("createdAt")) {
             orderBy = "created_at";
@@ -82,41 +82,60 @@ public class IssueDao extends BaseDao<Issue> {
      * @return list of issues
      */
     public List<Issue> getIssuesByCustomer(Long id, String orderBy, String order, Integer page, int size) {
-        Pair<String, String> orderCriteria = checkOrderCriteria(orderBy, order);
-        return entityManager.createQuery(
-                        "SELECT i FROM Issue i WHERE i.customer.id = :id ORDER BY i." + orderCriteria.getFirst() + " " + orderCriteria.getSecond(),
-                        Issue.class
-                )
-                .setParameter("id", id)
-                .setFirstResult(page * size)
-                .setMaxResults(size)
-                .getResultList();
+        CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+        CriteriaQuery<Issue> cq = cb.createQuery(Issue.class);
+        Root<Issue> root = cq.from(Issue.class);
+        Join<Issue, Customer> customer = root.join("customer");
+        Predicate predicate = cb.equal(customer.get("id"), id);
+        cq.where(predicate);
+
+        return orderIssuesByCriteria(cq, root, orderBy, order, page, size);
+
     }
 
     /**
      * Get issues by customer and status
      *
-     * @param id      customer id
-     * @param status  issue status
-     * @param orderBy order by issue criteria
-     * @param order   order ascending or descending
-     * @param page    page number
-     * @param size    size of each page
+     * @param id       customer id
+     * @param orderBy  order by issue criteria
+     * @param order    order ascending or descending
+     * @param page     page number
+     * @param size     size of each page
+     * @param resolved if true find only resolved issue, otherwise find unresolved
      * @return list of issues
      */
-    public List<Issue> getIssuesByCustomerAndStatus(Long id, String status, String orderBy, String order, Integer page, int size) {
+    public List<Issue> getIssuesByCustomer(Long id, String orderBy, String order, Integer page, int size, Boolean resolved) {
+        CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+        CriteriaQuery<Issue> cq = cb.createQuery(Issue.class);
+        Root<Issue> root = cq.from(Issue.class);
+        Join<Issue, Customer> customerJoin = root.join("customer");
+        Join<Issue, Status> statusJoin = root.join("currentStatus");
+        Predicate customerPredicate = cb.equal(customerJoin.get("id"), id);
+        Predicate statusPredicate;
+        if (resolved) {
+            statusPredicate = cb.equal(statusJoin.get("progress"), 100);
+        } else {
+            statusPredicate = cb.lessThan(statusJoin.get("progress"), 100);
+        }
+        cq.where(cb.and(customerPredicate, statusPredicate));
+
+        return orderIssuesByCriteria(cq, root, orderBy, order, page, size);
+    }
+
+    private List<Issue> orderIssuesByCriteria(CriteriaQuery<Issue> cq, Root<Issue> root, String orderBy, String order, Integer page, int size) {
         Pair<String, String> orderCriteria = checkOrderCriteria(orderBy, order);
-        return entityManager.createQuery(
-                        "SELECT i FROM Issue i WHERE i.customer.id = :id AND i.currentStatus.name = :status ORDER BY i." + orderCriteria.getFirst() + " " + orderCriteria.getSecond(),
-                        Issue.class
-                )
-                .setParameter("id", id)
-                .setParameter("status", status)
+        CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+        Path<?> path = root.get(orderCriteria.getFirst());
+        if (orderCriteria.getSecond().equals("asc")) {
+            cq.orderBy(cb.asc(path));
+        } else {
+            cq.orderBy(cb.desc(path));
+        }
+        return entityManager.createQuery(cq)
                 .setFirstResult(page * size)
                 .setMaxResults(size)
                 .getResultList();
     }
-
 
     public Optional<Status> findStatusFromIssue(Long issueId, Long statusId) {
         try {
@@ -146,5 +165,11 @@ public class IssueDao extends BaseDao<Issue> {
         } catch (Exception e) {
             return Optional.empty();
         }
+    }
+
+    public List<IssueUpdateResponse> findAllIssueUpdatesOrderByUpdateAt(Long issueId) {
+        return entityManager.createNamedQuery("Issue.findAllIssueUpdatesOrderByUpdateAt", IssueUpdateResponse.class)
+                .setParameter("issueId", issueId)
+                .getResultList();
     }
 }

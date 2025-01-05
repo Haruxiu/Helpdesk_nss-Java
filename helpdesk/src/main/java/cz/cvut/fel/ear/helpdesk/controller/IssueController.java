@@ -1,12 +1,13 @@
 package cz.cvut.fel.ear.helpdesk.controller;
 
-import cz.cvut.fel.ear.helpdesk.dto.CreateIssueRequest;
+import cz.cvut.fel.ear.helpdesk.dto.Issue.CreateIssueRequest;
+import cz.cvut.fel.ear.helpdesk.dto.Issue.GetIssueResponse;
+import cz.cvut.fel.ear.helpdesk.dto.Issue.UpdateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.dto.IssueAssignmentRequest;
-import cz.cvut.fel.ear.helpdesk.dto.IssueUpdateRequest;
-import cz.cvut.fel.ear.helpdesk.dto.UpdateIssueRequest;
+import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateRequest;
+import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;
 import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
-import cz.cvut.fel.ear.helpdesk.entities.IssueUpdate;
 import cz.cvut.fel.ear.helpdesk.entities.User;
 import cz.cvut.fel.ear.helpdesk.security.SecurityUtils;
 import cz.cvut.fel.ear.helpdesk.service.IssueAssignmentService;
@@ -17,7 +18,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
@@ -40,18 +40,18 @@ public class IssueController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public Issue getIssue(@PathVariable Long id) {
-        return issueService.getIssue(id);
+    public GetIssueResponse getIssue(@PathVariable Long id) {
+        return new GetIssueResponse(issueService.getIssue(id));
     }
 
-    @GetMapping(value = "/{id}/employeeAssignTo", produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<Employee> getAllIssueAssignmentsFromIssue(@PathVariable Long id) {
+    @GetMapping(value = "/{id}/employees", produces = MediaType.APPLICATION_JSON_VALUE)
+    public List<Employee> getAllEmployeesFromIssue(@PathVariable Long id) {
         return issueService.getEmployeesAssignToIssue(id);
     }
 
 
     @GetMapping(value = "/{id}/issueUpdates", produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<IssueUpdate> getAllIssueUpdatesFromIssue(@PathVariable Long id) {
+    public List<IssueUpdateResponse> getAllIssueUpdatesFromIssue(@PathVariable Long id) {
         return issueService.getAllIssueUpdatesFromIssue(id);
     }
 
@@ -80,7 +80,7 @@ public class IssueController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     // todo need authorized user
     public void deleteIssue(@PathVariable Long id) {
-        issueService.deleteIssue(id);
+        issueService.deleteIssue(id, SecurityUtils.getCurrentUser().getId());
     }
 
     @PostMapping(value = "/{id}/issueAssignments", consumes = MediaType.APPLICATION_JSON_VALUE)
