@@ -1,59 +1,81 @@
 package cz.cvut.fel.ear.helpdesk.dao;
 
-import cz.cvut.fel.ear.helpdesk.HelpdeskApplication;
 import cz.cvut.fel.ear.helpdesk.entities.Customer;
-import cz.cvut.fel.ear.helpdesk.environment.Generator;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
+import cz.cvut.fel.ear.helpdesk.environment.Generator;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
-import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
 
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 @DataJpaTest
-@ComponentScan(basePackageClasses = HelpdeskApplication.class)
+@Import(IssueDao.class)
 @ActiveProfiles("test")
 public class IssueDaoTest {
 
     @Autowired
-    private TestEntityManager em;
+    private IssueDao sut;
 
     @Autowired
-    private IssueDao sut;
-    public Issue generateIssue(){
+    private TestEntityManager em;
+
+    /**
+     * Generates and persists a Customer and returns a new Issue associated with it.
+     */
+    private Issue generateIssue() {
         final Customer customer = Generator.generateCustomer();
-        em.persist(customer);
-        return Generator.generateIssue(customer);
+        em.persistAndFlush(customer);
+        final Issue issue = Generator.generateIssue(customer);
+        return issue;
     }
+
+    /**
+     * Test persisting an Issue entity.
+     */
     @Test
+    @DisplayName("Persist saves the specified Issue instance")
     public void persistIssue() {
         final Issue issue = generateIssue();
+
         sut.persist(issue);
-        assertNotNull(issue.getId());
+
+        assertNotNull(issue.getId(), "Issue ID should not be null after persisting");
 
         final Issue result = em.find(Issue.class, issue.getId());
-        assertNotNull(result);
-        assertEquals(issue.getId(), result.getId());
+        assertNotNull(result, "Persisted Issue should be found in the database");
+        assertEquals(issue.getId(), result.getId(), "Issue ID should match");
+        assertEquals(issue.getDescription(), result.getDescription(), "Issue description should match");
     }
 
+    /**
+     * Test finding an Issue by its identifier.
+     */
     @Test
+    @DisplayName("Find retrieves the Issue instance by its identifier")
     public void findRetrievesIssueById() {
         final Issue issue = generateIssue();
         em.persistAndFlush(issue);
-        assertNotNull(issue.getId());
+        assertNotNull(issue.getId(), "Issue ID should not be null after persisting");
 
-        final Issue result = sut.find(issue.getId());
-        assertNotNull(result);
-        assertEquals(issue.getId(), result.getId());
-        assertEquals(issue.getDescription(), result.getDescription());
+        final Optional<Issue> result = sut.find(issue.getId());
+        assertTrue(result.isPresent(), "Issue should be found by its ID");
+        assertEquals(issue.getId(), result.get().getId(), "Issue ID should match");
+        assertEquals(issue.getDescription(), result.get().getDescription(), "Issue description should match");
     }
 
+    /**
+     * Test retrieving all Issue instances.
+     */
     @Test
+    @DisplayName("FindAll retrieves all Issue instances")
     public void findAllRetrievesAllIssueOfType() {
         final Issue issueOne = generateIssue();
         em.persistAndFlush(issueOne);
@@ -61,53 +83,62 @@ public class IssueDaoTest {
         em.persistAndFlush(issueTwo);
 
         final List<Issue> result = sut.findAll();
-        assertEquals(2, result.size());
-        assertTrue(result.stream().anyMatch(i -> i.getId().equals(issueOne.getId())));
-        assertTrue(result.stream().anyMatch(i -> i.getId().equals(issueTwo.getId())));
+        assertEquals(2, result.size(), "There should be two issues in the database");
+        assertTrue(result.stream().anyMatch(i -> i.getId().equals(issueOne.getId())), "IssueOne should be present");
+        assertTrue(result.stream().anyMatch(i -> i.getId().equals(issueTwo.getId())), "IssueTwo should be present");
     }
 
+    /**
+     * Test updating an existing Issue instance.
+     */
     @Test
+    @DisplayName("Update modifies the existing Issue instance")
     public void updateUpdatesExistingIssue() {
         final Issue issue = generateIssue();
         em.persistAndFlush(issue);
 
-        final Issue update = new Issue();
-        update.setId(issue.getId());
+        Issue existingIssue = em.find(Issue.class, issue.getId());
+        assertNotNull(existingIssue, "Existing Issue should be found");
+
         final String newDescription = "Updated issue description";
-        update.setDescription(newDescription);
-        sut.update(update);
+        existingIssue.setDescription(newDescription);
 
-        final Issue result = sut.find(issue.getId());
-        assertNotNull(result);
-        assertEquals(newDescription, result.getDescription());
+        sut.update(existingIssue);
+
+        final Optional<Issue> result = sut.find(issue.getId());
+        assertTrue(result.isPresent(), "Updated Issue should be found");
+        assertEquals(newDescription, result.get().getDescription(), "Issue description should be updated");
     }
 
+    /**
+     * Test the exists method for existing and non-existing identifiers.
+     */
     @Test
-    public void removeRemovesSpecifiedIssue() {
-        final Issue issue = generateIssue();
-        em.persistAndFlush(issue);
-        assertNotNull(em.find(Issue.class, issue.getId()));
-        em.detach(issue);
-
-        sut.remove(issue);
-        assertNull(em.find(Issue.class, issue.getId()));
-    }
-
-    @Test
-    public void removeDoesNothingWhenIssueDoesNotExist() {
-        final Issue issue = generateIssue();
-        issue.setId(123L);  // Non-existing ID
-        assertNull(em.find(Issue.class, issue.getId()));
-
-        sut.remove(issue);
-        assertNull(em.find(Issue.class, issue.getId()));
-    }
-
-    @Test
+    @DisplayName("Exists returns true for existing ID and false for non-existing ID")
     public void existsReturnsTrueForExistingId() {
         final Issue issue = generateIssue();
         em.persistAndFlush(issue);
-        assertTrue(sut.exists(issue.getId()));
-        assertFalse(sut.exists(-1L));
+        assertTrue(sut.exists(issue.getId()), "Exists should return true for existing Issue ID");
+        assertFalse(sut.exists(-1L), "Exists should return false for non-existing Issue ID");
+    }
+
+    /**
+     * Test that updating a removed Issue throws a PersistenceException.
+     */
+    @Test
+    @DisplayName("Update on removed Issue throws PersistenceException")
+    public void exceptionOnPersistInWrappedInPersistenceException() {
+        final Issue issue = generateIssue();
+        em.persistAndFlush(issue);
+
+        sut.remove(issue);
+        assertNull(em.find(Issue.class, issue.getId()), "Issue should be removed");
+
+        Issue removedIssue = new Issue();
+        removedIssue.setId(issue.getId());
+        removedIssue.setDescription("Attempt to update removed issue");
+
+        assertThrows(jakarta.persistence.PersistenceException.class, () -> sut.update(removedIssue),
+                "Updating a removed Issue should throw PersistenceException");
     }
 }

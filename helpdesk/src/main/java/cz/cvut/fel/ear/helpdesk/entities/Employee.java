@@ -16,10 +16,10 @@ import java.util.List;
         @NamedQuery(name = "Employee.findByUsername", query = "SELECT emp FROM Employee emp WHERE emp.username = :username")
 })
 public class Employee extends User {
-    @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    @Column(name = "id", nullable = false)
-    private Long id;
+//    @Id
+//    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+//    @Column(name = "id", nullable = false)
+//    private Long id;
 
 //    @ManyToOne(fetch = FetchType.LAZY, optional = false)
 //    @JoinColumn(name = "user_id", nullable = false)
@@ -32,14 +32,14 @@ public class Employee extends User {
     @Column(name = "year_of_experience")
     private Integer yearOfExperience;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "department_id")
     private Department department;
 
-    @OneToMany(mappedBy = "assignByManager", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "assignByManager", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<IssueAssignment> issueAssignmentsAssignedByManager = new ArrayList<>();
 
-    @OneToMany(mappedBy = "assignToEmployee", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "assignToEmployee", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<IssueAssignment> issueAssignmentsAssignedToEmployee = new ArrayList<>();
 
     /**
