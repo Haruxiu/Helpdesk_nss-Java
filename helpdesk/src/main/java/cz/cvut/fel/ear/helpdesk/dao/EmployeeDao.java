@@ -15,12 +15,12 @@ public class EmployeeDao extends BaseDao<Employee> {
         super(Employee.class);
     }
 
-    public List<Employee> findEmployeesByIssue(Long issueId) {
-        return em.createNamedQuery("Employee.findByIssue", Employee.class)
-                .setParameter("issueId", issueId)
-                .getResultList();
-    }
-
+    /**
+     * Find employee by username
+     *
+     * @param username username of employee
+     * @return employee with given username
+     */
     public Optional<Employee> findByUsername(String username) {
         try {
             Employee employee = em.createNamedQuery("Employee.findByUsername", Employee.class)

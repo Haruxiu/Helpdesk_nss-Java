@@ -9,6 +9,9 @@ import lombok.Setter;
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
+/*
+ * Class representing the status of the login.
+ */
 public class LoginStatus {
     private boolean loggedIn;
     private boolean success;

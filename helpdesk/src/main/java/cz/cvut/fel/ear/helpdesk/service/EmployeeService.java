@@ -47,6 +47,13 @@ public class EmployeeService {
         employeeDao.remove(employee);
     }
 
+    /**
+     * Get comparator based on orderBy and order parameters
+     *
+     * @param orderBy orderBy parameter
+     * @param order   desc or asc
+     * @return comparator
+     */
     private Comparator<Issue> getComparator(String orderBy, String order) {
         Comparator<Issue> comparator = switch (orderBy) {
             case "createdDate" -> Comparator.comparing(Issue::getCreatedAt);
@@ -57,6 +64,12 @@ public class EmployeeService {
         return order.equalsIgnoreCase("asc") ? comparator : comparator.reversed();
     }
 
+    /**
+     * Get issues associated to employee by given id
+     *
+     * @param id employee id
+     * @return list of issues
+     */
     private List<Issue> getIssuesFromId(Long id) {
         Employee employee = employeeDao.find(id)
                 .orElseThrow(() -> new NotFoundException("Employee with ID " + id + " does not exist."));
@@ -65,9 +78,20 @@ public class EmployeeService {
         }
         return issueDao.findIssuesAssignedToEmployee(employee);
     }
+
+    /**
+     * Get issues associated to employee by given id order by criteria
+     *
+     * @param id       employee id
+     * @param orderBy  orderBy parameter
+     * @param order    desc or asc
+     * @param page     page number
+     * @param resolved resolved or not
+     * @return list of issues
+     */
     public List<Issue> getIssuesFromEmployee(Long id, String orderBy, String order, Integer page, Boolean resolved) {
         List<Issue> issues = getIssuesFromId(id);
-        if(resolved == null){
+        if (resolved == null) {
             return issues.stream()
                     .sorted(getComparator(orderBy, order))
                     .skip(page * 5L)

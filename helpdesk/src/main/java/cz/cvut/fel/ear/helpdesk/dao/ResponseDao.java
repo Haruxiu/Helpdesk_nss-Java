@@ -10,5 +10,4 @@ public class ResponseDao extends BaseDao<Response> {
         super(Response.class);
     }
 
-    // Add any specific methods for Response if needed
 }

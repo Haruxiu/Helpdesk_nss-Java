@@ -10,12 +10,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.logging.Logger;
 
 @RestController
 @RequestMapping("/api/v1/customers")
 public class CustomerController {
-    private static final Logger LOG = Logger.getLogger(CustomerController.class.getName());
     private CustomerService customerService;
 
     @Autowired
@@ -23,6 +21,16 @@ public class CustomerController {
         this.customerService = customerService;
     }
 
+    /**
+     * Get issues by customer
+     *
+     * @param id       specific customer id
+     * @param resolved return only resolved issues
+     * @param orderBy  order by issue field
+     * @param order    asc or desc
+     * @param page     page number
+     * @return list of issues response
+     */
     @GetMapping(value = "/{id}/issues", produces = MediaType.APPLICATION_JSON_VALUE)
     public List<GetIssueResponse> getIssuesByCustomer(@PathVariable Long id,
                                                       @RequestParam(value = "resolved", required = false) Boolean resolved,
@@ -35,6 +43,12 @@ public class CustomerController {
                 .toList();
     }
 
+    /**
+     * Get customer by id
+     *
+     * @param id specific customer id
+     * @return customer
+     */
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public Customer getCustomer(@PathVariable Long id) {
         return customerService.findCustomerById(id);

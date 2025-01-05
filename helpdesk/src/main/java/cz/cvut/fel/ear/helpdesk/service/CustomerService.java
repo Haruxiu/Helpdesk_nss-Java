@@ -44,7 +44,7 @@ public class CustomerService {
         if (page < 0) {
             throw new LogicException("Page must be greater than 0");
         }
-        if(resolved == null) {
+        if (resolved == null) {
             return issueDao.getIssuesByCustomer(id, orderBy, order, page, 5);
         }
         // 5 issue per page

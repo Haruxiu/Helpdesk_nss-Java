@@ -16,14 +16,6 @@ import java.util.List;
         @NamedQuery(name = "Customer.findByUsername", query = "SELECT c FROM Customer c WHERE c.username = :username")
 })
 public class Customer extends User {
-//    @Id
-//    @GeneratedValue(strategy = GenerationType.SEQUENCE)
-//    @Column(name = "id", nullable = false)
-//    private Long id;
-
-//    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-//    @JoinColumn(name = "user_id", nullable = false)
-//    private User user;
 
     @OneToMany(mappedBy = "customer")
     private List<Comment> comments = new ArrayList<>();

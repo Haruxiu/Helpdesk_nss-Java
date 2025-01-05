@@ -25,6 +25,16 @@ public class EmployeeController {
         this.employeeService = employeeService;
     }
 
+    /**
+     * Get issues from employees id
+     *
+     * @param id       employee id
+     * @param resolved if issue is resolved
+     * @param orderBy  order by issue criteria
+     * @param order    order asc or desc
+     * @param page     page number
+     * @return list of issues response
+     */
     @GetMapping(value = "/{id}/issues", produces = MediaType.APPLICATION_JSON_VALUE)
     public List<GetIssueResponse> getIssuesByEmployee(@PathVariable Long id,
                                                       @RequestParam(value = "resolved", required = false) Boolean resolved,

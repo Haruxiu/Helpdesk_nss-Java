@@ -8,6 +8,9 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
 import java.util.*;
 
+/**
+ * Class representing the user details.
+ */
 public class UserDetails implements org.springframework.security.core.userdetails.UserDetails {
     @Getter
     private final User user;
@@ -18,8 +21,10 @@ public class UserDetails implements org.springframework.security.core.userdetail
         Objects.requireNonNull(user);
         this.user = user;
         this.authorities = new HashSet<>();
+        // add role based on user class
         authorities.add(new SimpleGrantedAuthority("ROLE_" + user.getClass().getSimpleName().toUpperCase()));
         if (user instanceof Employee employee) {
+            //add role based on employee role
             authorities.add(new SimpleGrantedAuthority(employee.getRole().toString()));
         }
     }

@@ -30,6 +30,12 @@ public class DefaultAuthenticationProvider implements AuthenticationProvider {
         this.passwordEncoder = passwordEncoder;
     }
 
+    /**
+     * Authenticates user based on provided credentials.
+     *
+     * @param authentication authentication token
+     * @return authenticated token
+     */
     @Override
     public Authentication authenticate(Authentication authentication) throws AuthenticationException {
         final String username = authentication.getPrincipal().toString();

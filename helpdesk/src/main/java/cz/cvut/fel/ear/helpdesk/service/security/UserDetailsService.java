@@ -6,7 +6,6 @@ import cz.cvut.fel.ear.helpdesk.entities.Customer;
 import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.security.model.UserDetails;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +22,12 @@ public class UserDetailsService implements org.springframework.security.core.use
         this.employeeDao = employeeDao;
     }
 
+    /**
+     * Load customer or employee by username
+     *
+     * @param username username
+     * @return UserDetails
+     */
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         final Optional<Customer> customer = customerDao.findByUsername(username);

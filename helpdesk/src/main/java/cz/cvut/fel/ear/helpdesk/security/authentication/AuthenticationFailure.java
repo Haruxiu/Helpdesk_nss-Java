@@ -21,6 +21,13 @@ public class AuthenticationFailure implements AuthenticationFailureHandler {
         this.mapper = mapper;
     }
 
+    /**
+     * Method is called when authentication fails.
+     *
+     * @param httpServletRequest  request
+     * @param httpServletResponse response
+     * @param e                   exception
+     */
     @Override
     public void onAuthenticationFailure(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse,
                                         AuthenticationException e) throws IOException {

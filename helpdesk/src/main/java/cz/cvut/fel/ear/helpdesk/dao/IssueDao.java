@@ -122,6 +122,17 @@ public class IssueDao extends BaseDao<Issue> {
         return orderIssuesByCriteria(cq, root, orderBy, order, page, size);
     }
 
+    /**
+     * Method to order issues by criteria
+     *
+     * @param cq      CriteriaQuery
+     * @param root    Root
+     * @param orderBy order by issue criteria
+     * @param order   order ascending or descending
+     * @param page    page number
+     * @param size    size of each page
+     * @return list of issues
+     */
     private List<Issue> orderIssuesByCriteria(CriteriaQuery<Issue> cq, Root<Issue> root, String orderBy, String order, Integer page, int size) {
         Pair<String, String> orderCriteria = checkOrderCriteria(orderBy, order);
         CriteriaBuilder cb = entityManager.getCriteriaBuilder();
@@ -137,6 +148,12 @@ public class IssueDao extends BaseDao<Issue> {
                 .getResultList();
     }
 
+    /**
+     * Find status from issueType collection of statuses
+     *
+     * @param issueId  issue id
+     * @param statusId status id
+     */
     public Optional<Status> findStatusFromIssue(Long issueId, Long statusId) {
         try {
             Status status = entityManager.createQuery(
@@ -152,6 +169,13 @@ public class IssueDao extends BaseDao<Issue> {
         }
     }
 
+    /**
+     * Find issue assignment by issue and employee, check if issue is assigned to employee
+     *
+     * @param issueId    issueId
+     * @param employeeId employeeId
+     * @return issue assignment
+     */
     public Optional<IssueAssignment> findIssueAssignmentByIssueAndEmployee(Long issueId, Long employeeId) {
         try {
             IssueAssignment issueAssignment = entityManager.createQuery(
@@ -167,6 +191,12 @@ public class IssueDao extends BaseDao<Issue> {
         }
     }
 
+    /**
+     * Fund issue updates from issue order by updateAt
+     *
+     * @param issueId issueId
+     * @return list of issue updates
+     */
     public List<IssueUpdateResponse> findAllIssueUpdatesOrderByUpdateAt(Long issueId) {
         return entityManager.createNamedQuery("Issue.findAllIssueUpdatesOrderByUpdateAt", IssueUpdateResponse.class)
                 .setParameter("issueId", issueId)

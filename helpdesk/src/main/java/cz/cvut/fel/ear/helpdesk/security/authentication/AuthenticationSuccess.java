@@ -22,6 +22,13 @@ public class AuthenticationSuccess implements AuthenticationSuccessHandler, Logo
         this.mapper = mapper;
     }
 
+    /**
+     * Method is called when authentication is successful.
+     *
+     * @param httpServletRequest  request
+     * @param httpServletResponse response
+     * @param authentication      authentication
+     */
     @Override
     public void onAuthenticationSuccess(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse,
                                         Authentication authentication) throws IOException {

@@ -19,6 +19,10 @@ import org.springframework.transaction.support.TransactionTemplate;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Initializes the system with default users data
+ * insert default customer, employee and manager to the database if not exists
+ */
 @Component
 public class SystemInitializer {
 
@@ -47,7 +51,9 @@ public class SystemInitializer {
         this.passwordEncoder = passwordEncoder;
     }
 
-
+    /**
+     * Insert testing users to the database
+     */
     @PostConstruct
     private void initSystem() {
         TransactionTemplate txTemplate = new TransactionTemplate(txManager);

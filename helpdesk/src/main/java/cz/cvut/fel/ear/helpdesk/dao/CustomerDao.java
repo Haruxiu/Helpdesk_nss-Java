@@ -13,6 +13,12 @@ public class CustomerDao extends BaseDao<Customer> {
         super(Customer.class);
     }
 
+    /**
+     * Find customer by username
+     *
+     * @param username username of the customer
+     * @return customer with the given username
+     */
     public Optional<Customer> findByUsername(String username) {
         try {
             Customer customer = em.createNamedQuery("Customer.findByUsername", Customer.class)

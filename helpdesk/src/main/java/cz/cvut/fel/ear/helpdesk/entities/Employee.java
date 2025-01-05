@@ -16,15 +16,6 @@ import java.util.List;
         @NamedQuery(name = "Employee.findByUsername", query = "SELECT emp FROM Employee emp WHERE emp.username = :username")
 })
 public class Employee extends User {
-//    @Id
-//    @GeneratedValue(strategy = GenerationType.SEQUENCE)
-//    @Column(name = "id", nullable = false)
-//    private Long id;
-
-//    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-//    @JoinColumn(name = "user_id", nullable = false)
-//    private User user;
-
     @Column(name = "role", nullable = false, length = 50)
     @Enumerated(EnumType.STRING)
     private Role role;
