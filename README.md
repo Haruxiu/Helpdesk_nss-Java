@@ -1,7 +1,7 @@
 # Helpdesk – Systém pro správu úkolů s kalendářem a rolovým přístupem  
-**B6B36EAR – CP1/CP2**  
-**Autoři**: Jonáš Turňa, Trinh Dinh Quang  
-**Semestr**: Zimní semestr 2024/2025  
+**B6B36NSS – CP1/CP2**  
+**Autoři**: Jonáš Turňa, Trinh Dinh Quang, Dinh Phuc Thinh, Jan Plaček
+**Semestr**: Letní semestr 2024/2025  
 
 ---
 
