@@ -4,11 +4,13 @@ import cz.cvut.fel.ear.helpdesk.dao.CustomerDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueTypeDao;
 import cz.cvut.fel.ear.helpdesk.dto.Issue.CreateIssueRequest;
+import cz.cvut.fel.ear.helpdesk.dto.Issue.GetIssueResponse;
 import cz.cvut.fel.ear.helpdesk.dto.Issue.UpdateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;
 import cz.cvut.fel.ear.helpdesk.entities.*;
 import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
+import cz.cvut.fel.ear.helpdesk.pipeline.factory.IssuePipelineFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,27 +25,25 @@ public class IssueService {
     private final IssueDao issueDao;
     private final CustomerDao customerDao;
     private final IssueTypeDao issueTypeDao;
+    private final IssuePipelineFactory pipelineFactory;
+
 
     @Autowired
-    public IssueService(IssueDao issueDao, CustomerDao customerDao, IssueTypeDao issueTypeDao) {
+    public IssueService(IssueDao issueDao, CustomerDao customerDao, IssueTypeDao issueTypeDao, IssuePipelineFactory pipelineFactory) {
         this.issueDao = issueDao;
         this.customerDao = customerDao;
         this.issueTypeDao = issueTypeDao;
+        this.pipelineFactory = pipelineFactory;
     }
 
     @Transactional
-    public Issue createIssue(CreateIssueRequest request, Long customerId) {
-        Issue issue = new Issue();
-        Customer customer = customerDao.find(customerId)
-                .orElseThrow(() -> new NotFoundException("Customer with ID " + customerId + " does not exist."));
-
-        issue.setCustomer(customer);
-        issue.setCreatedAt(OffsetDateTime.now());
-        issue.setName(request.getName());
-        issue.setDescription(request.getDescription());
-        issueDao.persist(issue);
-        return issue;
+    public GetIssueResponse createIssue(CreateIssueRequest request, Long customerId) {
+        request.setCustomerId(customerId);
+        request.setName(request.getName().trim());
+        request.setDescription(request.getDescription().trim());
+        return pipelineFactory.createIssuePipeline().process(request);
     }
+
 
     public Issue getIssue(Long id) {
         return issueDao.find(id)

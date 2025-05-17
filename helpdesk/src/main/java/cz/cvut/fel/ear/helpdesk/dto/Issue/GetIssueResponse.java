@@ -16,6 +16,7 @@ public class GetIssueResponse {
     private Integer priority;
     private Integer currentStatusProgress;
     private String customerName;
+    private Long id;
 
     public GetIssueResponse(Issue issue) {
         this.name = issue.getName();
@@ -25,5 +26,6 @@ public class GetIssueResponse {
         this.priority = issue.getPriority();
         this.currentStatusProgress = issue.getCurrentStatus().getProgress();
         this.customerName = issue.getCustomer().getUsername();
+        this.id = issue.getId();
     }
 }
