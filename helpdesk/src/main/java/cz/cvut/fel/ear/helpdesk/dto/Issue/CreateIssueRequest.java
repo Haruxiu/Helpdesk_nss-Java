@@ -8,4 +8,5 @@ import lombok.Setter;
 public class CreateIssueRequest {
     private String description;
     private String name;
+    private Long customerId;
 }
