@@ -3,7 +3,9 @@ package cz.cvut.fel.ear.helpdesk.pipeline.filters;
 import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateRequest;
 import cz.cvut.fel.ear.helpdesk.exception.ValidationException;
 import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
+import org.springframework.stereotype.Component;
 
+@Component
 public class ValidateIssueUpdateDTOFilter implements Filter<IssueUpdateRequest, IssueUpdateRequest> {
 
     @Override

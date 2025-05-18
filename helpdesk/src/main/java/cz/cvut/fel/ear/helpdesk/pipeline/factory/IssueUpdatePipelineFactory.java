@@ -9,6 +9,7 @@ import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
 import cz.cvut.fel.ear.helpdesk.pipeline.Pipe;
 import cz.cvut.fel.ear.helpdesk.pipeline.filters.CreateIssueUpdateEntityFilter;
 import cz.cvut.fel.ear.helpdesk.pipeline.filters.EntityToIssueUpdateResponseFilter;
+import cz.cvut.fel.ear.helpdesk.pipeline.filters.LogIssueUpdateAuditFilter;
 import cz.cvut.fel.ear.helpdesk.pipeline.filters.ValidateIssueUpdateDTOFilter;
 import org.springframework.stereotype.Component;
 
@@ -26,14 +27,17 @@ public class IssueUpdatePipelineFactory {
     }
 
     public Pipe<IssueUpdateRequest, IssueUpdateResponse> create(Long issueId, Employee author) {
-        ValidateIssueUpdateDTOFilter validate = new ValidateIssueUpdateDTOFilter();
+        ValidateIssueUpdateDTOFilter validate   = new ValidateIssueUpdateDTOFilter();
+        CreateIssueUpdateEntityFilter create    = new CreateIssueUpdateEntityFilter(issueDao, issueUpdateDao, issueId, author);
+        LogIssueUpdateAuditFilter      audit    = new LogIssueUpdateAuditFilter();
+        EntityToIssueUpdateResponseFilter toDto = new EntityToIssueUpdateResponseFilter();
 
-        CreateIssueUpdateEntityFilter createEntity =
-                new CreateIssueUpdateEntityFilter(issueDao, issueUpdateDao, issueId, author);
-
-        EntityToIssueUpdateResponseFilter toResponse = new EntityToIssueUpdateResponseFilter();
-
-        List<Filter> filters = List.of(validate, createEntity, toResponse);
+        List<Filter> filters = List.of(
+                validate,
+                create,
+                audit,
+                toDto
+        );
 
         return input -> {
             Object current = input;
