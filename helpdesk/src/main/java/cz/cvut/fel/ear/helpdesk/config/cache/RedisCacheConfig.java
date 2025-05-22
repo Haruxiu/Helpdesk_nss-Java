@@ -1,4 +1,4 @@
-package cz.cvut.fel.ear.helpdesk.cache;
+package cz.cvut.fel.ear.helpdesk.config.cache;
 
 import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.EnableCaching;
