@@ -7,6 +7,7 @@ import cz.cvut.fel.ear.helpdesk.entities.Issue;
 import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,10 +36,13 @@ public class CustomerService {
         customerDao.remove(customer);
     }
 
+    @Cacheable(value = "customer", key = "#customerId" )
     public Customer findCustomerById(Long customerId) {
         return customerDao.find(customerId)
                 .orElseThrow(() -> new NotFoundException("Customer with ID " + customerId + " not found"));
     }
+
+
     public List<Issue> getIssuesFromCustomer(Long id, String orderBy, String order, Integer page, Boolean resolved) {
         if (page < 0) {
             throw new LogicException("Page must be greater than 0");

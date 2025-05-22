@@ -12,6 +12,7 @@ import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import cz.cvut.fel.ear.helpdesk.pipeline.factory.IssuePipelineFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,7 +45,7 @@ public class IssueService {
         return pipelineFactory.createIssuePipeline().process(request);
     }
 
-
+    @Cacheable(value = "issue", key = "#id" )
     public Issue getIssue(Long id) {
         return issueDao.find(id)
                 .orElseThrow(() -> new NotFoundException("Issue with ID " + id + " does not exist."));
@@ -105,6 +106,7 @@ public class IssueService {
      * @param id ID of issue
      * @return List of employees
      */
+    @Cacheable(value = "employeesByIssue", key = "#id")
     public List<Employee> getEmployeesAssignToIssue(Long id) {
         Issue issue = issueDao.find(id)
                 .orElseThrow(() -> new NotFoundException("Issue with ID " + id + " does not exist."));
@@ -119,6 +121,7 @@ public class IssueService {
      * @param id ID of issue
      * @return List of issue updates
      */
+    @Cacheable(value = "issueUpdatesByIssue", key = "#id")
     public List<IssueUpdateResponse> getAllIssueUpdatesFromIssue(Long id) {
         return issueDao.findAllIssueUpdatesOrderByUpdateAt(id);
     }
