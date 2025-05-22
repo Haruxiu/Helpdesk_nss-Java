@@ -10,7 +10,9 @@ import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;
 import cz.cvut.fel.ear.helpdesk.entities.*;
 import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
+import cz.cvut.fel.ear.helpdesk.pipeline.pipes.IssueContextPipe;
 import cz.cvut.fel.ear.helpdesk.pipeline.factory.IssuePipelineFactory;
+import cz.cvut.fel.ear.helpdesk.service.context.IssueContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,13 +39,12 @@ public class IssueService {
     }
 
     @Transactional
-    public GetIssueResponse createIssue(CreateIssueRequest request, Long customerId) {
-        request.setCustomerId(customerId);
-        request.setName(request.getName().trim());
-        request.setDescription(request.getDescription().trim());
-        return pipelineFactory.createIssuePipeline().process(request);
+    public GetIssueResponse createIssue(CreateIssueRequest request, Long userId) {
+        IssueContext context = new IssueContext(request, userId);
+        IssueContextPipe pipe = pipelineFactory.createIssuePipeline();
+        pipe.execute(context);
+        return new GetIssueResponse(context.getIssue());
     }
-
 
     public Issue getIssue(Long id) {
         return issueDao.find(id)
