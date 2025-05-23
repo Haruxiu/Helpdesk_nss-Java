@@ -1,51 +1,35 @@
 package cz.cvut.fel.ear.helpdesk.pipeline.factory;
 
-import cz.cvut.fel.ear.helpdesk.dto.Issue.CreateIssueRequest;
-import cz.cvut.fel.ear.helpdesk.dto.Issue.GetIssueResponse;
 import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
-import cz.cvut.fel.ear.helpdesk.pipeline.Pipe;
-import cz.cvut.fel.ear.helpdesk.pipeline.filters.*;
+import cz.cvut.fel.ear.helpdesk.pipeline.pipes.IssueContextPipe;
+import cz.cvut.fel.ear.helpdesk.service.context.IssueContext;
+import cz.cvut.fel.ear.helpdesk.pipeline.filters.IssueBuildFilter;
+import cz.cvut.fel.ear.helpdesk.pipeline.filters.IssuePersistFilter;
+import cz.cvut.fel.ear.helpdesk.pipeline.filters.IssueValidationFilter;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Component
 public class IssuePipelineFactory {
 
-    private final ValidateIssueDTOFilter validateIssueDTOFilter;
-    private final CreateIssueEntityFilter createIssueEntityFilter;
-    private final AutoSetDeadlineFilter autoSetDeadlineFilter;
-    private final LogAuditFilter logAuditFilter;
-    private final EntityToResponseFilter entityToResponseFilter;
+    private final List<Filter<IssueContext>> filters;
 
     public IssuePipelineFactory(
-            ValidateIssueDTOFilter validateIssueDTOFilter,
-            CreateIssueEntityFilter createIssueEntityFilter,
-            AutoSetDeadlineFilter autoSetDeadlineFilter,
-            LogAuditFilter logAuditFilter,
-            EntityToResponseFilter entityToResponseFilter) {
-        this.validateIssueDTOFilter = validateIssueDTOFilter;
-        this.createIssueEntityFilter = createIssueEntityFilter;
-        this.autoSetDeadlineFilter = autoSetDeadlineFilter;
-        this.logAuditFilter = logAuditFilter;
-        this.entityToResponseFilter = entityToResponseFilter;
+            IssueValidationFilter validationFilter,
+            IssueBuildFilter buildFilter,
+            IssuePersistFilter persistFilter
+    ) {
+        this.filters = List.of(
+                validationFilter,
+                buildFilter,
+                persistFilter
+        );
     }
 
-    public Pipe<CreateIssueRequest, GetIssueResponse> createIssuePipeline() {
-        List<Filter> filters = new ArrayList<>();
-        filters.add(validateIssueDTOFilter);
-        filters.add(createIssueEntityFilter);
-        filters.add(autoSetDeadlineFilter);
-        filters.add(logAuditFilter);
-        filters.add(entityToResponseFilter);
-
-        return input -> {
-            Object current = input;
-            for (Filter filter : filters) {
-                current = filter.execute(current);
-            }
-            return (GetIssueResponse) current;
-        };
+    public IssueContextPipe createIssuePipeline() {
+        return new IssueContextPipe(filters);
     }
 }
+
+

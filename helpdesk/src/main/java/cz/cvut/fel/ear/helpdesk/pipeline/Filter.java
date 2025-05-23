@@ -1,5 +1,5 @@
 package cz.cvut.fel.ear.helpdesk.pipeline;
 
-public interface Filter<T, R> {
-    R execute(T input);
+public interface Filter <T>{
+    void process(T context);
 }
