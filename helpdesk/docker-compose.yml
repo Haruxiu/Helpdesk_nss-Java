@@ -13,6 +13,8 @@ services:
     container_name: kafka
     depends_on:
       - zookeeper
+    volumes:
+      - kafkadata:/var/lib/kafka/data
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
@@ -24,6 +26,8 @@ services:
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.11.1
     container_name: elasticsearch
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
     environment:
       - discovery.type=single-node
       - xpack.security.enabled=false  # optional: disable login for dev
@@ -78,3 +82,5 @@ services:
     restart: always
 volumes:
   helpdesk-data:
+  kafkadata:
+  esdata:

@@ -1,4 +1,4 @@
-package cz.cvut.fel.ear.helpdesk.kafka.config;
+package cz.cvut.fel.ear.helpdesk.config.kafka;
 
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
