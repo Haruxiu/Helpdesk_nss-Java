@@ -57,7 +57,6 @@ public class IssueController {
         return issueService.getEmployeesAssignToIssue(id);
     }
 
-
     @GetMapping(value = "/{id}/issueUpdates", produces = MediaType.APPLICATION_JSON_VALUE)
     public List<IssueUpdateResponse> getAllIssueUpdatesFromIssue(@PathVariable Long id) {
         return issueService.getAllIssueUpdatesFromIssue(id);
@@ -68,16 +67,13 @@ public class IssueController {
     @PreAuthorize("hasRole('CUSTOMER')")
     public ResponseEntity<Void> createIssue(@RequestBody CreateIssueRequest request) {
         User user = SecurityUtils.getCurrentUser();
-        Issue createdIssue = issueService.createIssue(request, user.getId());
-
+        GetIssueResponse createdIssue = issueService.createIssue(request, user.getId());
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(createdIssue.getId())
                 .toUri();
-
         return ResponseEntity.created(location).build();
     }
-
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.NO_CONTENT)

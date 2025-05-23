@@ -1,5 +1,13 @@
 version: "3.8"
 services:
+  redis:
+    image: redis:7.0-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+
   zookeeper:
     image: confluentinc/cp-zookeeper:7.7.1
     container_name: zookeeper
@@ -80,7 +88,11 @@ services:
     volumes:
         - helpdesk-data:/var/lib/postgresql/data
     restart: always
+
+
 volumes:
   helpdesk-data:
   kafkadata:
   esdata:
+  redisdata:
+

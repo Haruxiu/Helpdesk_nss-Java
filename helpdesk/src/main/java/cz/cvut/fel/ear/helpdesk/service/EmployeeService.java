@@ -6,6 +6,7 @@ import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
 import cz.cvut.fel.ear.helpdesk.entities.Role;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -89,6 +90,7 @@ public class EmployeeService {
      * @param resolved resolved or not
      * @return list of issues
      */
+    @Cacheable(value = "issuesByEmployee", key = "#id" )
     public List<Issue> getIssuesFromEmployee(Long id, String orderBy, String order, Integer page, Boolean resolved) {
         List<Issue> issues = getIssuesFromId(id);
         if (resolved == null) {

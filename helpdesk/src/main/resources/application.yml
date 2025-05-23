@@ -16,6 +16,12 @@ spring:
                 hbm2ddl:
                     auto: update
         show-sql: false
+    cache:
+        type: simple
+    data:
+        redis:
+            host: localhost
+            port: 6379
     kafka:
         bootstrap-servers: kafka:9092
         consumer:

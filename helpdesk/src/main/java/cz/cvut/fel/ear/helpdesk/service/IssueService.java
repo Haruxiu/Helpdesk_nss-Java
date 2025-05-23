@@ -4,12 +4,17 @@ import cz.cvut.fel.ear.helpdesk.dao.CustomerDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueTypeDao;
 import cz.cvut.fel.ear.helpdesk.dto.Issue.CreateIssueRequest;
+import cz.cvut.fel.ear.helpdesk.dto.Issue.GetIssueResponse;
 import cz.cvut.fel.ear.helpdesk.dto.Issue.UpdateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;
 import cz.cvut.fel.ear.helpdesk.entities.*;
 import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
+import cz.cvut.fel.ear.helpdesk.pipeline.pipes.IssueContextPipe;
+import cz.cvut.fel.ear.helpdesk.pipeline.factory.IssuePipelineFactory;
+import cz.cvut.fel.ear.helpdesk.service.context.IssueContext;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,28 +28,26 @@ public class IssueService {
     private final IssueDao issueDao;
     private final CustomerDao customerDao;
     private final IssueTypeDao issueTypeDao;
+    private final IssuePipelineFactory pipelineFactory;
+
 
     @Autowired
-    public IssueService(IssueDao issueDao, CustomerDao customerDao, IssueTypeDao issueTypeDao) {
+    public IssueService(IssueDao issueDao, CustomerDao customerDao, IssueTypeDao issueTypeDao, IssuePipelineFactory pipelineFactory) {
         this.issueDao = issueDao;
         this.customerDao = customerDao;
         this.issueTypeDao = issueTypeDao;
+        this.pipelineFactory = pipelineFactory;
     }
 
     @Transactional
-    public Issue createIssue(CreateIssueRequest request, Long customerId) {
-        Issue issue = new Issue();
-        Customer customer = customerDao.find(customerId)
-                .orElseThrow(() -> new NotFoundException("Customer with ID " + customerId + " does not exist."));
-
-        issue.setCustomer(customer);
-        issue.setCreatedAt(OffsetDateTime.now());
-        issue.setName(request.getName());
-        issue.setDescription(request.getDescription());
-        issueDao.persist(issue);
-        return issue;
+    public GetIssueResponse createIssue(CreateIssueRequest request, Long userId) {
+        IssueContext context = new IssueContext(request, userId);
+        IssueContextPipe pipe = pipelineFactory.createIssuePipeline();
+        pipe.execute(context);
+        return new GetIssueResponse(context.getIssue());
     }
 
+    @Cacheable(value = "issue", key = "#id" )
     public Issue getIssue(Long id) {
         return issueDao.find(id)
                 .orElseThrow(() -> new NotFoundException("Issue with ID " + id + " does not exist."));
@@ -105,6 +108,7 @@ public class IssueService {
      * @param id ID of issue
      * @return List of employees
      */
+    @Cacheable(value = "employeesByIssue", key = "#id")
     public List<Employee> getEmployeesAssignToIssue(Long id) {
         Issue issue = issueDao.find(id)
                 .orElseThrow(() -> new NotFoundException("Issue with ID " + id + " does not exist."));
@@ -119,6 +123,7 @@ public class IssueService {
      * @param id ID of issue
      * @return List of issue updates
      */
+    @Cacheable(value = "issueUpdatesByIssue", key = "#id")
     public List<IssueUpdateResponse> getAllIssueUpdatesFromIssue(Long id) {
         return issueDao.findAllIssueUpdatesOrderByUpdateAt(id);
     }
