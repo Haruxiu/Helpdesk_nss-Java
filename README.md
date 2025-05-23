@@ -7,6 +7,25 @@
 
 ---
 
+## Požadavky
+
+- [x] vyber vhodne technologie a jazyka: Java/SpringBoot, Java, C#, … (povinné)
+- [ ] readme v gitu s popisem co je hotove a kde se funkcionalita nachazi (povinné)
+- [x] vyuziti DB (relacni nebo grafova) (povinné)
+- [x] vyuziti cache (napriklad Hazelcast) (volitelné -2b pokud není)
+- [x] vyuziti messaging principu (Kafka nebo JMS) (volitelné -2b pokud není)
+- [x] aplikace bude zabezpecena pomoci bud basic authorization nebo pomoci OAuth2 (volitelné -2b pokud není)
+- [x] vyuziti Inteceptors (alespon jedna trida) - napriklad na logovani (prijde request a zapiseme ho do logu) (volitelné -2b pokud není)
+- [x] vyuziti jedne z technologie: SOAP, REST, graphQL, Java RMI, Corba, XML-RPC (volitelné -2b pokud není)
+- [ ] nasazeni na produkcni server napriklad Heroku (nepovinné +2)
+- [x] vyber vhodne architektury (event base, pipe and filter, …) (povinné)
+- [x] inicializacni postup (jak aplikaci deploynout, kde jsou zakladni data do nove DB typu admin apod)(povinné)
+- [x] vyuziti elasticsearch (volitelné -2b pokud není)
+- [ ] pouziti alespon 5 design patternu (musi davat smysl) (povinné)
+- [ ] za kazdeho clena tymu 2 UC (use cases - aby SW nebyl trivialni) (povinné)
+
+---
+
 ## 1. Úvod
 
 ### 1.1 Účel
@@ -37,7 +56,7 @@ integrace zajišťuje efektivní plánování úkolů.
 
 ### 3.2 Zaměstnanec
 
-- **Funkce**: Zobrazení seznamu úkolů nebo jejich přehledu v kalendáři, změna stavu úkolů na *hotovo*. Vidí a mění stav
+- **Funkce**: Zobrazení seznamu úkolů nebo jejich přehledu v kalendáři, změna stavu úkolů na _hotovo_. Vidí a mění stav
   pouze u úkolů přiřazených jemu nebo jeho oddělení
 - **Omezení**: Nemůže vytvářet, upravovat ani přiřazovat úkoly
 
@@ -52,32 +71,36 @@ integrace zajišťuje efektivní plánování úkolů.
 
 ### Uživatelé
 
-* Uživatelé se registrovat a přihlásit do systému.
-* Může přidat komentář nebo reakci k existující stížnosti.
+- Uživatelé se registrovat a přihlásit do systému.
+- Může přidat komentář nebo reakci k existující stížnosti.
 
 ### Zákazník:
 
-* Může vytvořit novou stížnost s textovým popisem.
-* Má možnost prohlížet své stížnosti a jejich aktuální stav (např. nové, vyřešené, nevyřešené).
+- Může vytvořit novou stížnost s textovým popisem.
+- Má možnost prohlížet své stížnosti a jejich aktuální stav (např. nové, vyřešené, nevyřešené).
 
 ### Manažer:
 
-* Může převést stížnost na úkol a přiřadit jej konkrétnímu zaměstnanci nebo oddělení.
-* Má možnost nastavit úkolu prioritu, termín splnění (deadline) a detailní popis.
+- Může převést stížnost na úkol a přiřadit jej konkrétnímu zaměstnanci nebo oddělení.
+- Má možnost nastavit úkolu prioritu, termín splnění (deadline) a detailní popis.
 
 ### Zaměstnanec:
 
-* Může sledovat a filtrovat úkoly, včetně jejich zobrazení v kalendáři.
-* Může vytvářet aktualizace k úkolům a měnit jejich stav v závislosti na postupu řešení (např. ve zpracování,
+- Může sledovat a filtrovat úkoly, včetně jejich zobrazení v kalendáři.
+- Může vytvářet aktualizace k úkolům a měnit jejich stav v závislosti na postupu řešení (např. ve zpracování,
   dokončeno).
 
 ---
 
+### UC diagram
+
+## ![Class Diagram](doc/diagrams/UC-diagram.jpg)
+
 ## 5. Nefunkční požadavky
 
-* Mobilní zobrazení musí být plně responzivní
-* Frontend musí být funkční v moderních webových prohlížečích
-* Uživatelé musí být ověřeni pomocí bezpečného autentizačního mechanismu
+- Mobilní zobrazení musí být plně responzivní
+- Frontend musí být funkční v moderních webových prohlížečích
+- Uživatelé musí být ověřeni pomocí bezpečného autentizačního mechanismu
 
 ---
 
@@ -89,10 +112,9 @@ integrace zajišťuje efektivní plánování úkolů.
 
 ---
 
-## 7. Objektový model
+## 7. Datový model
 
-![Class Diagram](doc/diagrams/HelpDeskModel.png)
----
+## ![Class Diagram](doc/diagrams/AppModel1.png)
 
 ## 8. Popis aplikace a její struktury
 
@@ -152,4 +174,3 @@ docker compose up --build
 ### 4. Ukončení
 
 docker compose down
-
