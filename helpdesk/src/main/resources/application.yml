@@ -28,7 +28,4 @@ spring:
             value-serializer: org.apache.kafka.common.serialization.StringSerializer
 logging:
     level:
-        com:
-            example:
-                demo: DEBUG
         root: INFO

@@ -9,10 +9,12 @@ import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;
 import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
 import cz.cvut.fel.ear.helpdesk.entities.User;
+import cz.cvut.fel.ear.helpdesk.kafka.KafkaProducer;
 import cz.cvut.fel.ear.helpdesk.security.SecurityUtils;
 import cz.cvut.fel.ear.helpdesk.service.IssueAssignmentService;
 import cz.cvut.fel.ear.helpdesk.service.IssueService;
 import cz.cvut.fel.ear.helpdesk.service.IssueUpdateService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -27,21 +29,26 @@ import java.util.logging.Logger;
 
 @RestController
 @RequestMapping("/api/v1/issues")
+@Slf4j
 public class IssueController {
     private static Logger LOG = Logger.getLogger(IssueController.class.getName());
     private final IssueService issueService;
     private final IssueUpdateService issueUpdateService;
     private final IssueAssignmentService issueAssignmentService;
+    private final KafkaProducer kafkaProducer;
 
     @Autowired
-    public IssueController(IssueService issueService, IssueUpdateService issueUpdateService, IssueAssignmentService issueAssignmentService) {
+    public IssueController(IssueService issueService, IssueUpdateService issueUpdateService, IssueAssignmentService issueAssignmentService, KafkaProducer kafkaProducer) {
         this.issueService = issueService;
         this.issueUpdateService = issueUpdateService;
         this.issueAssignmentService = issueAssignmentService;
+        this.kafkaProducer = kafkaProducer;
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public GetIssueResponse getIssue(@PathVariable Long id) {
+        log.info("Get issue with id: " + id);
+        kafkaProducer.sendMessage("INFO", IssueController.class, "Get issue with id: " + id);
         return new GetIssueResponse(issueService.getIssue(id));
     }
 
