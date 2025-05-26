@@ -1,35 +1,36 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
-import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
-import cz.cvut.fel.ear.helpdesk.dao.IssueUpdateDao;
 import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateRequest;
-import cz.cvut.fel.ear.helpdesk.entities.*;
-import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
-import cz.cvut.fel.ear.helpdesk.pipeline.factory.IssueUpdatePipelineFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;
+import cz.cvut.fel.ear.helpdesk.entities.Employee;
+import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueUpdateHandler;
+import cz.cvut.fel.ear.helpdesk.pipeline.factory.IssueUpdateChainFactory;
+import cz.cvut.fel.ear.helpdesk.service.context.IssueUpdateContext;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.OffsetDateTime;
-
 @Service
 public class IssueUpdateService {
-    IssueUpdateDao issueUpdateDao;
-    IssueDao issueDao;
 
-    private final IssueUpdatePipelineFactory pipelineFactory;
+    private final IssueUpdateChainFactory chainFactory;
 
-    @Autowired
-    public IssueUpdateService(IssueUpdateDao issueUpdateDao, IssueDao issueDao, IssueUpdatePipelineFactory pipelineFactory) {
-        this.issueUpdateDao = issueUpdateDao;
-        this.issueDao = issueDao;
-        this.pipelineFactory = pipelineFactory;
+    public IssueUpdateService(IssueUpdateChainFactory chainFactory) {
+        this.chainFactory = chainFactory;
     }
 
     @Transactional
-    public void createIssueUpdate(Long issueId, IssueUpdateRequest request, Employee employee) {
-        pipelineFactory
-                .create(issueId, employee)
-                .process(request);
+    public IssueUpdateResponse createIssueUpdate(Long issueId,
+                                                 IssueUpdateRequest request,
+                                                 Employee author) {
+
+        IssueUpdateContext ctx = new IssueUpdateContext();
+        ctx.setIssueId(issueId);
+        ctx.setRequest(request);
+        ctx.setAuthor(author);
+
+        IssueUpdateHandler head = chainFactory.createChain();
+        head.process(ctx);
+
+        return ctx.getResponse();
     }
 }
