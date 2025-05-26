@@ -7,6 +7,7 @@ import cz.cvut.fel.ear.helpdesk.entities.IssueType;
 import cz.cvut.fel.ear.helpdesk.entities.Status;
 import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -60,8 +61,14 @@ public class IssueTypeService {
         }
     }
 
+    @Cacheable(value = "issueType", key = "#id")
     public IssueType getIssueType(Long id) {
         return issueTypeDao.find(id)
                 .orElseThrow(() -> new NotFoundException("Issue type with ID " + id + " does not exist."));
+    }
+
+    @Cacheable("issueTypes")
+    public List<IssueType> getAllIssueTypes() {
+        return issueTypeDao.findAll();
     }
 }
