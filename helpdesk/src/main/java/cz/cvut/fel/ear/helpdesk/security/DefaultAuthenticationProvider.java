@@ -54,12 +54,12 @@ public class DefaultAuthenticationProvider implements AuthenticationProvider {
             throw new BadCredentialsException("Provided credentials don't match.");
         }
         userDetails.getUser().erasePassword();
-        final Authentication token = new UsernamePasswordAuthenticationToken(
+        final Authentication authToken = new UsernamePasswordAuthenticationToken(
                 userDetails, null, userDetails.getAuthorities()
         );
-        final SecurityContext context = new SecurityContextImpl(token);
+        final SecurityContext context = new SecurityContextImpl(authToken);
         SecurityContextHolder.setContext(context);
-        return token;
+        return authToken;
     }
 
     @Override

@@ -36,7 +36,7 @@ public class CustomerService {
         customerDao.remove(customer);
     }
 
-    @Cacheable(value = "customer", key = "#customerId" )
+    @Cacheable(value = "customer", key = "#customerId")
     public Customer findCustomerById(Long customerId) {
         return customerDao.find(customerId)
                 .orElseThrow(() -> new NotFoundException("Customer with ID " + customerId + " not found"));

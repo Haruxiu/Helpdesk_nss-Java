@@ -90,7 +90,7 @@ public class EmployeeService {
      * @param resolved resolved or not
      * @return list of issues
      */
-    @Cacheable(value = "issuesByEmployee", key = "#id" )
+    @Cacheable(value = "issuesByEmployee", key = "#id")
     public List<Issue> getIssuesFromEmployee(Long id, String orderBy, String order, Integer page, Boolean resolved) {
         List<Issue> issues = getIssuesFromId(id);
         if (resolved == null) {

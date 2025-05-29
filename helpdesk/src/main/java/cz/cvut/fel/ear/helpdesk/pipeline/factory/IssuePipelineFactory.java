@@ -1,11 +1,11 @@
 package cz.cvut.fel.ear.helpdesk.pipeline.factory;
 
 import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
-import cz.cvut.fel.ear.helpdesk.pipeline.pipes.IssueContextPipe;
-import cz.cvut.fel.ear.helpdesk.service.context.IssueContext;
 import cz.cvut.fel.ear.helpdesk.pipeline.filters.IssueBuildFilter;
 import cz.cvut.fel.ear.helpdesk.pipeline.filters.IssuePersistFilter;
 import cz.cvut.fel.ear.helpdesk.pipeline.filters.IssueValidationFilter;
+import cz.cvut.fel.ear.helpdesk.pipeline.pipes.IssueContextPipe;
+import cz.cvut.fel.ear.helpdesk.service.context.IssueContext;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

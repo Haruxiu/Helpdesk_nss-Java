@@ -32,7 +32,7 @@ public class AuthenticationFailure implements AuthenticationFailureHandler {
     public void onAuthenticationFailure(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse,
                                         AuthenticationException e) throws IOException {
         LOG.debug("Login failed for user {}.", httpServletRequest.getParameter("username"));
-        final LoginStatus status = new LoginStatus(false, false, null, e.getMessage());
+        final LoginStatus status = new LoginStatus(false, false, null, null, e.getMessage());
         mapper.writeValue(httpServletResponse.getOutputStream(), status);
     }
 }

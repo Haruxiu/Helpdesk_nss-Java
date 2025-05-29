@@ -3,6 +3,9 @@ package cz.cvut.fel.ear.helpdesk.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import cz.cvut.fel.ear.helpdesk.security.DefaultAuthenticationProvider;
+import cz.cvut.fel.ear.helpdesk.security.JwtAuthenticationFilter;
+import cz.cvut.fel.ear.helpdesk.security.JwtAuthenticationProvider;
+import cz.cvut.fel.ear.helpdesk.security.JwtUtil;
 import cz.cvut.fel.ear.helpdesk.security.authentication.AuthenticationFailure;
 import cz.cvut.fel.ear.helpdesk.security.authentication.AuthenticationSuccess;
 import org.springframework.context.annotation.Bean;
@@ -10,6 +13,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -17,6 +22,7 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -29,14 +35,23 @@ public class SecurityConfig {
 
     private final ObjectMapper objectMapper;
     private final DefaultAuthenticationProvider defaultAuthenticationProvider;
+    private final JwtAuthenticationProvider jwtAuthenticationProvider;
+    private final JwtUtil jwtUtil;
 
-    public SecurityConfig(ObjectMapper objectMapper, DefaultAuthenticationProvider defaultAuthenticationProvider) {
+
+    public SecurityConfig(ObjectMapper objectMapper,
+                          DefaultAuthenticationProvider defaultAuthenticationProvider,
+                          JwtAuthenticationProvider jwtAuthenticationProvider,
+                          JwtUtil jwtUtil
+    ) {
         this.objectMapper = objectMapper;
         this.defaultAuthenticationProvider = defaultAuthenticationProvider;
+        this.jwtAuthenticationProvider = jwtAuthenticationProvider;
+        this.jwtUtil = jwtUtil;
     }
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain filterChain(HttpSecurity http, JwtAuthenticationFilter jwtAuthenticationFilter) throws Exception {
         final AuthenticationSuccess authSuccess = authenticationSuccess();
         // Allow through everything, it will be dealt with using security annotations on methods
         http.authorizeHttpRequests((auth) -> {
@@ -46,7 +61,9 @@ public class SecurityConfig {
                     auth.anyRequest().authenticated();
 //                    auth.anyRequest().permitAll(); // for development
                 })
-                .authenticationProvider(defaultAuthenticationProvider)
+//                .authenticationProvider(defaultAuthenticationProvider)
+//                .authenticationProvider(jwtAuthenticationProvider)
+
                 // Return 401 by default when attempting to access a secured endpoint
                 .exceptionHandling(ehc -> ehc.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 // Disable CSRF for simplicity
@@ -55,11 +72,15 @@ public class SecurityConfig {
                 .cors(conf -> conf.configurationSource(corsConfigurationSource()))
                 .headers(customizer -> customizer.frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin))
                 // Use custom success and failure handlers (return JSON for React frontend)
-                .formLogin(fl -> fl.successHandler(authSuccess)
+                .formLogin(fl -> fl
+                        .successHandler(authSuccess)
                         .failureHandler(authenticationFailureHandler())
                         .permitAll()
                 )
                 .logout(lgt -> lgt.logoutSuccessHandler(authSuccess).permitAll());
+
+        http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+
         return http.build();
     }
 
@@ -68,7 +89,7 @@ public class SecurityConfig {
     }
 
     private AuthenticationSuccess authenticationSuccess() {
-        return new AuthenticationSuccess(objectMapper);
+        return new AuthenticationSuccess(objectMapper, jwtUtil);
     }
 
     private CorsConfigurationSource corsConfigurationSource() {
@@ -85,5 +106,13 @@ public class SecurityConfig {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
         return source;
+    }
+
+    @Bean
+    public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
+        return http.getSharedObject(AuthenticationManagerBuilder.class)
+                .authenticationProvider(defaultAuthenticationProvider)
+                .authenticationProvider(jwtAuthenticationProvider)
+                .build();
     }
 }

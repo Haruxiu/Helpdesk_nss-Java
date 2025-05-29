@@ -7,11 +7,14 @@ import cz.cvut.fel.ear.helpdesk.dto.Issue.CreateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.dto.Issue.GetIssueResponse;
 import cz.cvut.fel.ear.helpdesk.dto.Issue.UpdateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;
-import cz.cvut.fel.ear.helpdesk.entities.*;
+import cz.cvut.fel.ear.helpdesk.entities.Employee;
+import cz.cvut.fel.ear.helpdesk.entities.Issue;
+import cz.cvut.fel.ear.helpdesk.entities.IssueAssignment;
+import cz.cvut.fel.ear.helpdesk.entities.IssueType;
 import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
-import cz.cvut.fel.ear.helpdesk.pipeline.pipes.IssueContextPipe;
 import cz.cvut.fel.ear.helpdesk.pipeline.factory.IssuePipelineFactory;
+import cz.cvut.fel.ear.helpdesk.pipeline.pipes.IssueContextPipe;
 import cz.cvut.fel.ear.helpdesk.service.context.IssueContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
@@ -47,7 +50,7 @@ public class IssueService {
         return new GetIssueResponse(context.getIssue());
     }
 
-    @Cacheable(value = "issue", key = "#id" )
+    @Cacheable(value = "issue", key = "#id")
     public Issue getIssue(Long id) {
         return issueDao.find(id)
                 .orElseThrow(() -> new NotFoundException("Issue with ID " + id + " does not exist."));

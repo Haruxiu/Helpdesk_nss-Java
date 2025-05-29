@@ -1,6 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.security.authentication;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import cz.cvut.fel.ear.helpdesk.security.JwtUtil;
 import cz.cvut.fel.ear.helpdesk.security.model.LoginStatus;
 import cz.cvut.fel.ear.helpdesk.security.model.UserDetails;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,9 +18,11 @@ public class AuthenticationSuccess implements AuthenticationSuccessHandler, Logo
     private static final Logger LOG = Logger.getLogger(AuthenticationSuccess.class.getName());
 
     private final ObjectMapper mapper;
+    private final JwtUtil jwtUtil;
 
-    public AuthenticationSuccess(ObjectMapper mapper) {
+    public AuthenticationSuccess(ObjectMapper mapper, JwtUtil jwtUtil) {
         this.mapper = mapper;
+        this.jwtUtil = jwtUtil;
     }
 
     /**
@@ -36,7 +39,15 @@ public class AuthenticationSuccess implements AuthenticationSuccessHandler, Logo
         if (LOG.isLoggable(Level.FINEST)) {
             LOG.log(Level.FINEST, "Successfully authenticated user {}", username);
         }
-        final LoginStatus loginStatus = new LoginStatus(true, authentication.isAuthenticated(), username, null);
+        final String token = jwtUtil.generateToken(username);
+        final LoginStatus loginStatus = new LoginStatus(true, authentication.isAuthenticated(), username, token, null);
+
+        if (LOG.isLoggable(Level.FINEST)) {
+            LOG.log(Level.FINEST, "Generated JWT token for user {}", username);
+        }
+
+        httpServletResponse.setContentType("application/json");
+        httpServletResponse.setCharacterEncoding("UTF-8");
         mapper.writeValue(httpServletResponse.getOutputStream(), loginStatus);
     }
 
@@ -53,7 +64,9 @@ public class AuthenticationSuccess implements AuthenticationSuccessHandler, Logo
         if (LOG.isLoggable(Level.FINEST)) {
             LOG.log(Level.FINEST, "Successfully logout user {}", getUsername(authentication));
         }
-        final LoginStatus loginStatus = new LoginStatus(false, true, null, null);
+        final LoginStatus loginStatus = new LoginStatus(false, true, null, null, null);
+        httpServletResponse.setContentType("application/json");
+        httpServletResponse.setCharacterEncoding("UTF-8");
         mapper.writeValue(httpServletResponse.getOutputStream(), loginStatus);
     }
 }

@@ -16,6 +16,7 @@ public class LoginStatus {
     private boolean loggedIn;
     private boolean success;
     private String username;
+    private String jwtToken;
     private String errorMessage;
 }
 

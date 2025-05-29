@@ -19,6 +19,7 @@ public class IssueBuildFilter implements Filter<IssueContext> {
     public IssueBuildFilter(CustomerDao customerDao) {
         this.customerDao = customerDao;
     }
+
     @Override
     public void process(IssueContext context) {
         Customer customer = customerDao.find(context.getCustomerId())

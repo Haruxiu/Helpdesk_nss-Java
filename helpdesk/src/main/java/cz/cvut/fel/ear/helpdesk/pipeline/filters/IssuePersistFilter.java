@@ -15,6 +15,7 @@ public class IssuePersistFilter implements Filter<IssueContext> {
     public IssuePersistFilter(IssueDao issueDao) {
         this.issueDao = issueDao;
     }
+
     @Transactional
     @Override
     public void process(IssueContext context) {
