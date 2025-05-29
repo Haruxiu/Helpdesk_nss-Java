@@ -1,0 +1,27 @@
+package cz.cvut.fel.ear.helpdesk.pipeline.handlers;
+
+import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueUpdateHandler;
+import cz.cvut.fel.ear.helpdesk.service.context.IssueUpdateContext;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+
+@Component
+public class LogIssueUpdateAuditHandler extends IssueUpdateHandler {
+
+    private static final Logger LOG = LoggerFactory.getLogger(LogIssueUpdateAuditHandler.class);
+
+    @Override
+    protected void handle(IssueUpdateContext ctx) {
+        if (ctx.getIssueUpdate() != null) {
+            LOG.info(
+                    "IssueUpdate created: updateId={}, issueId={}, authorId={}, statusProgress={}, timeSpent={}",
+                    ctx.getIssueUpdate().getId(),
+                    ctx.getIssueId(),
+                    ctx.getAuthor().getId(),
+                    ctx.getIssueUpdate().getStatus().getProgress(),
+                    ctx.getIssueUpdate().getTimeSpent()
+            );
+        }
+    }
+}
