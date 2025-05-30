@@ -50,7 +50,7 @@ public class IssueService {
         return new GetIssueResponse(context.getIssue());
     }
 
-    @Cacheable(value = "issue", key = "#id")
+//    @Cacheable(value = "issue", key = "#id")
     public Issue getIssue(Long id) {
         return issueDao.find(id)
                 .orElseThrow(() -> new NotFoundException("Issue with ID " + id + " does not exist."));

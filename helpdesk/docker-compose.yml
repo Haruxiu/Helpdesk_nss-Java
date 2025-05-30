@@ -16,6 +16,11 @@ services:
       ZOOKEEPER_TICK_TIME: 2000
     ports:
       - "2181:2181"
+    volumes:
+      - zookeeperdata:/var/lib/zookeeper/data
+      - zookeeperdatalog:/var/lib/zookeeper/log
+
+
   kafka:
     image: confluentinc/cp-kafka:7.7.1
     container_name: kafka
@@ -95,4 +100,6 @@ volumes:
   kafkadata:
   esdata:
   redisdata:
+  zookeeperdata:
+  zookeeperdatalog:
 

@@ -20,7 +20,7 @@ spring:
         type: simple
     data:
         redis:
-            host: localhost
+            host: redis
             port: 6379
     kafka:
         bootstrap-servers: kafka:9092

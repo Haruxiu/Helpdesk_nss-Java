@@ -14,6 +14,7 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -27,6 +28,8 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.List;
+
 @Configuration
 @EnableWebSecurity     // Allows Spring Security
 @EnableMethodSecurity // Allow methods to be secured using annotation @PreAuthorize and @PostAuthorize
@@ -37,7 +40,6 @@ public class SecurityConfig {
     private final DefaultAuthenticationProvider defaultAuthenticationProvider;
     private final JwtAuthenticationProvider jwtAuthenticationProvider;
     private final JwtUtil jwtUtil;
-
 
     public SecurityConfig(ObjectMapper objectMapper,
                           DefaultAuthenticationProvider defaultAuthenticationProvider,
@@ -107,12 +109,11 @@ public class SecurityConfig {
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }
-
     @Bean
-    public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
-        return http.getSharedObject(AuthenticationManagerBuilder.class)
-                .authenticationProvider(defaultAuthenticationProvider)
-                .authenticationProvider(jwtAuthenticationProvider)
-                .build();
+    public AuthenticationManager authenticationManager() {
+        return new ProviderManager(List.of(
+                defaultAuthenticationProvider,
+                jwtAuthenticationProvider
+        ));
     }
 }

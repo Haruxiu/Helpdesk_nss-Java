@@ -11,12 +11,10 @@ import java.util.Date;
 
 @Component
 public class JwtUtil {
-    private final String jwtSecret = "your-secret-key";
+    private final String jwtSecret = "12345678901234567890123456789012";
     private final int jwtExpirationMs = 3600000;
     private SecretKey key;
 
-    // Initializes the key after the class is instantiated and the jwtSecret is injected,
-    // preventing the repeated creation of the key and enhancing performance
     @PostConstruct
     public void init() {
         this.key = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
@@ -28,7 +26,7 @@ public class JwtUtil {
                 .setSubject(username)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date((new Date()).getTime() + jwtExpirationMs))
-                .signWith(key, SignatureAlgorithm.ES256)
+                .signWith(key, SignatureAlgorithm.HS256)
                 .compact();
     }
 
