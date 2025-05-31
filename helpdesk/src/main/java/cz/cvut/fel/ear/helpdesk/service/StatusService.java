@@ -36,15 +36,4 @@ public class StatusService {
                 .orElseThrow(() -> new NotFoundException("Status with id " + id + " not found"));
         statusDao.remove(status);
     }
-
-    @Cacheable(value = "status", key = "#id")
-    public Status getStatus(Long id) {
-        return statusDao.find(id)
-                .orElseThrow(() -> new NotFoundException("Status with id " + id + " not found"));
-    }
-
-    @Cacheable("statuses")
-    public List<Status> getAllStatuses() {
-        return statusDao.findAll();
-    }
 }
