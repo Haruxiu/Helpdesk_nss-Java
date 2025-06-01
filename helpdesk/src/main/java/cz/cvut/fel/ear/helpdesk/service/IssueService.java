@@ -66,6 +66,13 @@ public class IssueService {
         });
     }
 
+    @Cacheable(value = RedisCacheConfig.ISSUE_CACHE, key = "#id")
+    public GetIssueResponse getIssueFromCache(Long id) {
+        Issue issue = issueDao.find(id)
+                .orElseThrow(() -> new NotFoundException("Issue not found"));
+        return new GetIssueResponse(issue);
+    }
+
 
     @Transactional
     public void updateIssue(Long issueId, UpdateIssueRequest request) {
