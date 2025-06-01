@@ -26,7 +26,7 @@ public class IssueTypeController {
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public IssueTypeResponse getIssueType(@PathVariable Long id) {
-        return new IssueTypeResponse(issueTypeService.getIssueType(id));
+        return issueTypeService.getIssueType(id);
     }
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)

@@ -11,6 +11,7 @@ import java.util.List;
 public class IssueTypeResponse {
     private Long id;
     private List<StatusResponse> statuses;
+
     public IssueTypeResponse(IssueType issueType) {
         this.id = issueType.getId();
         this.statuses = issueType.getStatuses().stream()

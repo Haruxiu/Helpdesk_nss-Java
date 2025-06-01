@@ -134,7 +134,7 @@ public class IssueService {
      * @param id ID of issue
      * @return List of employees
      */
-    @Cacheable(value = "employeesByIssue", key = "#id")
+    @Cacheable(value = RedisCacheConfig.EMPLOYEES_BY_ISSUE_CACHE, key = "#id")
     public List<EmployeeDto> getEmployeesAssignToIssue(Long id) {
         Issue issue = issueDao.find(id)
                 .orElseThrow(() -> new NotFoundException("Issue with ID " + id + " does not exist."));
@@ -150,7 +150,7 @@ public class IssueService {
      * @param id ID of issue
      * @return List of issue updates
      */
-    @Cacheable(value = "issueUpdatesByIssue", key = "#id")
+    @Cacheable(value = RedisCacheConfig.ISSUE_UPDATES_BY_ISSUE_CACHE, key = "#id")
     public List<IssueUpdateResponse> getAllIssueUpdatesFromIssue(Long id) {
         return issueDao.findAllIssueUpdatesOrderByUpdateAt(id);
     }

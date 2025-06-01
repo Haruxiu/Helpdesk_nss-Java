@@ -1,5 +1,6 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
+import cz.cvut.fel.ear.helpdesk.config.cache.RedisCacheConfig;
 import cz.cvut.fel.ear.helpdesk.dao.CustomerDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
 import cz.cvut.fel.ear.helpdesk.dto.modelDto.CustomerDto;
@@ -32,7 +33,7 @@ public class CustomerService {
         customerDao.persist(customer);
     }
 
-    @CacheEvict(value = "customer", allEntries = true)
+    @CacheEvict(value = RedisCacheConfig.CUSTOMER_CACHE, allEntries = true)
     public void deleteCustomer(Long customerId) {
         Customer customer = customerDao.find(customerId)
                 .orElseThrow(() -> new NotFoundException("Customer with ID " + customerId + " not found"));
@@ -40,7 +41,7 @@ public class CustomerService {
     }
 
     @Transactional(readOnly = true)
-    @Cacheable(value = "customer", key = "#customerId" )
+    @Cacheable(value = RedisCacheConfig.CUSTOMER_CACHE, key = "#customerId" )
     public CustomerDto findCustomerById(Long customerId) {
         Customer customer = customerDao.find(customerId)
                 .orElseThrow(() -> new NotFoundException("Customer with ID " + customerId + " not found"));

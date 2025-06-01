@@ -1,5 +1,6 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
+import cz.cvut.fel.ear.helpdesk.config.cache.RedisCacheConfig;
 import cz.cvut.fel.ear.helpdesk.dao.EmployeeDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
 import cz.cvut.fel.ear.helpdesk.dto.Issue.GetIssueResponse;
@@ -47,9 +48,9 @@ public class EmployeeService {
 
     @Caching(
             evict = {
-                    @CacheEvict(value = "issuesByEmployee", key = "#id"),
-                    @CacheEvict(value = "employeesByIssue", allEntries = true), // Since multiple issues might be affected
-                    @CacheEvict(value = "issue", allEntries = true, condition = "#result.role == T(cz.cvut.fel.ear.helpdesk.entities.Role).MANAGER")
+                    @CacheEvict(value = RedisCacheConfig.ISSUES_BY_EMPLOYEE_CACHE, key = "#id"),
+                    @CacheEvict(value = RedisCacheConfig.EMPLOYEES_BY_ISSUE_CACHE, allEntries = true), // Since multiple issues might be affected
+                    @CacheEvict(value = RedisCacheConfig.ISSUE_CACHE, allEntries = true, condition = "#result.role == T(cz.cvut.fel.ear.helpdesk.entities.Role).MANAGER")
             }
     )
     @Transactional
@@ -102,7 +103,7 @@ public class EmployeeService {
      * @param resolved resolved or not
      * @return list of issues
      */
-    @Cacheable(value = "issuesByEmployee", key = "#id" )
+    @Cacheable(value = RedisCacheConfig.ISSUES_BY_EMPLOYEE_CACHE, key = "#id" )
     public List<GetIssueResponse> getEmployeeIssues(Long id, String orderBy, String order, Integer page, Boolean resolved) {
         List<Issue> issues = getIssuesFromId(id);
         if (resolved == null) {
