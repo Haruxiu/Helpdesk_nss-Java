@@ -1,14 +1,16 @@
 package cz.cvut.fel.ear.helpdesk.dto;
 
+import cz.cvut.fel.ear.helpdesk.dto.modelDto.BaseDto;
 import cz.cvut.fel.ear.helpdesk.entities.IssueType;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.io.Serializable;
 import java.util.List;
 
 @Getter
 @Setter
-public class IssueTypeResponse {
+public class IssueTypeResponse extends BaseDto implements Serializable {
     private Long id;
     private List<StatusResponse> statuses;
 
