@@ -1,5 +1,4 @@
 package cz.cvut.fel.ear.helpdesk.pipeline.filters;
-
 import cz.cvut.fel.ear.helpdesk.dao.CustomerDao;
 import cz.cvut.fel.ear.helpdesk.entities.Customer;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
@@ -29,7 +28,7 @@ public class IssueBuildFilter implements Filter<IssueContext> {
         issue.setCreatedAt(OffsetDateTime.now());
         issue.setName(context.getRequest().getName());
         issue.setDescription(context.getRequest().getDescription());
-        issue.setDeadline(OffsetDateTime.now().plusDays(7)); //automaticke nastaveni deadline na tyden
+        issue.setDeadline(OffsetDateTime.now().plusDays(7));
         context.setIssue(issue);
     }
 }
