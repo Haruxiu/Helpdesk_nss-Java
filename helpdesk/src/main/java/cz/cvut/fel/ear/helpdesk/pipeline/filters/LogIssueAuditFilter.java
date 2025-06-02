@@ -1,7 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.pipeline.filters;
 
 import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
-import cz.cvut.fel.ear.helpdesk.service.context.IssueContext;
+import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;

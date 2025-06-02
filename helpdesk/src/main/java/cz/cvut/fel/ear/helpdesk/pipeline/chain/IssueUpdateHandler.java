@@ -1,7 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.pipeline.chain;
 
 import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
-import cz.cvut.fel.ear.helpdesk.service.context.IssueUpdateContext;
+import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueUpdateContext;
 
 public abstract class IssueUpdateHandler implements Filter<IssueUpdateContext> {
 

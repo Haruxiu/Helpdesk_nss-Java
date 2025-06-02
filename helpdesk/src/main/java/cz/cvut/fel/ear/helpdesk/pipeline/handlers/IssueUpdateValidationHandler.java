@@ -2,7 +2,7 @@ package cz.cvut.fel.ear.helpdesk.pipeline.handlers;
 
 import cz.cvut.fel.ear.helpdesk.exception.ValidationException;
 import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueUpdateHandler;
-import cz.cvut.fel.ear.helpdesk.service.context.IssueUpdateContext;
+import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueUpdateContext;
 import org.springframework.stereotype.Component;
 
 @Component

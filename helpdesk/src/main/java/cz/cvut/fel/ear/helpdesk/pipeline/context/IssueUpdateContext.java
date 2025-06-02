@@ -1,4 +1,4 @@
-package cz.cvut.fel.ear.helpdesk.service.context;
+package cz.cvut.fel.ear.helpdesk.pipeline.context;
 
 import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateRequest;
 import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;

@@ -2,7 +2,7 @@ package cz.cvut.fel.ear.helpdesk.pipeline.filters;
 
 import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
-import cz.cvut.fel.ear.helpdesk.service.context.IssueContext;
+import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueContext;
 import org.springframework.stereotype.Component;
 
 @Component

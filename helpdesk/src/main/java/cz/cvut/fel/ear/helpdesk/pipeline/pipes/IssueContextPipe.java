@@ -1,6 +1,6 @@
 package cz.cvut.fel.ear.helpdesk.pipeline.pipes;
 import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
-import cz.cvut.fel.ear.helpdesk.service.context.IssueContext;
+import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueContext;
 import java.util.List;
 
 public class IssueContextPipe {

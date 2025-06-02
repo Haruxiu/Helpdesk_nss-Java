@@ -12,7 +12,7 @@ import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import cz.cvut.fel.ear.helpdesk.pipeline.pipes.IssueContextPipe;
 import cz.cvut.fel.ear.helpdesk.pipeline.factory.IssuePipelineFactory;
-import cz.cvut.fel.ear.helpdesk.service.context.IssueContext;
+import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
