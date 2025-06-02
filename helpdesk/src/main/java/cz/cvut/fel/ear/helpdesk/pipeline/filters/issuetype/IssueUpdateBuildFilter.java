@@ -1,4 +1,4 @@
-package cz.cvut.fel.ear.helpdesk.pipeline.handlers;
+package cz.cvut.fel.ear.helpdesk.pipeline.filters.issuetype;
 
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueUpdateDao;

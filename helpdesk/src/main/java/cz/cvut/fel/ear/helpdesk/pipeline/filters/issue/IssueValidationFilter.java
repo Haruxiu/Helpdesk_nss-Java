@@ -1,9 +1,8 @@
-package cz.cvut.fel.ear.helpdesk.pipeline.filters;
+package cz.cvut.fel.ear.helpdesk.pipeline.filters.issue;
 
 import cz.cvut.fel.ear.helpdesk.dto.Issue.CreateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.dto.Issue.UpdateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.exception.LogicException;
-import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
 import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueHandler;
 import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueContext;
 import org.springframework.stereotype.Component;

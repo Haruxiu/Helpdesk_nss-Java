@@ -1,9 +1,9 @@
 package cz.cvut.fel.ear.helpdesk.pipeline.factory;
 
 import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueHandler;
-import cz.cvut.fel.ear.helpdesk.pipeline.filters.IssueBuildFilter;
-import cz.cvut.fel.ear.helpdesk.pipeline.filters.IssuePersistFilter;
-import cz.cvut.fel.ear.helpdesk.pipeline.filters.IssueValidationFilter;
+import cz.cvut.fel.ear.helpdesk.pipeline.filters.issue.IssueBuildFilter;
+import cz.cvut.fel.ear.helpdesk.pipeline.filters.issue.IssuePersistFilter;
+import cz.cvut.fel.ear.helpdesk.pipeline.filters.issue.IssueValidationFilter;
 import org.springframework.stereotype.Component;
 
 @Component

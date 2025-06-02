@@ -1,8 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.pipeline.factory;
 
 import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueHandler;
-import cz.cvut.fel.ear.helpdesk.pipeline.filters.*;
-import jdk.jfr.Category;
+import cz.cvut.fel.ear.helpdesk.pipeline.filters.issue.*;
 import org.springframework.stereotype.Component;
 
 @Component

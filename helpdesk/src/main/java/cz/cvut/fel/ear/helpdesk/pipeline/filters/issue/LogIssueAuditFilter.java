@@ -1,6 +1,5 @@
-package cz.cvut.fel.ear.helpdesk.pipeline.filters;
+package cz.cvut.fel.ear.helpdesk.pipeline.filters.issue;
 
-import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
 import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueHandler;
 import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueContext;
 import org.slf4j.Logger;
