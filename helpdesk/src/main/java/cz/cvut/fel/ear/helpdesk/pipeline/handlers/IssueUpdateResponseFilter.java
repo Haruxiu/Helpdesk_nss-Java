@@ -6,7 +6,7 @@ import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueUpdateContext;
 import org.springframework.stereotype.Component;
 
 @Component
-public class IssueUpdateResponseHandler extends IssueUpdateHandler {
+public class IssueUpdateResponseFilter extends IssueUpdateHandler {
 
     @Override
     protected void handle(IssueUpdateContext ctx) {

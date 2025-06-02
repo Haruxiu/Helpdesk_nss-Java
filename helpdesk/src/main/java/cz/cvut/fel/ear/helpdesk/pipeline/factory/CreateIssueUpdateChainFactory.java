@@ -5,20 +5,20 @@ import cz.cvut.fel.ear.helpdesk.pipeline.handlers.*;
 import org.springframework.stereotype.Component;
 
 @Component
-public class IssueUpdateChainFactory {
+public class CreateIssueUpdateChainFactory {
 
-    private final IssueUpdateValidationHandler validation;
-    private final IssueUpdateBuildHandler build;
-    private final IssueUpdatePersistHandler persist;
-    private final LogIssueUpdateAuditHandler audit;
-    private final IssueUpdateResponseHandler response;
+    private final IssueUpdateValidationFilter validation;
+    private final IssueUpdateBuildFilter build;
+    private final IssueUpdatePersistFilter persist;
+    private final LogIssueUpdateAuditFilter audit;
+    private final IssueUpdateResponseFilter response;
 
-    public IssueUpdateChainFactory(
-            IssueUpdateValidationHandler validation,
-            IssueUpdateBuildHandler build,
-            IssueUpdatePersistHandler persist,
-            LogIssueUpdateAuditHandler audit,
-            IssueUpdateResponseHandler response
+    public CreateIssueUpdateChainFactory(
+            IssueUpdateValidationFilter validation,
+            IssueUpdateBuildFilter build,
+            IssueUpdatePersistFilter persist,
+            LogIssueUpdateAuditFilter audit,
+            IssueUpdateResponseFilter response
     ) {
         this.validation = validation;
         this.build = build;

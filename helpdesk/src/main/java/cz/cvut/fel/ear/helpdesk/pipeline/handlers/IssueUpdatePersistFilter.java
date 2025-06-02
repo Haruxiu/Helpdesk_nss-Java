@@ -8,12 +8,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
-public class IssueUpdatePersistHandler extends IssueUpdateHandler {
+public class IssueUpdatePersistFilter extends IssueUpdateHandler {
 
     private final IssueUpdateDao issueUpdateDao;
 
     @Autowired
-    public IssueUpdatePersistHandler(IssueUpdateDao issueUpdateDao) {
+    public IssueUpdatePersistFilter(IssueUpdateDao issueUpdateDao) {
         this.issueUpdateDao = issueUpdateDao;
     }
 

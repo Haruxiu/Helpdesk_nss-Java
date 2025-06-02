@@ -13,13 +13,13 @@ import org.springframework.stereotype.Component;
 import java.time.OffsetDateTime;
 
 @Component
-public class IssueUpdateBuildHandler extends IssueUpdateHandler {
+public class IssueUpdateBuildFilter extends IssueUpdateHandler {
 
     private final IssueDao issueDao;
     private final IssueUpdateDao issueUpdateDao;
 
     @Autowired
-    public IssueUpdateBuildHandler(IssueDao issueDao, IssueUpdateDao issueUpdateDao) {
+    public IssueUpdateBuildFilter(IssueDao issueDao, IssueUpdateDao issueUpdateDao) {
         this.issueDao = issueDao;
         this.issueUpdateDao = issueUpdateDao;
     }

@@ -8,6 +8,7 @@ import java.time.OffsetDateTime;
 @Getter
 @Setter
 public class UpdateIssueRequest {
+    private Long id;
     private String name;
     private String description;
     private OffsetDateTime deadline;

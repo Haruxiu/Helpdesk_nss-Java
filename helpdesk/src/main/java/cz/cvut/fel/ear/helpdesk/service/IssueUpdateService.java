@@ -4,7 +4,7 @@ import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateRequest;
 import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;
 import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueUpdateHandler;
-import cz.cvut.fel.ear.helpdesk.pipeline.factory.IssueUpdateChainFactory;
+import cz.cvut.fel.ear.helpdesk.pipeline.factory.CreateIssueUpdateChainFactory;
 import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueUpdateContext;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,9 +12,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class IssueUpdateService {
 
-    private final IssueUpdateChainFactory chainFactory;
+    private final CreateIssueUpdateChainFactory chainFactory;
 
-    public IssueUpdateService(IssueUpdateChainFactory chainFactory) {
+    public IssueUpdateService(CreateIssueUpdateChainFactory chainFactory) {
         this.chainFactory = chainFactory;
     }
 

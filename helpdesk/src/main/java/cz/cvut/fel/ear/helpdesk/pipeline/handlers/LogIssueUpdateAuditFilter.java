@@ -7,9 +7,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 @Component
-public class LogIssueUpdateAuditHandler extends IssueUpdateHandler {
+public class LogIssueUpdateAuditFilter extends IssueUpdateHandler {
 
-    private static final Logger LOG = LoggerFactory.getLogger(LogIssueUpdateAuditHandler.class);
+    private static final Logger LOG = LoggerFactory.getLogger(LogIssueUpdateAuditFilter.class);
 
     @Override
     protected void handle(IssueUpdateContext ctx) {

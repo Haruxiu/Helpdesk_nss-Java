@@ -14,13 +14,12 @@ import cz.cvut.fel.ear.helpdesk.dto.modelDto.IssueCacheWrapper;
 import cz.cvut.fel.ear.helpdesk.entities.*;
 import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
-import cz.cvut.fel.ear.helpdesk.pipeline.pipes.IssueContextPipe;
-import cz.cvut.fel.ear.helpdesk.pipeline.factory.IssuePipelineFactory;
+import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueHandler;
+import cz.cvut.fel.ear.helpdesk.pipeline.factory.CreateIssueChainFactory;
 import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueContext;
+import cz.cvut.fel.ear.helpdesk.pipeline.factory.UpdateIssueChainFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
-import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,25 +33,28 @@ public class IssueService {
     private final IssueDao issueDao;
     private final CustomerDao customerDao;
     private final IssueTypeDao issueTypeDao;
-    private final IssuePipelineFactory pipelineFactory;
+    private final CreateIssueChainFactory pipelineFactory;
+    private final UpdateIssueChainFactory updateIssueChainFactory;
     private final IssueCacheWrapper cacheWrapper;
     private final IssueCacheEvictor issueCacheEvictor;
 
     @Autowired
-    public IssueService(IssueDao issueDao, CustomerDao customerDao, IssueTypeDao issueTypeDao, IssuePipelineFactory pipelineFactory, IssueCacheWrapper cacheWrapper, IssueCacheEvictor issueCacheEvictor) {
+    public IssueService(IssueDao issueDao, CustomerDao customerDao, IssueTypeDao issueTypeDao, CreateIssueChainFactory pipelineFactory, IssueCacheWrapper cacheWrapper, IssueCacheEvictor issueCacheEvictor, UpdateIssueChainFactory updateIssueChainFactory) {
         this.issueDao = issueDao;
         this.customerDao = customerDao;
         this.issueTypeDao = issueTypeDao;
         this.pipelineFactory = pipelineFactory;
+        this.updateIssueChainFactory = updateIssueChainFactory;
         this.cacheWrapper = cacheWrapper;
         this.issueCacheEvictor = issueCacheEvictor;
     }
 
     @Transactional
     public GetIssueResponse createIssue(CreateIssueRequest request, Long userId) {
-        IssueContext context = new IssueContext(request, userId);
-        IssueContextPipe pipe = pipelineFactory.createIssuePipeline();
-        pipe.execute(context);
+        IssueContext<?> context = new IssueContext<>(request, userId);
+
+        IssueHandler head = pipelineFactory.createChain();
+        head.process(context);
         return new GetIssueResponse(context.getIssue());
     }
 
@@ -77,22 +79,19 @@ public class IssueService {
     @Transactional
     public void updateIssue(Long issueId, UpdateIssueRequest request) {
 
+        // Nastavíme ID do požadavku
+        request.setId(issueId);
+
+        // Evikce cache
         issueCacheEvictor.evictAllRelatedToIssue(issueId);
 
-        Issue issue = issueDao.find(issueId)
-                .orElseThrow(() -> new NotFoundException("Issue with ID " + issueId + " does not exist."));
+        // Vytvoření kontextu pro pipeline
+        IssueContext<UpdateIssueRequest> context = new IssueContext<>(request, null); // customerId není potřeba
 
-        IssueType issueType = issueTypeDao.find(request.getIssueTypeId())
-                .orElseThrow(() -> new NotFoundException("IssueType with ID " + request.getIssueTypeId() + " does not exist."));
+        // Vytvoření a spuštění pipeline
+        var chain = updateIssueChainFactory.createChain();
+        chain.process(context);
 
-        issue.setName(request.getName());
-        issue.setDescription(request.getDescription());
-        issue.setDeadline(request.getDeadline());
-        issue.setPriority(request.getPriority());
-        issue.setIssueType(issueType);
-        issue.setCurrentStatus(issueType.getStatuses().get(0));
-
-        issueDao.update(issue);
     }
 
     @Transactional

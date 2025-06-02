@@ -1,18 +1,19 @@
 package cz.cvut.fel.ear.helpdesk.pipeline.filters;
 
 import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
+import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueHandler;
 import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 @Component
-public class LogIssueAuditFilter implements Filter<IssueContext> {
+public class LogIssueAuditFilter extends IssueHandler {
 
     private static final Logger LOG = LoggerFactory.getLogger(LogIssueAuditFilter.class);
 
     @Override
-    public void process(IssueContext ctx) {
+    public void handle(IssueContext<?> ctx) {
         if (ctx.getIssue() != null) {
             var issue = ctx.getIssue();
             LOG.info(
