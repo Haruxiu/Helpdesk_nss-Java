@@ -51,7 +51,11 @@ public class IssueService {
 
     @Transactional
     public GetIssueResponse createIssue(CreateIssueRequest request, Long userId) {
-        IssueContext<?> context = new IssueContext<>(request, userId);
+
+        IssueContext<CreateIssueRequest> context = IssueContext.<CreateIssueRequest>builder()
+                .request(request)
+                .customerId(userId)
+                .build();
 
         IssueHandler head = pipelineFactory.createChain();
         head.process(context);
@@ -86,7 +90,10 @@ public class IssueService {
         issueCacheEvictor.evictAllRelatedToIssue(issueId);
 
         // Vytvoření kontextu pro pipeline
-        IssueContext<UpdateIssueRequest> context = new IssueContext<>(request, null); // customerId není potřeba
+        IssueContext<UpdateIssueRequest> context = IssueContext.<UpdateIssueRequest>builder()
+                .request(request)
+                .customerId(null) // volitelné, lze vynechat pokud builder nastavuje default null
+                .build();
 
         // Vytvoření a spuštění pipeline
         var chain = updateIssueChainFactory.createChain();
