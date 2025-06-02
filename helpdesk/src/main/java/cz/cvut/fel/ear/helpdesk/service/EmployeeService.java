@@ -1,12 +1,16 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
+import cz.cvut.fel.ear.helpdesk.config.cache.RedisCacheConfig;
 import cz.cvut.fel.ear.helpdesk.dao.EmployeeDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
+import cz.cvut.fel.ear.helpdesk.dto.Issue.GetIssueResponse;
 import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
 import cz.cvut.fel.ear.helpdesk.entities.Role;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,6 +45,14 @@ public class EmployeeService {
         return employeeDao.update(employee);
     }
 
+
+    @Caching(
+            evict = {
+                    @CacheEvict(value = RedisCacheConfig.ISSUES_BY_EMPLOYEE_CACHE, key = "#id"),
+                    @CacheEvict(value = RedisCacheConfig.EMPLOYEES_BY_ISSUE_CACHE, allEntries = true), // Since multiple issues might be affected
+                    @CacheEvict(value = RedisCacheConfig.ISSUE_CACHE, allEntries = true, condition = "#result.role == T(cz.cvut.fel.ear.helpdesk.entities.Role).MANAGER")
+            }
+    )
     @Transactional
     public void deleteEmployee(Long id) {
         Employee employee = employeeDao.find(id)
@@ -71,6 +83,7 @@ public class EmployeeService {
      * @param id employee id
      * @return list of issues
      */
+
     private List<Issue> getIssuesFromId(Long id) {
         Employee employee = employeeDao.find(id)
                 .orElseThrow(() -> new NotFoundException("Employee with ID " + id + " does not exist."));
@@ -90,14 +103,15 @@ public class EmployeeService {
      * @param resolved resolved or not
      * @return list of issues
      */
-    @Cacheable(value = "issuesByEmployee", key = "#id" )
-    public List<Issue> getIssuesFromEmployee(Long id, String orderBy, String order, Integer page, Boolean resolved) {
+    @Cacheable(value = RedisCacheConfig.ISSUES_BY_EMPLOYEE_CACHE, key = "#id" )
+    public List<GetIssueResponse> getEmployeeIssues(Long id, String orderBy, String order, Integer page, Boolean resolved) {
         List<Issue> issues = getIssuesFromId(id);
         if (resolved == null) {
             return issues.stream()
                     .sorted(getComparator(orderBy, order))
                     .skip(page * 5L)
                     .limit(5)
+                    .map(GetIssueResponse::new)
                     .collect(Collectors.toList());
         }
         return issues.stream()
@@ -105,6 +119,7 @@ public class EmployeeService {
                 .sorted(getComparator(orderBy, order))
                 .skip(page * 5L)
                 .limit(5)
+                .map(GetIssueResponse::new)
                 .collect(Collectors.toList());
     }
 }

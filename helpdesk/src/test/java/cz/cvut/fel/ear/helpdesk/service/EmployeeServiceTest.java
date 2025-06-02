@@ -1,5 +1,6 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
+import cz.cvut.fel.ear.helpdesk.cache.CacheTest;
 import cz.cvut.fel.ear.helpdesk.dto.IssueAssignmentRequest;
 import cz.cvut.fel.ear.helpdesk.entities.*;
 import cz.cvut.fel.ear.helpdesk.environment.Generator;
@@ -20,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @AutoConfigureTestEntityManager
 @TestPropertySource(locations = "classpath:application-test.properties")
 @ActiveProfiles("test")
-public class EmployeeServiceTest {
+public class EmployeeServiceTest extends CacheTest {
 
     @Autowired
     private TestEntityManager em;
