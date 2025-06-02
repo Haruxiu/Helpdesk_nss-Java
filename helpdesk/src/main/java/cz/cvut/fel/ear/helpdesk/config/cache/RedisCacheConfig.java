@@ -1,5 +1,11 @@
 package cz.cvut.fel.ear.helpdesk.config.cache;
 
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.jsontype.impl.LaissezFaireSubTypeValidator;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
@@ -7,43 +13,75 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.cache.RedisCacheConfiguration;
 import org.springframework.data.redis.cache.RedisCacheManager;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
+import org.springframework.data.redis.serializer.Jackson2JsonRedisSerializer;
 import org.springframework.data.redis.serializer.RedisSerializationContext;
-import org.springframework.data.redis.serializer.RedisSerializer;
 
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
+@Slf4j
 @Configuration
 @EnableCaching
 public class RedisCacheConfig {
 
+    // Cache names as constants for type safety
+    public static final String COMMENT_CACHE = "comment";
+    public static final String COMMENTS_CACHE = "comments";
+    public static final String CUSTOMER_CACHE = "customer";
+    public static final String ISSUES_BY_EMPLOYEE_CACHE = "issuesByEmployee";
+    public static final String ISSUE_UPDATES_BY_ISSUE_CACHE = "issueUpdatesByIssue";
+    public static final String EMPLOYEES_BY_ISSUE_CACHE = "employeesByIssue";
+    public static final String ISSUE_CACHE = "issue";
+    public static final String ISSUE_TYPE_CACHE = "issueType";
+    public static final String ISSUE_TYPES_CACHE = "issueTypes";
+    public static final String STATUS_CACHE = "status";
+    public static final String STATUSES_CACHE = "statuses";
+
+    @Bean
+    public RedisCacheConfiguration defaultCacheConfig() {
+        ObjectMapper objectMapper = new ObjectMapper()
+                .registerModule(new JavaTimeModule())
+                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
+                .activateDefaultTyping(
+                        LaissezFaireSubTypeValidator.instance,
+                        ObjectMapper.DefaultTyping.NON_FINAL,
+                        JsonTypeInfo.As.PROPERTY
+                );
+
+        Jackson2JsonRedisSerializer<Object> serializer =
+                new Jackson2JsonRedisSerializer<>(objectMapper, Object.class);
+
+        return RedisCacheConfiguration.defaultCacheConfig()
+                .serializeValuesWith(
+                        RedisSerializationContext.SerializationPair.fromSerializer(serializer)
+                )
+                .disableCachingNullValues();
+    }
     @Bean
     public CacheManager cacheManager(RedisConnectionFactory redisConnectionFactory) {
-        // Default config with serialization and default TTL (10 mins)
-        RedisCacheConfiguration defaultCacheConfig = RedisCacheConfiguration.defaultCacheConfig()
-                .serializeValuesWith(
-                        RedisSerializationContext.SerializationPair.fromSerializer(RedisSerializer.java()))
-                .entryTtl(Duration.ofMinutes(10));
-
-        //TTL per cache
         Map<String, RedisCacheConfiguration> cacheConfigs = new HashMap<>();
-        cacheConfigs.put("comment", defaultCacheConfig.entryTtl(Duration.ofMinutes(5)));
-        cacheConfigs.put("comments", defaultCacheConfig.entryTtl(Duration.ofMinutes(15)));
-        cacheConfigs.put("customer", defaultCacheConfig.entryTtl(Duration.ofMinutes(30)));
-        cacheConfigs.put("issuesByEmployee", defaultCacheConfig.entryTtl(Duration.ofMinutes(5)));
-        cacheConfigs.put("issueUpdatesByIssue", defaultCacheConfig.entryTtl(Duration.ofMinutes(10)));
-        cacheConfigs.put("employeesByIssue", defaultCacheConfig.entryTtl(Duration.ofMinutes(10)));
-        cacheConfigs.put("issue", defaultCacheConfig.entryTtl(Duration.ofMinutes(20)));
-        cacheConfigs.put("issueType", defaultCacheConfig.entryTtl(Duration.ofMinutes(20)));
-        cacheConfigs.put("issueTypes", defaultCacheConfig.entryTtl(Duration.ofMinutes(30)));
-        cacheConfigs.put("status", defaultCacheConfig.entryTtl(Duration.ofMinutes(20)));
-        cacheConfigs.put("statuses", defaultCacheConfig.entryTtl(Duration.ofMinutes(30)));
+
+        // Frequently updated caches (shorter TTL)
+        cacheConfigs.put(COMMENT_CACHE, defaultCacheConfig().entryTtl(Duration.ofMinutes(5)));
+        cacheConfigs.put(COMMENTS_CACHE, defaultCacheConfig().entryTtl(Duration.ofMinutes(10)));
+        cacheConfigs.put(ISSUES_BY_EMPLOYEE_CACHE, defaultCacheConfig().entryTtl(Duration.ofMinutes(5)));
+
+        // Stable data caches (longer TTL)
+        cacheConfigs.put(CUSTOMER_CACHE, defaultCacheConfig().entryTtl(Duration.ofHours(1)));
+        cacheConfigs.put(ISSUE_TYPE_CACHE, defaultCacheConfig().entryTtl(Duration.ofHours(2)));
+        cacheConfigs.put(ISSUE_TYPES_CACHE, defaultCacheConfig().entryTtl(Duration.ofHours(4)));
+        cacheConfigs.put(STATUS_CACHE, defaultCacheConfig().entryTtl(Duration.ofHours(2)));
+        cacheConfigs.put(STATUSES_CACHE, defaultCacheConfig().entryTtl(Duration.ofHours(4)));
+
+        // Medium volatility caches
+        cacheConfigs.put(ISSUE_CACHE, defaultCacheConfig().entryTtl(Duration.ofMinutes(30)));
+        cacheConfigs.put(ISSUE_UPDATES_BY_ISSUE_CACHE, defaultCacheConfig().entryTtl(Duration.ofMinutes(15)));
+        cacheConfigs.put(EMPLOYEES_BY_ISSUE_CACHE, defaultCacheConfig().entryTtl(Duration.ofMinutes(15)));
 
         return RedisCacheManager.builder(redisConnectionFactory)
-                .cacheDefaults(defaultCacheConfig)
+                .cacheDefaults(defaultCacheConfig())
                 .withInitialCacheConfigurations(cacheConfigs)
                 .build();
     }
 }
-

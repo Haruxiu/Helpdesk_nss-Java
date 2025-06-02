@@ -1,5 +1,6 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
+import cz.cvut.fel.ear.helpdesk.config.cache.RedisCacheConfig;
 import cz.cvut.fel.ear.helpdesk.dao.CustomerDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueTypeDao;
@@ -7,6 +8,9 @@ import cz.cvut.fel.ear.helpdesk.dto.Issue.CreateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.dto.Issue.GetIssueResponse;
 import cz.cvut.fel.ear.helpdesk.dto.Issue.UpdateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;
+import cz.cvut.fel.ear.helpdesk.dto.modelDto.EmployeeDto;
+import cz.cvut.fel.ear.helpdesk.dto.modelDto.IssueCacheEvictor;
+import cz.cvut.fel.ear.helpdesk.dto.modelDto.IssueCacheWrapper;
 import cz.cvut.fel.ear.helpdesk.entities.*;
 import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
@@ -14,7 +18,9 @@ import cz.cvut.fel.ear.helpdesk.pipeline.pipes.IssueContextPipe;
 import cz.cvut.fel.ear.helpdesk.pipeline.factory.IssuePipelineFactory;
 import cz.cvut.fel.ear.helpdesk.service.context.IssueContext;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,14 +35,17 @@ public class IssueService {
     private final CustomerDao customerDao;
     private final IssueTypeDao issueTypeDao;
     private final IssuePipelineFactory pipelineFactory;
-
+    private final IssueCacheWrapper cacheWrapper;
+    private final IssueCacheEvictor issueCacheEvictor;
 
     @Autowired
-    public IssueService(IssueDao issueDao, CustomerDao customerDao, IssueTypeDao issueTypeDao, IssuePipelineFactory pipelineFactory) {
+    public IssueService(IssueDao issueDao, CustomerDao customerDao, IssueTypeDao issueTypeDao, IssuePipelineFactory pipelineFactory, IssueCacheWrapper cacheWrapper, IssueCacheEvictor issueCacheEvictor) {
         this.issueDao = issueDao;
         this.customerDao = customerDao;
         this.issueTypeDao = issueTypeDao;
         this.pipelineFactory = pipelineFactory;
+        this.cacheWrapper = cacheWrapper;
+        this.issueCacheEvictor = issueCacheEvictor;
     }
 
     @Transactional
@@ -47,14 +56,29 @@ public class IssueService {
         return new GetIssueResponse(context.getIssue());
     }
 
-    @Cacheable(value = "issue", key = "#id" )
-    public Issue getIssue(Long id) {
-        return issueDao.find(id)
-                .orElseThrow(() -> new NotFoundException("Issue with ID " + id + " does not exist."));
+
+    // Cache-aside implementation
+    public GetIssueResponse  getIssue(Long id) {
+        return cacheWrapper.get(id, () -> {
+            Issue issue = issueDao.find(id)
+                    .orElseThrow(() -> new NotFoundException("Issue not found"));
+            return new GetIssueResponse(issue);
+        });
     }
+
+    @Cacheable(value = RedisCacheConfig.ISSUE_CACHE, key = "#id")
+    public GetIssueResponse getIssueFromCache(Long id) {
+        Issue issue = issueDao.find(id)
+                .orElseThrow(() -> new NotFoundException("Issue not found"));
+        return new GetIssueResponse(issue);
+    }
+
 
     @Transactional
     public void updateIssue(Long issueId, UpdateIssueRequest request) {
+
+        issueCacheEvictor.evictAllRelatedToIssue(issueId);
+
         Issue issue = issueDao.find(issueId)
                 .orElseThrow(() -> new NotFoundException("Issue with ID " + issueId + " does not exist."));
 
@@ -78,10 +102,16 @@ public class IssueService {
             throw new LogicException("You can only delete issues you created.");
         }
         issue.ifPresent(issueDao::remove);
+
+        issueCacheEvictor.evictAllRelatedToIssue(id);
+
     }
 
     @Transactional
     public void updateIssueDeadline(Long issueId, OffsetDateTime newDeadline) {
+
+        issueCacheEvictor.evictAllRelatedToIssue(issueId);
+
         Issue issue = issueDao.find(issueId)
                 .orElseThrow(() -> new NotFoundException("Issue with ID " + issueId + " does not exist."));
 
@@ -95,6 +125,9 @@ public class IssueService {
 
     @Transactional
     public void updateIssuePriority(Long issueId, int newPriority) {
+
+        issueCacheEvictor.evictAllRelatedToIssue(issueId);
+
         Issue issue = issueDao.find(issueId)
                 .orElseThrow(() -> new NotFoundException("Issue with ID " + issueId + " does not exist."));
 
@@ -108,12 +141,13 @@ public class IssueService {
      * @param id ID of issue
      * @return List of employees
      */
-    @Cacheable(value = "employeesByIssue", key = "#id")
-    public List<Employee> getEmployeesAssignToIssue(Long id) {
+    @Cacheable(value = RedisCacheConfig.EMPLOYEES_BY_ISSUE_CACHE, key = "#id")
+    public List<EmployeeDto> getEmployeesAssignToIssue(Long id) {
         Issue issue = issueDao.find(id)
                 .orElseThrow(() -> new NotFoundException("Issue with ID " + id + " does not exist."));
         return issue.getIssueAssignments().stream()
                 .map(IssueAssignment::getAssignToEmployee)
+                .map(EmployeeDto::new)
                 .collect(Collectors.toList());
     }
 
@@ -123,9 +157,11 @@ public class IssueService {
      * @param id ID of issue
      * @return List of issue updates
      */
-    @Cacheable(value = "issueUpdatesByIssue", key = "#id")
+    @Cacheable(value = RedisCacheConfig.ISSUE_UPDATES_BY_ISSUE_CACHE, key = "#id")
     public List<IssueUpdateResponse> getAllIssueUpdatesFromIssue(Long id) {
         return issueDao.findAllIssueUpdatesOrderByUpdateAt(id);
     }
 
 }
+
+

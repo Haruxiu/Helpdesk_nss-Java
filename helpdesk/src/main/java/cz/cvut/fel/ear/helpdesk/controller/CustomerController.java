@@ -1,6 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.controller;
 
 import cz.cvut.fel.ear.helpdesk.dto.Issue.GetIssueResponse;
+import cz.cvut.fel.ear.helpdesk.dto.modelDto.CustomerDto;
 import cz.cvut.fel.ear.helpdesk.entities.Customer;
 import cz.cvut.fel.ear.helpdesk.service.CustomerService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,7 +51,7 @@ public class CustomerController {
      * @return customer
      */
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public Customer getCustomer(@PathVariable Long id) {
+    public CustomerDto getCustomer(@PathVariable Long id) {
         return customerService.findCustomerById(id);
     }
 

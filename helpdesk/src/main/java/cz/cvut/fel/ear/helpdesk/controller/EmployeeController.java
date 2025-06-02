@@ -42,8 +42,7 @@ public class EmployeeController {
                                                       @RequestParam(value = "order", defaultValue = "asc") String order,
                                                       @RequestParam(value = "page", defaultValue = "0") Integer page
     ) {
-        return employeeService.getIssuesFromEmployee(id, orderBy, order, page, resolved).stream()
-                .map(GetIssueResponse::new)
+        return employeeService.getEmployeeIssues(id, orderBy, order, page, resolved).stream()
                 .toList();
     }
 
