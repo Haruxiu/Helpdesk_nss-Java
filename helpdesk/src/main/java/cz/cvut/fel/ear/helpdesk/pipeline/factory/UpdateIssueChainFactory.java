@@ -33,7 +33,6 @@ public class UpdateIssueChainFactory {
                 .setNext(update)
                 .setNext(persist)
                 .setNext(audit);
-
         return validation;
     }
 }
