@@ -19,10 +19,10 @@ public class IssueFetchFilter extends IssueHandler {
     }
 
     @Override
-    protected void handle(IssueContext<?> context) {
-        if (!(context.getRequest() instanceof UpdateIssueRequest updateRequest)) {
-            throw new IllegalStateException("IssueFetchFilter requires UpdateIssueRequest.");
-        }
+    protected void handle(IssueContext context) {
+
+        UpdateIssueRequest updateRequest = context.getUpdateRequest();
+
         Long issueId = updateRequest.getId();
         var issue = issueDao.find(issueId)
                 .orElseThrow(() -> new NotFoundException("Issue with ID " + issueId + " not found."));

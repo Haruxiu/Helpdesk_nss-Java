@@ -11,10 +11,9 @@ import org.springframework.stereotype.Component;
 public class IssueValidationFilter extends IssueHandler {
 
     @Override
-    public void handle(IssueContext<?> context) {
-        Object request = context.getRequest();
-
-        if (request instanceof CreateIssueRequest createRequest) {
+    public void handle(IssueContext context) {
+        if (context.getCreateRequest() != null) {
+            CreateIssueRequest createRequest = context.getCreateRequest();
             // Validace pro vytvoření issue
             if (createRequest.getName() == null || createRequest.getName().isEmpty()) {
                 throw new LogicException("Issue name cannot be null or empty.");
@@ -25,7 +24,8 @@ public class IssueValidationFilter extends IssueHandler {
             if (context.getCustomerId() == null) {
                 throw new LogicException("Customer ID cannot be null.");
             }
-        } else if (request instanceof UpdateIssueRequest updateRequest) {
+        } else if (context.getUpdateRequest() != null) {
+            UpdateIssueRequest updateRequest = context.getUpdateRequest();
             // Validace pro aktualizaci issue
             if (updateRequest.getId() == null) {
                 throw new LogicException("Issue ID cannot be null for update.");
@@ -37,7 +37,7 @@ public class IssueValidationFilter extends IssueHandler {
                 throw new LogicException("Issue description cannot be empty if provided.");
             }
         } else {
-            throw new LogicException("Unsupported request type.");
-        }
+            throw new LogicException("No valid request provided.");
+         }
     }
 }

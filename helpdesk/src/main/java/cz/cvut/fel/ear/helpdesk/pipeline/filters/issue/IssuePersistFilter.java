@@ -18,7 +18,7 @@ public class IssuePersistFilter extends IssueHandler {
 
     @Transactional
     @Override
-    protected void handle(IssueContext<?> context) {
+    protected void handle(IssueContext context) {
             issueDao.persist(context.getIssue());
         }
     }

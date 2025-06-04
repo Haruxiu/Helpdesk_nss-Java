@@ -13,6 +13,7 @@ import java.time.OffsetDateTime;
 
 @Component
 public class IssueBuildFilter extends IssueHandler {
+
     private final CustomerDao customerDao;
 
     @Autowired
@@ -21,8 +22,9 @@ public class IssueBuildFilter extends IssueHandler {
     }
 
     @Override
-    protected void handle(IssueContext<?> context) {
-        if (!(context.getRequest() instanceof CreateIssueRequest createRequest)) {
+    protected void handle(IssueContext context) {
+        CreateIssueRequest createRequest = context.getCreateRequest();
+        if (createRequest == null) {
             throw new IllegalStateException("IssueBuildFilter requires CreateIssueRequest.");
         }
 

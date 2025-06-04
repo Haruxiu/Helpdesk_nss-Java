@@ -12,7 +12,7 @@ public class LogIssueAuditFilter extends IssueHandler {
     private static final Logger LOG = LoggerFactory.getLogger(LogIssueAuditFilter.class);
 
     @Override
-    public void handle(IssueContext<?> ctx) {
+    public void handle(IssueContext ctx) {
         if (ctx.getIssue() != null) {
             var issue = ctx.getIssue();
             LOG.info(

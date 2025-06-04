@@ -52,8 +52,8 @@ public class IssueService {
     @Transactional
     public GetIssueResponse createIssue(CreateIssueRequest request, Long userId) {
 
-        IssueContext<CreateIssueRequest> context = IssueContext.<CreateIssueRequest>builder()
-                .request(request)
+        IssueContext context = IssueContext.builder()
+                .createRequest(request)
                 .customerId(userId)
                 .build();
 
@@ -83,21 +83,29 @@ public class IssueService {
     @Transactional
     public void updateIssue(Long issueId, UpdateIssueRequest request) {
 
-        // Nastavíme ID do požadavku
         request.setId(issueId);
 
-        // Evikce cache
         issueCacheEvictor.evictAllRelatedToIssue(issueId);
 
-        // Vytvoření kontextu pro pipeline
-        IssueContext<UpdateIssueRequest> context = IssueContext.<UpdateIssueRequest>builder()
-                .request(request)
-                .customerId(null) // volitelné, lze vynechat pokud builder nastavuje default null
+
+        IssueContext context = IssueContext.builder()
+                .updateRequest(request)
+                .customerId(null)
                 .build();
 
         // Vytvoření a spuštění pipeline
         var chain = updateIssueChainFactory.createChain();
         chain.process(context);
+
+        // Upravení current status pokud byl změněn issue type
+        if (context.getIssue().getIssueType().getId().equals(request.getIssueTypeId())) {
+            IssueType newType = issueTypeDao.find(request.getIssueTypeId())
+                    .orElseThrow(() -> new NotFoundException("Issue type not found"));
+            if (!newType.getStatuses().isEmpty()) {
+                context.getIssue().setCurrentStatus(newType.getStatuses().get(0));
+            }
+        }
+
 
     }
 

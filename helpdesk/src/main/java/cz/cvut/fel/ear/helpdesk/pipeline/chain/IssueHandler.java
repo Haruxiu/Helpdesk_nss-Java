@@ -3,7 +3,7 @@ package cz.cvut.fel.ear.helpdesk.pipeline.chain;
 import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
 import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueContext;
 
-public abstract class IssueHandler implements Filter<IssueContext<?>> {
+public abstract class IssueHandler implements Filter<IssueContext> {
 
     private IssueHandler next;
 
@@ -13,12 +13,12 @@ public abstract class IssueHandler implements Filter<IssueContext<?>> {
     }
 
     @Override
-    public final void process(IssueContext<?> ctx) {
+    public final void process(IssueContext ctx) {
         handle(ctx);
         if (next != null) {
             next.process(ctx);
         }
     }
 
-    protected abstract void handle(IssueContext<?> ctx);
+    protected abstract void handle(IssueContext ctx);
 }

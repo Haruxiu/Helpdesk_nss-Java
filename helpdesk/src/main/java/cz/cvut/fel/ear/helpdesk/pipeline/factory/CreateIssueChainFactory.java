@@ -25,7 +25,6 @@ public class CreateIssueChainFactory {
         this.persist = persist;
         this.audit = audit;
         this.response = response;
-
     }
 
     public IssueHandler createChain() {
@@ -34,7 +33,6 @@ public class CreateIssueChainFactory {
                 .setNext(persist)
                 .setNext(audit)
                 .setNext(response);
-
         return validation;
     }
 }
