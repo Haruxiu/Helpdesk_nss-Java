@@ -149,7 +149,7 @@ public class IssueServiceTest extends CacheTest {
         NotFoundException exception = assertThrows(NotFoundException.class, () -> {
             issueService.updateIssue(issue.getId(), request);
         });
-        assertEquals("Issue type with ID 999 does not exist.", exception.getMessage());
+        assertEquals("IssueType with ID 999 does not exist.", exception.getMessage());
         assertNotCached(issue.getId());
     }
 

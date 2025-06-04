@@ -14,7 +14,7 @@ import cz.cvut.fel.ear.helpdesk.dto.modelDto.IssueCacheWrapper;
 import cz.cvut.fel.ear.helpdesk.entities.*;
 import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
-import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueHandler;
+import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
 import cz.cvut.fel.ear.helpdesk.pipeline.factory.CreateIssueChainFactory;
 import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueContext;
 import cz.cvut.fel.ear.helpdesk.pipeline.factory.UpdateIssueChainFactory;
@@ -57,8 +57,8 @@ public class IssueService {
                 .customerId(userId)
                 .build();
 
-        IssueHandler head = pipelineFactory.createChain();
-        head.process(context);
+        Filter<IssueContext> chain = pipelineFactory.createChain();
+        chain.process(context);
         return new GetIssueResponse(context.getIssue());
     }
 
@@ -94,7 +94,7 @@ public class IssueService {
                 .build();
 
         // Vytvoření a spuštění pipeline
-        var chain = updateIssueChainFactory.createChain();
+        Filter<IssueContext> chain = updateIssueChainFactory.createChain();
         chain.process(context);
 
         // Upravení current status pokud byl změněn issue type

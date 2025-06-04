@@ -1,14 +1,14 @@
 package cz.cvut.fel.ear.helpdesk.pipeline.filters.issuetype;
 
 import cz.cvut.fel.ear.helpdesk.dao.IssueUpdateDao;
-import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueUpdateHandler;
+import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
 import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueUpdateContext;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
-public class IssueUpdatePersistFilter extends IssueUpdateHandler {
+public class IssueUpdatePersistFilter extends Filter<IssueUpdateContext> {
 
     private final IssueUpdateDao issueUpdateDao;
 

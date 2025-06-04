@@ -1,12 +1,12 @@
 package cz.cvut.fel.ear.helpdesk.pipeline.filters.issuetype;
 
 import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;
-import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueUpdateHandler;
+import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
 import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueUpdateContext;
 import org.springframework.stereotype.Component;
 
 @Component
-public class IssueUpdateResponseFilter extends IssueUpdateHandler {
+public class IssueUpdateResponseFilter extends Filter<IssueUpdateContext> {
 
     @Override
     protected void handle(IssueUpdateContext ctx) {

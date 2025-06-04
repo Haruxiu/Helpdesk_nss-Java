@@ -1,11 +1,12 @@
 package cz.cvut.fel.ear.helpdesk.pipeline.factory;
 
-import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueHandler;
+import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
+import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueContext;
 import cz.cvut.fel.ear.helpdesk.pipeline.filters.issue.*;
 import org.springframework.stereotype.Component;
 
 @Component
-public class CreateIssueChainFactory {
+public class CreateIssueChainFactory extends AbstractChainFactory<IssueContext> {
 
     private final IssueValidationFilter validation;
     private final IssueBuildFilter build;
@@ -27,13 +28,9 @@ public class CreateIssueChainFactory {
         this.response = response;
     }
 
-    public IssueHandler createChain() {
-        validation
-                .setNext(build)
-                .setNext(persist)
-                .setNext(audit)
-                .setNext(response);
-        return validation;
+    @Override
+    public Filter<IssueContext> createChain() {
+        return buildChain(validation, build, persist, audit, response);
     }
 }
 

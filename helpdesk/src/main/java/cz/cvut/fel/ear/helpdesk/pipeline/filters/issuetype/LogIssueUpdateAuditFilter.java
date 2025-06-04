@@ -1,13 +1,13 @@
 package cz.cvut.fel.ear.helpdesk.pipeline.filters.issuetype;
 
-import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueUpdateHandler;
+import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
 import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueUpdateContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 @Component
-public class LogIssueUpdateAuditFilter extends IssueUpdateHandler {
+public class LogIssueUpdateAuditFilter extends Filter<IssueUpdateContext> {
 
     private static final Logger LOG = LoggerFactory.getLogger(LogIssueUpdateAuditFilter.class);
 
