@@ -1,12 +1,15 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
+import cz.cvut.fel.ear.helpdesk.config.cache.RedisCacheConfig;
 import cz.cvut.fel.ear.helpdesk.dao.IssueTypeDao;
 import cz.cvut.fel.ear.helpdesk.dao.StatusDao;
 import cz.cvut.fel.ear.helpdesk.dto.IssueTypeRequest;
+import cz.cvut.fel.ear.helpdesk.dto.IssueTypeResponse;
 import cz.cvut.fel.ear.helpdesk.entities.IssueType;
 import cz.cvut.fel.ear.helpdesk.entities.Status;
 import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,6 +40,7 @@ public class IssueTypeService {
         issueTypeDao.persist(issueType);
     }
 
+    @CacheEvict(value = RedisCacheConfig.ISSUE_TYPE_CACHE, key = "#id")
     @Transactional
     public void updateIssueType(Long id, IssueTypeRequest issueTypeRequest) {
         IssueType issueType = issueTypeDao.find(id)
@@ -49,6 +53,7 @@ public class IssueTypeService {
         issueTypeDao.update(issueType);
     }
 
+    @CacheEvict(value = RedisCacheConfig.ISSUE_TYPE_CACHE, key = "#id")
     @Transactional
     public void deleteIssueType(Long id) {
         Optional<IssueType> issueType = issueTypeDao.find(id);
@@ -61,14 +66,17 @@ public class IssueTypeService {
         }
     }
 
-    @Cacheable(value = "issueType", key = "#id")
-    public IssueType getIssueType(Long id) {
-        return issueTypeDao.find(id)
+    @Cacheable(value = RedisCacheConfig.ISSUE_TYPE_CACHE, key = "#id")
+    public IssueTypeResponse getIssueType(Long id) {
+        IssueType issueType = issueTypeDao.find(id)
                 .orElseThrow(() -> new NotFoundException("Issue type with ID " + id + " does not exist."));
+        return new IssueTypeResponse(issueType);
     }
 
-    @Cacheable("issueTypes")
-    public List<IssueType> getAllIssueTypes() {
-        return issueTypeDao.findAll();
+    @Cacheable(value = RedisCacheConfig.ISSUE_TYPES_CACHE, sync = true)
+    public List<IssueTypeResponse> getAllIssueTypes() {
+        return issueTypeDao.findAll().stream()
+                .map(IssueTypeResponse::new)
+                .toList() ;
     }
 }

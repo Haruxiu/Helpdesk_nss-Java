@@ -6,6 +6,7 @@ import cz.cvut.fel.ear.helpdesk.dto.Issue.UpdateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.dto.IssueAssignmentRequest;
 import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateRequest;
 import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;
+import cz.cvut.fel.ear.helpdesk.dto.modelDto.EmployeeDto;
 import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.entities.User;
 import cz.cvut.fel.ear.helpdesk.kafka.KafkaProducer;
@@ -48,11 +49,13 @@ public class IssueController {
     public GetIssueResponse getIssue(@PathVariable Long id) {
         log.info("Get issue with id: " + id);
         kafkaProducer.sendMessage("INFO", IssueController.class, "Get issue with id: " + id);
-        return new GetIssueResponse(issueService.getIssue(id));
+
+        // This will automatically use the cache-aside pattern from service
+        return issueService.getIssue(id);
     }
 
     @GetMapping(value = "/{id}/employees", produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<Employee> getAllEmployeesFromIssue(@PathVariable Long id) {
+    public List<EmployeeDto> getAllEmployeesFromIssue(@PathVariable Long id) {
         return issueService.getEmployeesAssignToIssue(id);
     }
 

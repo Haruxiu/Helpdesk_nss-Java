@@ -16,7 +16,6 @@ public class DepartmentService {
         this.departmentDao = departmentDao;
     }
 
-    @Cacheable("departments")
     public List<Department> getAllDepartments() {
         return departmentDao.findAll();
     }

@@ -198,4 +198,25 @@ public class IssueDao extends BaseDao<Issue> {
                 .setParameter("issueId", issueId)
                 .getResultList();
     }
+
+    /**
+     * Find issue type by ID
+     *
+     * @param issueTypeId issue type ID
+     * @return optional issue type
+     */
+    public Optional<IssueType> findIssueType(Long issueTypeId) {
+        try {
+            IssueType issueType = entityManager.createQuery(
+                            "SELECT it FROM IssueType it WHERE it.id = :issueTypeId",
+                            IssueType.class
+                    )
+                    .setParameter("issueTypeId", issueTypeId)
+                    .getSingleResult();
+            return Optional.of(issueType);
+        } catch (Exception e) {
+            return Optional.empty();
+        }
+    }
+
 }
