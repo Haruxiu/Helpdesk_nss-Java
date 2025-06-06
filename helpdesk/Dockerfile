@@ -15,8 +15,6 @@ FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 # Copy the compiled JAR from the builder stage
 COPY --from=builder /build/target/*.jar app.jar
-# Copy application configuration
-COPY src/main/resources/application.yml application.yml
 # Expose the application port
 EXPOSE 8080
 # Run the application

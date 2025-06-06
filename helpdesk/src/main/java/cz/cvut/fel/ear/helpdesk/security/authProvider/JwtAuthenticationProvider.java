@@ -1,5 +1,7 @@
-package cz.cvut.fel.ear.helpdesk.security;
+package cz.cvut.fel.ear.helpdesk.security.authProvider;
 
+import cz.cvut.fel.ear.helpdesk.security.JwtAuthenticationToken;
+import cz.cvut.fel.ear.helpdesk.security.JwtUtil;
 import cz.cvut.fel.ear.helpdesk.security.model.UserDetails;
 import cz.cvut.fel.ear.helpdesk.service.security.UserDetailsService;
 import org.springframework.security.authentication.AuthenticationProvider;

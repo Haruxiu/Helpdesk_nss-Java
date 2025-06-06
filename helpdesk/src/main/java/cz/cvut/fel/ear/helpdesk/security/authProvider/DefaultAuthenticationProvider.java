@@ -1,4 +1,4 @@
-package cz.cvut.fel.ear.helpdesk.security;
+package cz.cvut.fel.ear.helpdesk.security.authProvider;
 
 import cz.cvut.fel.ear.helpdesk.security.model.UserDetails;
 import cz.cvut.fel.ear.helpdesk.service.security.UserDetailsService;

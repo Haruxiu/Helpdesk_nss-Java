@@ -2,9 +2,9 @@ package cz.cvut.fel.ear.helpdesk.config;
 
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import cz.cvut.fel.ear.helpdesk.security.DefaultAuthenticationProvider;
+import cz.cvut.fel.ear.helpdesk.security.authProvider.DefaultAuthenticationProvider;
 import cz.cvut.fel.ear.helpdesk.security.JwtAuthenticationFilter;
-import cz.cvut.fel.ear.helpdesk.security.JwtAuthenticationProvider;
+import cz.cvut.fel.ear.helpdesk.security.authProvider.JwtAuthenticationProvider;
 import cz.cvut.fel.ear.helpdesk.security.JwtUtil;
 import cz.cvut.fel.ear.helpdesk.security.authentication.AuthenticationFailure;
 import cz.cvut.fel.ear.helpdesk.security.authentication.AuthenticationSuccess;
@@ -15,7 +15,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
-import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;

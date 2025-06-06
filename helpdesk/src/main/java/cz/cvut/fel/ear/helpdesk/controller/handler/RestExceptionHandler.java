@@ -6,6 +6,7 @@ import cz.cvut.fel.ear.helpdesk.exception.ValidationException;
 import cz.cvut.fel.ear.helpdesk.security.SecurityUtils;
 import jakarta.persistence.PersistenceException;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -20,11 +21,10 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  * Returns HTTP status codes and error messages.
  */
 @RestControllerAdvice
+@Slf4j
 public class RestExceptionHandler {
-    private static final Logger LOG = LoggerFactory.getLogger(RestExceptionHandler.class.getName());
-
     private static void logException(RuntimeException ex) {
-        LOG.error("Exception caught:", ex);
+        log.error("Exception caught:", ex);
     }
 
     private static ErrorInfo errorInfo(HttpServletRequest request, Throwable e) {
