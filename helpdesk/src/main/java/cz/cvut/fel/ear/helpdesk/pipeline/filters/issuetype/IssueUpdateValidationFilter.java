@@ -1,12 +1,12 @@
-package cz.cvut.fel.ear.helpdesk.pipeline.handlers;
+package cz.cvut.fel.ear.helpdesk.pipeline.filters.issuetype;
 
 import cz.cvut.fel.ear.helpdesk.exception.ValidationException;
-import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueUpdateHandler;
-import cz.cvut.fel.ear.helpdesk.service.context.IssueUpdateContext;
+import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
+import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueUpdateContext;
 import org.springframework.stereotype.Component;
 
 @Component
-public class IssueUpdateValidationHandler extends IssueUpdateHandler {
+public class IssueUpdateValidationFilter extends Filter<IssueUpdateContext> {
 
     @Override
     protected void handle(IssueUpdateContext ctx) {

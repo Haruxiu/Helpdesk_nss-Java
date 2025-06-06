@@ -3,16 +3,21 @@ package cz.cvut.fel.ear.helpdesk.environment;
 import cz.cvut.fel.ear.helpdesk.entities.*;
 
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class Generator {
     private static final Random RAND = new Random();
+
     public static int randomInt() {
         return RAND.nextInt();
     }
+
     public static int randomInt(int max) {
         return RAND.nextInt(max);
     }
+
     public static int randomInt(int min, int max) {
         assert min >= 0;
         assert min < max;
@@ -23,9 +28,11 @@ public class Generator {
         } while (result < min);
         return result;
     }
+
     public static boolean randomBoolean() {
         return RAND.nextBoolean();
     }
+
     public static Integer generateRandomId() {
         return (int) (Math.random() * 1_000_000);
     }
@@ -34,8 +41,7 @@ public class Generator {
         Random random = new Random();
         StringBuilder numberString = new StringBuilder();
         for (int i = 0; i < 9; i++) {
-            // generate phone number
-            numberString.append(random.nextInt(10)); // Generates a number between 0 and 9
+            numberString.append(random.nextInt(10));
         }
         final Customer customer = new Customer();
         customer.setFirstName("FirstName" + randomInt());
@@ -46,14 +52,13 @@ public class Generator {
         customer.setEmail("Username" + randomInt() + "@kbss.felk.cvut.cz");
         customer.setPhoneNumber(numberString.toString());
         return customer;
-
     }
-    public static Employee generateEmployee(Role role, Department department){
+
+    public static Employee generateEmployee(Role role, Department department) {
         Random random = new Random();
         StringBuilder numberString = new StringBuilder();
         for (int i = 0; i < 9; i++) {
-            // generate phone number
-            numberString.append(random.nextInt(10)); // Generates a number between 0 and 9
+            numberString.append(random.nextInt(10));
         }
         final Employee emp = new Employee();
         emp.setFirstName("FirstName" + randomInt());
@@ -68,15 +73,16 @@ public class Generator {
         emp.setRole(role);
         return emp;
     }
-    public static Department generateDepartment(){
+
+    public static Department generateDepartment() {
         Department department = new Department();
         department.setDescription("Description... ");
         department.setName("Department num " + randomInt());
         return department;
     }
+
     public static Issue generateIssue(Customer customer) {
         final Issue issue = new Issue();
-
         issue.setDescription("Test Issue " + System.currentTimeMillis());
         issue.setCreatedAt(OffsetDateTime.now());
         issue.setCustomer(customer);
@@ -85,7 +91,8 @@ public class Generator {
         issue.setPriority(randomInt());
         return issue;
     }
-    public static Comment generateComment(Issue issue){
+
+    public static Comment generateComment(Issue issue) {
         final Comment comment = new Comment();
         comment.setText("Text Text Text" + randomInt());
         comment.setCreatedAt(OffsetDateTime.now());
@@ -94,11 +101,20 @@ public class Generator {
         comment.setIssue(issue);
         return comment;
     }
-    public static Status generateStatus(){
+
+    public static Status generateStatus() {
         final Status status = new Status();
         status.setName("Status " + randomInt());
         status.setColor("Color " + randomInt());
         status.setProgress(randomInt(100));
         return status;
+    }
+
+    public static IssueType generateIssueType() {
+        final IssueType issueType = new IssueType();
+        issueType.setIssues(new ArrayList<>());
+        Status status = generateStatus();
+        issueType.addStatus(status);
+        return issueType;
     }
 }

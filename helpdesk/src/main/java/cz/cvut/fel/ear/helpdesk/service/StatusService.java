@@ -36,4 +36,5 @@ public class StatusService {
                 .orElseThrow(() -> new NotFoundException("Status with id " + id + " not found"));
         statusDao.remove(status);
     }
+
 }

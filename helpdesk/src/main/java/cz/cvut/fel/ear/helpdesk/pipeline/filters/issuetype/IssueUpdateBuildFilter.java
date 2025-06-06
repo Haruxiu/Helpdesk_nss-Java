@@ -1,11 +1,12 @@
-package cz.cvut.fel.ear.helpdesk.pipeline.handlers;
+package cz.cvut.fel.ear.helpdesk.pipeline.filters.issuetype;
 
 import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
 import cz.cvut.fel.ear.helpdesk.dao.IssueUpdateDao;
 import cz.cvut.fel.ear.helpdesk.entities.*;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
-import cz.cvut.fel.ear.helpdesk.pipeline.chain.IssueUpdateHandler;
-import cz.cvut.fel.ear.helpdesk.service.context.IssueUpdateContext;
+import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
+import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueContext;
+import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueUpdateContext;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -13,13 +14,13 @@ import org.springframework.stereotype.Component;
 import java.time.OffsetDateTime;
 
 @Component
-public class IssueUpdateBuildHandler extends IssueUpdateHandler {
+public class IssueUpdateBuildFilter extends Filter<IssueUpdateContext> {
 
     private final IssueDao issueDao;
     private final IssueUpdateDao issueUpdateDao;
 
     @Autowired
-    public IssueUpdateBuildHandler(IssueDao issueDao, IssueUpdateDao issueUpdateDao) {
+    public IssueUpdateBuildFilter(IssueDao issueDao, IssueUpdateDao issueUpdateDao) {
         this.issueDao = issueDao;
         this.issueUpdateDao = issueUpdateDao;
     }
