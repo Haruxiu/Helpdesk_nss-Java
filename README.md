@@ -8,13 +8,15 @@
 ---
 
 ## Požadavky
-- Import EAR.postman_collection.json do Postmanu pro testování API
+Import `EAR.postman_collection.json` do Postmanu pro testování API
 
 - [x] vyber vhodne technologie a jazyka: Java/SpringBoot, Java, C#, … (povinné)
 - [x] vyuziti DB (relacni nebo grafova) (povinné)
   - vyuziti PostgreSQL
 - [x] vyuziti cache (napriklad Hazelcast) (volitelné -2b pokud není)
+  - todo
 - [x] vyuziti Interceptors (alespon jedna trida) - napriklad na logovani (prijde request a zapiseme ho do logu) (volitelné -2b pokud není)
+  - todo
 - [x] vyuziti messaging principu (Kafka nebo JMS) (volitelné -2b pokud není)
   - Kafka - pro posilani logu z aplikace do Logstash
 - [x] vyuziti elasticsearch (volitelné -2b pokud není)
@@ -45,20 +47,20 @@
 - [x] vyuziti jedne z technologie: SOAP, REST, graphQL, Java RMI, Corba, XML-RPC (volitelné -2b pokud není)
   - REST API v controlleru
 - [x] vyber vhodne architektury (event base, pipe and filter, …) (povinné)
-  - pipe and filter architektura implemetovana pomoci design patternu Chain of Responsibility ve slozce pipeline
+  - **Pipes and filters** architektura implemetovana pomoci design patternu Chain of Responsibility ve slozce pipeline
 - [x] inicializacni postup (jak aplikaci deploynout, kde jsou zakladni data do nove DB typu admin apod)(povinné)
   - `docker-compose up` spusti aplikaci a databazi s daty
   - Aplikace je dostupna na `http://localhost:8080`
-- [ ] readme v gitu s popisem co je hotove a kde se funkcionalita nachazi (povinné)
 - [x] pouziti alespon 5 design patternu (musi davat smysl) (povinné)
-  - Builder pro vytvareni objekty v pipeline/context/
-  - Chain of Responsibility pro pipeline zpracovani pozadavku
-  - Factory pro vytvareni pipeline
-  - Strategy authentication provider
-  - Interceptor pro logovani requestu a response
-  - Facade v Service
+  - **Builder** pro vytvareni objekty v pipeline/context/
+  - **Chain of Responsibility** pro pipeline zpracovani pozadavku
+  - **Factory method** pro vytvareni pipeline
+  - **Strategy** authentication provider
+  - **Interceptor** pro logovani requestu a response
+  - **Facade** v Service
 - [ ] nasazeni na produkcni server napriklad Heroku (nepovinné +2)
 - [ ] za kazdeho clena tymu 2 UC (use cases - aby SW nebyl trivialni) (povinné)
+- [ ] readme v gitu s popisem co je hotove a kde se funkcionalita nachazi (povinné)
 
 ---
 
