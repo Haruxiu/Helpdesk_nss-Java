@@ -11,12 +11,14 @@ import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;
 import cz.cvut.fel.ear.helpdesk.dto.modelDto.EmployeeDto;
 import cz.cvut.fel.ear.helpdesk.dto.modelDto.IssueCacheEvictor;
 import cz.cvut.fel.ear.helpdesk.dto.modelDto.IssueCacheWrapper;
-import cz.cvut.fel.ear.helpdesk.entities.*;
+import cz.cvut.fel.ear.helpdesk.entities.Issue;
+import cz.cvut.fel.ear.helpdesk.entities.IssueAssignment;
+import cz.cvut.fel.ear.helpdesk.entities.IssueType;
 import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
-import cz.cvut.fel.ear.helpdesk.pipeline.factory.CreateIssueChainFactory;
 import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueContext;
+import cz.cvut.fel.ear.helpdesk.pipeline.factory.CreateIssueChainFactory;
 import cz.cvut.fel.ear.helpdesk.pipeline.factory.UpdateIssueChainFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
@@ -64,7 +66,7 @@ public class IssueService {
 
 
     // Cache-aside implementation
-    public GetIssueResponse  getIssue(Long id) {
+    public GetIssueResponse getIssue(Long id) {
         return cacheWrapper.get(id, () -> {
             Issue issue = issueDao.find(id)
                     .orElseThrow(() -> new NotFoundException("Issue not found"));

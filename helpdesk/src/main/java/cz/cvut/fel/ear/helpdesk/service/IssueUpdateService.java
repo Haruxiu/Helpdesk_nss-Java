@@ -4,8 +4,8 @@ import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateRequest;
 import cz.cvut.fel.ear.helpdesk.dto.IssueUpdate.IssueUpdateResponse;
 import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
-import cz.cvut.fel.ear.helpdesk.pipeline.factory.CreateIssueUpdateChainFactory;
 import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueUpdateContext;
+import cz.cvut.fel.ear.helpdesk.pipeline.factory.CreateIssueUpdateChainFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

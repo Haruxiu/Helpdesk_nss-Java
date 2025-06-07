@@ -58,6 +58,7 @@ public class RedisCacheConfig {
                 )
                 .disableCachingNullValues();
     }
+
     @Bean
     public CacheManager cacheManager(RedisConnectionFactory redisConnectionFactory) {
         Map<String, RedisCacheConfiguration> cacheConfigs = new HashMap<>();

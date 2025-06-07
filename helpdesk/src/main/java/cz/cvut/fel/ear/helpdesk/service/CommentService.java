@@ -7,7 +7,6 @@ import cz.cvut.fel.ear.helpdesk.dto.modelDto.CommentDto;
 import cz.cvut.fel.ear.helpdesk.entities.Comment;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import org.springframework.cache.annotation.CacheEvict;
-import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
@@ -44,7 +43,8 @@ public class CommentService {
                     @CacheEvict(value = RedisCacheConfig.COMMENT_CACHE, key = "#comment.id"),
                     @CacheEvict(value = RedisCacheConfig.COMMENTS_CACHE, allEntries = true)
             }
-    )    @Transactional
+    )
+    @Transactional
     public void updateComment(Comment comment) {
         Objects.requireNonNull(comment);
         if (customerDao.find(comment.getCustomer().getId()).isEmpty()) {

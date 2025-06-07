@@ -32,7 +32,7 @@ import java.util.List;
                         JOIN "user" u ON e.id = u.id
                 WHERE i.id = :issueId
                 ORDER BY iu.update_at DESC
-                 """,
+                """,
         resultSetMapping = "IssueUpdateResponseMapping"
 )
 @Getter

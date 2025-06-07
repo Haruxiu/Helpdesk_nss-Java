@@ -21,7 +21,7 @@ import org.testcontainers.utility.DockerImageName;
 
 import java.time.Duration;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 @Testcontainers
 @SpringBootTest
@@ -68,7 +68,6 @@ public class CacheTest {
             }
         });
     }
-
 
 
 }

@@ -2,13 +2,11 @@ package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.cache.CacheTest;
 import cz.cvut.fel.ear.helpdesk.config.cache.RedisCacheConfig;
-import cz.cvut.fel.ear.helpdesk.dto.Issue.CreateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.dto.Issue.GetIssueResponse;
 import cz.cvut.fel.ear.helpdesk.dto.Issue.UpdateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.entities.Customer;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
 import cz.cvut.fel.ear.helpdesk.entities.IssueType;
-import cz.cvut.fel.ear.helpdesk.entities.Status;
 import cz.cvut.fel.ear.helpdesk.environment.Generator;
 import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;

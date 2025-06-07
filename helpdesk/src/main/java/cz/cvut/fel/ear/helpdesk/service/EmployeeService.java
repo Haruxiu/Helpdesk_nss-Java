@@ -103,7 +103,7 @@ public class EmployeeService {
      * @param resolved resolved or not
      * @return list of issues
      */
-    @Cacheable(value = RedisCacheConfig.ISSUES_BY_EMPLOYEE_CACHE, key = "#id" )
+    @Cacheable(value = RedisCacheConfig.ISSUES_BY_EMPLOYEE_CACHE, key = "#id")
     public List<GetIssueResponse> getEmployeeIssues(Long id, String orderBy, String order, Integer page, Boolean resolved) {
         List<Issue> issues = getIssuesFromId(id);
         if (resolved == null) {

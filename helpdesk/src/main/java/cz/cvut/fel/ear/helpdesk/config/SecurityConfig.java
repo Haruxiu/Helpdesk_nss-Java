@@ -2,10 +2,10 @@ package cz.cvut.fel.ear.helpdesk.config;
 
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import cz.cvut.fel.ear.helpdesk.security.authProvider.DefaultAuthenticationProvider;
 import cz.cvut.fel.ear.helpdesk.security.JwtAuthenticationFilter;
-import cz.cvut.fel.ear.helpdesk.security.authProvider.JwtAuthenticationProvider;
 import cz.cvut.fel.ear.helpdesk.security.JwtUtil;
+import cz.cvut.fel.ear.helpdesk.security.authProvider.DefaultAuthenticationProvider;
+import cz.cvut.fel.ear.helpdesk.security.authProvider.JwtAuthenticationProvider;
 import cz.cvut.fel.ear.helpdesk.security.authentication.AuthenticationFailure;
 import cz.cvut.fel.ear.helpdesk.security.authentication.AuthenticationSuccess;
 import org.springframework.context.annotation.Bean;
@@ -108,6 +108,7 @@ public class SecurityConfig {
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }
+
     @Bean
     public AuthenticationManager authenticationManager() {
         return new ProviderManager(List.of(

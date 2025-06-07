@@ -77,6 +77,6 @@ public class IssueTypeService {
     public List<IssueTypeResponse> getAllIssueTypes() {
         return issueTypeDao.findAll().stream()
                 .map(IssueTypeResponse::new)
-                .toList() ;
+                .toList();
     }
 }

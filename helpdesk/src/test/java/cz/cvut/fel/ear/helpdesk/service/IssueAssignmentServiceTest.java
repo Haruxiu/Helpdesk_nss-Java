@@ -1,10 +1,6 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.cache.CacheTest;
-import cz.cvut.fel.ear.helpdesk.dao.DepartmentDao;
-import cz.cvut.fel.ear.helpdesk.dao.EmployeeDao;
-import cz.cvut.fel.ear.helpdesk.dao.IssueAssignmentDao;
-import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
 import cz.cvut.fel.ear.helpdesk.dto.IssueAssignmentRequest;
 import cz.cvut.fel.ear.helpdesk.entities.*;
 import cz.cvut.fel.ear.helpdesk.environment.Generator;
@@ -36,7 +32,7 @@ public class IssueAssignmentServiceTest extends CacheTest {
     private Issue issue;
 
     @BeforeEach
-    public void setUp(){
+    public void setUp() {
         Customer customer = Generator.generateCustomer();
         em.persist(customer);
 
@@ -45,7 +41,7 @@ public class IssueAssignmentServiceTest extends CacheTest {
     }
 
     @Test
-    public void testAssigningIssueToEmployee(){
+    public void testAssigningIssueToEmployee() {
         Department department = Generator.generateDepartment();
         em.persist(department);
 
@@ -72,12 +68,12 @@ public class IssueAssignmentServiceTest extends CacheTest {
     }
 
     @Test
-    public void testAssigningIssueToDepartment(){
+    public void testAssigningIssueToDepartment() {
         int numberOfEmployees = 3;
 
         Department department = Generator.generateDepartment();
 
-        for(int i = 0; i < numberOfEmployees; i++){
+        for (int i = 0; i < numberOfEmployees; i++) {
             Employee employee = Generator.generateEmployee(Role.NORMAL_EMPLOYEE, department);
             department.addEmployee(employee);
             em.persist(employee);
@@ -96,7 +92,7 @@ public class IssueAssignmentServiceTest extends CacheTest {
 
         em.flush();
         em.refresh(manager);
-        for(Employee employee : department.getEmployees()){
+        for (Employee employee : department.getEmployees()) {
             em.refresh(employee);
         }
 
@@ -105,7 +101,7 @@ public class IssueAssignmentServiceTest extends CacheTest {
         assertEquals(issue.getId(), manager.getIssueAssignmentsAssignedByManager().get(0).getIssue().getId(),
                 "Assigned issue ID should match.");
 
-        for(Employee employee : department.getEmployees()){
+        for (Employee employee : department.getEmployees()) {
             assertEquals(1, employee.getIssueAssignmentsAssignedToEmployee().size(),
                     "Each employee should have one assignment.");
             assertEquals(issue.getId(), employee.getIssueAssignmentsAssignedToEmployee().get(0).getIssue().getId(),

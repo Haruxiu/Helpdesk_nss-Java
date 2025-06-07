@@ -41,7 +41,7 @@ public class CustomerService {
     }
 
     @Transactional(readOnly = true)
-    @Cacheable(value = RedisCacheConfig.CUSTOMER_CACHE, key = "#customerId" )
+    @Cacheable(value = RedisCacheConfig.CUSTOMER_CACHE, key = "#customerId")
     public CustomerDto findCustomerById(Long customerId) {
         Customer customer = customerDao.find(customerId)
                 .orElseThrow(() -> new NotFoundException("Customer with ID " + customerId + " not found"));

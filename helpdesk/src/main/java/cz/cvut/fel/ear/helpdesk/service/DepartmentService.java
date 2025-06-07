@@ -2,7 +2,6 @@ package cz.cvut.fel.ear.helpdesk.service;
 
 import cz.cvut.fel.ear.helpdesk.dao.DepartmentDao;
 import cz.cvut.fel.ear.helpdesk.entities.Department;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
