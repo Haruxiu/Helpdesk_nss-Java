@@ -51,6 +51,14 @@ public class IssueService {
         this.issueCacheEvictor = issueCacheEvictor;
     }
 
+    /**
+     * Creates a new issue based on the provided request and associates it with the specified customer.
+     * This method uses a pipeline pattern to process the issue creation through various filters.
+     *
+     * @param request the request object containing all necessary information to create the issue
+     * @param userId the unique identifier of the customer who is creating the issue
+     * @return a GetIssueResponse DTO containing the details of the created issue
+     */
     @Transactional
     public GetIssueResponse createIssue(CreateIssueRequest request, Long userId) {
 
@@ -65,6 +73,15 @@ public class IssueService {
     }
 
 
+    /**
+     * Retrieves an issue by its unique identifier using a cache-aside implementation.
+     * If the issue is in the cache, it is returned directly; otherwise, it is fetched from the database
+     * and then stored in the cache for future requests.
+     *
+     * @param id the unique identifier of the issue to be retrieved
+     * @return a GetIssueResponse DTO containing the details of the requested issue
+     * @throws NotFoundException if no issue with the specified ID is found
+     */
     // Cache-aside implementation
     public GetIssueResponse getIssue(Long id) {
         return cacheWrapper.get(id, () -> {
@@ -74,6 +91,15 @@ public class IssueService {
         });
     }
 
+    /**
+     * Retrieves an issue by its unique identifier directly from the cache.
+     * If the issue is not in the cache, it is fetched from the database and then stored in the cache.
+     * This method uses Spring's declarative caching mechanism.
+     *
+     * @param id the unique identifier of the issue to be retrieved
+     * @return a GetIssueResponse DTO containing the details of the requested issue
+     * @throws NotFoundException if no issue with the specified ID is found
+     */
     @Cacheable(value = RedisCacheConfig.ISSUE_CACHE, key = "#id")
     public GetIssueResponse getIssueFromCache(Long id) {
         Issue issue = issueDao.find(id)
@@ -82,6 +108,15 @@ public class IssueService {
     }
 
 
+    /**
+     * Updates an existing issue with the information provided in the request.
+     * This method evicts all cache entries related to the issue and uses a pipeline pattern
+     * to process the update through various filters.
+     *
+     * @param issueId the unique identifier of the issue to be updated
+     * @param request the request object containing the updated information for the issue
+     * @throws NotFoundException if the issue or issue type specified in the request does not exist
+     */
     @Transactional
     public void updateIssue(Long issueId, UpdateIssueRequest request) {
 
@@ -111,6 +146,14 @@ public class IssueService {
 
     }
 
+    /**
+     * Deletes an issue identified by its unique ID, but only if the requesting customer
+     * is the one who created the issue. This method also evicts all cache entries related to the issue.
+     *
+     * @param id the unique identifier of the issue to be deleted
+     * @param customerId the unique identifier of the customer requesting the deletion
+     * @throws LogicException if the requesting customer is not the creator of the issue
+     */
     @Transactional
     public void deleteIssue(Long id, Long customerId) {
         Optional<Issue> issue = issueDao.find(id);
@@ -123,6 +166,15 @@ public class IssueService {
 
     }
 
+    /**
+     * Updates the deadline of an existing issue. The new deadline must be in the future.
+     * This method also evicts all cache entries related to the issue.
+     *
+     * @param issueId the unique identifier of the issue whose deadline is to be updated
+     * @param newDeadline the new deadline date and time for the issue
+     * @throws NotFoundException if no issue with the specified ID is found
+     * @throws LogicException if the new deadline is null or not in the future
+     */
     @Transactional
     public void updateIssueDeadline(Long issueId, OffsetDateTime newDeadline) {
 
@@ -139,6 +191,14 @@ public class IssueService {
         issueDao.update(issue);
     }
 
+    /**
+     * Updates the priority of an existing issue.
+     * This method also evicts all cache entries related to the issue.
+     *
+     * @param issueId the unique identifier of the issue whose priority is to be updated
+     * @param newPriority the new priority value for the issue
+     * @throws NotFoundException if no issue with the specified ID is found
+     */
     @Transactional
     public void updateIssuePriority(Long issueId, int newPriority) {
 
@@ -152,10 +212,12 @@ public class IssueService {
     }
 
     /**
-     * Get all employees assigned to issue
+     * Retrieves all employees assigned to a specific issue.
+     * The results are cached to improve performance for subsequent requests.
      *
-     * @param id ID of issue
-     * @return List of employees
+     * @param id the unique identifier of the issue whose assigned employees are to be retrieved
+     * @return a list of EmployeeDto objects representing the employees assigned to the issue
+     * @throws NotFoundException if no issue with the specified ID is found
      */
     @Cacheable(value = RedisCacheConfig.EMPLOYEES_BY_ISSUE_CACHE, key = "#id")
     public List<EmployeeDto> getEmployeesAssignToIssue(Long id) {
@@ -168,10 +230,11 @@ public class IssueService {
     }
 
     /**
-     * Get all issue updates from issue through issue assignments sorted by date of update
+     * Retrieves all updates for a specific issue, sorted by the date of update.
+     * The results are cached to improve performance for subsequent requests.
      *
-     * @param id ID of issue
-     * @return List of issue updates
+     * @param id the unique identifier of the issue whose updates are to be retrieved
+     * @return a list of IssueUpdateResponse DTOs representing the updates for the issue, sorted by update date
      */
     @Cacheable(value = RedisCacheConfig.ISSUE_UPDATES_BY_ISSUE_CACHE, key = "#id")
     public List<IssueUpdateResponse> getAllIssueUpdatesFromIssue(Long id) {
@@ -179,5 +242,3 @@ public class IssueService {
     }
 
 }
-
-

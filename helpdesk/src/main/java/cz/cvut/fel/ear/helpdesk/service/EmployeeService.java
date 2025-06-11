@@ -30,22 +30,46 @@ public class EmployeeService {
         this.issueDao = issueDao;
     }
 
+    /**
+     * Creates a new employee by persisting the given Employee entity to the database.
+     *
+     * @param employee the Employee entity to be persisted
+     */
     @Transactional
     public void createEmployee(Employee employee) {
         employeeDao.persist(employee);
     }
 
+    /**
+     * Retrieves an employee by their unique identifier.
+     *
+     * @param id the unique identifier of the employee to be retrieved
+     * @return the Employee entity with the specified ID
+     * @throws NotFoundException if no employee with the specified ID is found
+     */
     public Employee getEmployee(Long id) {
         return employeeDao.find(id)
                 .orElseThrow(() -> new NotFoundException("Employee with ID " + id + " does not exist."));
     }
 
+    /**
+     * Updates an existing employee in the database.
+     *
+     * @param employee the Employee entity with updated information to be persisted
+     * @return the updated Employee entity
+     */
     @Transactional
     public Employee updateEmployee(Employee employee) {
         return employeeDao.update(employee);
     }
 
 
+    /**
+     * Deletes an employee by their unique identifier and evicts related cache entries.
+     *
+     * @param id the unique identifier of the employee to be deleted
+     * @throws NotFoundException if no employee with the specified ID is found
+     */
     @Caching(
             evict = {
                     @CacheEvict(value = RedisCacheConfig.ISSUES_BY_EMPLOYEE_CACHE, key = "#id"),
@@ -61,11 +85,12 @@ public class EmployeeService {
     }
 
     /**
-     * Get comparator based on orderBy and order parameters
+     * Creates a comparator for sorting issues based on the specified criteria.
      *
-     * @param orderBy orderBy parameter
-     * @param order   desc or asc
-     * @return comparator
+     * @param orderBy the attribute by which the issues are to be ordered (e.g., "createdAt", "deadline", "priority")
+     * @param order the order direction, either "asc" for ascending or "desc" for descending
+     * @return a Comparator configured to sort issues according to the specified criteria
+     * @throws IllegalArgumentException if an invalid orderBy parameter is provided
      */
     private Comparator<Issue> getComparator(String orderBy, String order) {
         Comparator<Issue> comparator = switch (orderBy) {
@@ -78,12 +103,14 @@ public class EmployeeService {
     }
 
     /**
-     * Get issues associated to employee by given id
+     * Retrieves all issues associated with an employee identified by the given ID.
+     * For managers, returns issues assigned by the manager; for regular employees,
+     * returns issues assigned to the employee.
      *
-     * @param id employee id
-     * @return list of issues
+     * @param id the unique identifier of the employee whose issues are to be retrieved
+     * @return a list of Issue entities associated with the specified employee
+     * @throws NotFoundException if no employee with the specified ID is found
      */
-
     private List<Issue> getIssuesFromId(Long id) {
         Employee employee = employeeDao.find(id)
                 .orElseThrow(() -> new NotFoundException("Employee with ID " + id + " does not exist."));
@@ -94,14 +121,18 @@ public class EmployeeService {
     }
 
     /**
-     * Get issues associated to employee by given id order by criteria
+     * Retrieves a paginated list of issues associated with an employee, with optional filtering
+     * by resolution status and sorting by specified criteria.
      *
-     * @param id       employee id
-     * @param orderBy  orderBy parameter
-     * @param order    desc or asc
-     * @param page     page number
-     * @param resolved resolved or not
-     * @return list of issues
+     * @param id the unique identifier of the employee whose issues are to be retrieved
+     * @param orderBy the attribute by which the issues are to be ordered (e.g., "createdAt", "deadline", "priority")
+     * @param order the order direction, either "asc" for ascending or "desc" for descending
+     * @param page the page number to retrieve (used for pagination, 5 issues per page)
+     * @param resolved if true, retrieves only resolved issues; if false, retrieves only unresolved issues;
+     *                if null, retrieves all issues regardless of resolution status
+     * @return a list of GetIssueResponse DTOs representing the issues associated with the employee
+     * @throws NotFoundException if no employee with the specified ID is found
+     * @throws IllegalArgumentException if an invalid orderBy parameter is provided
      */
     @Cacheable(value = RedisCacheConfig.ISSUES_BY_EMPLOYEE_CACHE, key = "#id")
     public List<GetIssueResponse> getEmployeeIssues(Long id, String orderBy, String order, Integer page, Boolean resolved) {

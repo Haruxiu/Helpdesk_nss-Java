@@ -17,7 +17,6 @@ public class GetIssueResponse extends BaseDto implements Serializable {
     private String description;
     private OffsetDateTime deadline;
     private Integer priority;
-    private Integer currentStatusProgress;
     private String customerName;
 
     public GetIssueResponse(Issue issue) {
@@ -25,7 +24,6 @@ public class GetIssueResponse extends BaseDto implements Serializable {
         this.description = issue.getDescription();
         this.deadline = issue.getDeadline();
         this.priority = issue.getPriority();
-        this.currentStatusProgress = issue.getCurrentStatus().getProgress();
         this.customerName = issue.getCustomer().getUsername();
 
         setId(issue.getId());

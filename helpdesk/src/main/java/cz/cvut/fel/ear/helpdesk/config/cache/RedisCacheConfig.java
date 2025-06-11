@@ -20,6 +20,11 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Configuration class for setting up Redis cache in the application.
+ * This class uses Spring's caching and configuration annotations to
+ * establish and customize Redis caching behavior.
+ **/
 @Slf4j
 @Configuration
 @EnableCaching
@@ -38,6 +43,16 @@ public class RedisCacheConfig {
     public static final String STATUS_CACHE = "status";
     public static final String STATUSES_CACHE = "statuses";
 
+    /**
+     * Creates and configures the default {@link RedisCacheConfiguration} to be used for Redis caching.
+     * This configuration sets up a custom serializer using {@link Jackson2JsonRedisSerializer} with a
+     * {@link ObjectMapper} that is configured to handle Java time modules, disable timestamps, and
+     * enable default typing for non-final classes.
+     *
+     *
+     * @return a {@link RedisCacheConfiguration} instance configured with the custom serialization
+     *         and null value caching disabled.
+     */
     @Bean
     public RedisCacheConfiguration defaultCacheConfig() {
         ObjectMapper objectMapper = new ObjectMapper()
@@ -59,6 +74,14 @@ public class RedisCacheConfig {
                 .disableCachingNullValues();
     }
 
+    /**
+     * Configures and returns a {@link CacheManager} implementation that manages Redis-based caches.
+     * This method sets up specific Time-To-Live (TTL) configurations for different caches based on their usage patterns,
+     * ensuring optimized performance and resource utilization.
+     *
+     * @param redisConnectionFactory the {@link RedisConnectionFactory} used to establish connections to the Redis server
+     * @return a fully configured {@link CacheManager} instance with predefined cache configurations
+     */
     @Bean
     public CacheManager cacheManager(RedisConnectionFactory redisConnectionFactory) {
         Map<String, RedisCacheConfiguration> cacheConfigs = new HashMap<>();

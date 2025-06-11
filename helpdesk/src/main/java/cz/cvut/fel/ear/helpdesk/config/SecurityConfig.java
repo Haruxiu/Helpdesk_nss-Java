@@ -29,6 +29,33 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.List;
 
+/**
+ * SecurityConfig is a configuration class that defines security settings for the application.
+ * It utilizes Spring Security to configure access control, authentication providers, and security filters.
+ * This configuration is not applied in the "test" profile.
+ *
+ * Key Features:
+ * - Enables web and method-level security using annotations.
+ * - Configures security filters and authentication mechanisms.
+ * - Allows cross-origin resource sharing (CORS) for development purposes.
+ * - Handles authentication success and failure scenarios using custom handlers.
+ * - Provides bean definitions for SecurityFilterChain and AuthenticationManager.
+ *
+ * Annotations:
+ * - {@code @Configuration}: Marks this class as a source of bean definitions.
+ * - {@code @EnableWebSecurity}: Enables web-based security for the application.
+ * - {@code @EnableMethodSecurity}: Allows securing methods using annotations like {@code @PreAuthorize}.
+ * - {@code @Profile("!test")}: Ensures this configuration is not used in the "test" profile.
+ *
+ * Components:
+ * - {@code SecurityFilterChain}: Configures HTTP security, including authorization rules, form login,
+ *   exception handling, and filter chaining. Uses JSON-based success and failure handlers for authentication.
+ * - {@code AuthenticationManager}: Combines multiple authentication providers (e.g.,
+ *   {@code DefaultAuthenticationProvider} and {@code JwtAuthenticationProvider}) to handle authentication.
+ * - {@code JwtAuthenticationFilter}: A custom filter for handling JWT-based authentication.
+ * - {@code CorsConfigurationSource}: Configures CORS settings to allow development clients to interact with APIs.
+ *
+ */
 @Configuration
 @EnableWebSecurity     // Allows Spring Security
 @EnableMethodSecurity // Allow methods to be secured using annotation @PreAuthorize and @PostAuthorize
@@ -51,6 +78,14 @@ public class SecurityConfig {
         this.jwtUtil = jwtUtil;
     }
 
+    /**
+     * Configures the security filter chain for the application.
+     * 
+     * @param http the HttpSecurity object to configure security settings
+     * @param jwtAuthenticationFilter the JWT authentication filter to be added to the filter chain
+     * @return the configured SecurityFilterChain
+     * @throws Exception if an error occurs during configuration
+     */
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http, JwtAuthenticationFilter jwtAuthenticationFilter) throws Exception {
         final AuthenticationSuccess authSuccess = authenticationSuccess();

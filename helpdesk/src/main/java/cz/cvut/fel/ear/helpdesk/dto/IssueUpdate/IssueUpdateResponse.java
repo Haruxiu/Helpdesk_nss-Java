@@ -2,12 +2,15 @@ package cz.cvut.fel.ear.helpdesk.dto.IssueUpdate;
 
 import cz.cvut.fel.ear.helpdesk.dto.modelDto.BaseDto;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.OffsetDateTime;
 
+
 @Getter
 @Setter
+@NoArgsConstructor
 public class IssueUpdateResponse extends BaseDto {
     private String description;
     private String name;

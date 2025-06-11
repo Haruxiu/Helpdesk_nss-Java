@@ -23,10 +23,12 @@ public class UserDetailsService implements org.springframework.security.core.use
     }
 
     /**
-     * Load customer or employee by username
+     * Loads a customer or employee by their username and returns their user details.
+     * This method is used by Spring Security for authentication purposes.
      *
-     * @param username username
-     * @return UserDetails
+     * @param username the username of the customer or employee to be loaded
+     * @return UserDetails object containing the user's authentication and authorization information
+     * @throws UsernameNotFoundException if no user with the specified username is found
      */
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {

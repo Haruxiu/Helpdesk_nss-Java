@@ -14,9 +14,23 @@ Import `EAR.postman_collection.json` do Postmanu pro testování API
 - [x] vyuziti DB (relacni nebo grafova) (povinné)
   - vyuziti PostgreSQL
 - [x] vyuziti cache (napriklad Hazelcast) (volitelné -2b pokud není)
-  - todo
+  - Redis
+  - **Testovani**
+    1. prihlasit jako customer do aplikace
+    2. poslat GET request na localhost:8080/api/v1/issues/2
+    3. v terminálu spuštěného dockeru spustit:
+       - docker exec -it redis redis-cli
+       - keys *
+    4. zde bude klíč issue::2.
+    5. také lze jednoduše porovnat čas odezvy prvního requestu a následujících
+
 - [x] vyuziti Interceptors (alespon jedna trida) - napriklad na logovani (prijde request a zapiseme ho do logu) (volitelné -2b pokud není)
-  - todo
+  - **Testovani**
+    1. jakýkoliv request např GET/api/v1/issues/2
+    2. najdeme logy v helpdesku (docker)
+    3. např. Incoming request: [GET] /api/v1/issues/2 + [GET] /api/v1/issues/2 took 46 ms
+
+
 - [x] vyuziti messaging principu (Kafka nebo JMS) (volitelné -2b pokud není)
   - Kafka - pro posilani logu z aplikace do Logstash
 - [x] vyuziti elasticsearch (volitelné -2b pokud není)
@@ -59,8 +73,9 @@ Import `EAR.postman_collection.json` do Postmanu pro testování API
   - **Interceptor** pro logovani requestu a response
   - **Facade** v Service
 - [ ] nasazeni na produkcni server napriklad Heroku (nepovinné +2)
-- [ ] za kazdeho clena tymu 2 UC (use cases - aby SW nebyl trivialni) (povinné)
-- [ ] readme v gitu s popisem co je hotove a kde se funkcionalita nachazi (povinné)
+- [X] za kazdeho clena tymu 2 UC (use cases - aby SW nebyl trivialni) (povinné)
+  - viz Use case diagram
+- [X] readme v gitu s popisem co je hotove a kde se funkcionalita nachazi (povinné)
 
 ---
 
