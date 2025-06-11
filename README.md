@@ -169,7 +169,13 @@ integrace zajišťuje efektivní plánování úkolů.
 
 ## ![Class Diagram](doc/diagrams/AppModel1.png)
 
-## 8. Popis aplikace a její struktury
+## 8. Pipes and filters architektura
+
+## ![create issue diagram](doc/diagrams/CreateIssue.png)
+
+## ![update issue diagram](doc/diagrams/UpdateIssue.png)
+
+## 9. Popis aplikace a její struktury
 
 **Helpdesk** je Java Enterprise aplikace navržená pro správu zákaznických dotazů a technických problémů ve firmě.
 Aplikace je postavena na architektuře Spring Boot s důrazem na bezpečnost, škálovatelnost a efektivitu.

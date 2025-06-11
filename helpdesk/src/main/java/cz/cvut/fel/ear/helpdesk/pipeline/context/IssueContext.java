@@ -7,6 +7,10 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * Context class for handling issue-related operations in the pipeline.
+ * It contains the necessary data for creating or updating an issue.
+ */
 @Getter
 @Setter
 @Builder

@@ -8,5 +8,4 @@ public class IssueUpdateDao extends BaseDao<IssueUpdate> {
     public IssueUpdateDao() {
         super(IssueUpdate.class);
     }
-
 }

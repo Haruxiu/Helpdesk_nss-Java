@@ -22,7 +22,11 @@ public class JwtUtil {
         this.key = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
     }
 
-    // Generate JWT token
+    /**
+     * Generates a JWT token for the given username.
+     * @param username the username for which the token is generated
+     * @return the generated JWT token
+     */
     public String generateToken(String username) {
         return Jwts.builder()
                 .setSubject(username)
@@ -32,7 +36,11 @@ public class JwtUtil {
                 .compact();
     }
 
-    // Get username from JWT token
+    /**
+     * Extracts the username from the JWT token.
+     * @param token the JWT token from which the username is extracted
+     * @return the username extracted from the token
+     */
     public String getUsernameFromToken(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(key).build()
@@ -40,8 +48,11 @@ public class JwtUtil {
                 .getBody()
                 .getSubject();
     }
-
-    // Validate JWT token
+    /**
+     * Validates the JWT token.
+     * @param token the JWT token to validate
+     * @return true if the token is valid, false otherwise
+     */
     public boolean validateJwtToken(String token) {
         try {
             Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token);

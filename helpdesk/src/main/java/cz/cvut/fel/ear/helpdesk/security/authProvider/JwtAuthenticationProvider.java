@@ -21,7 +21,13 @@ public class JwtAuthenticationProvider implements AuthenticationProvider {
         this.userDetailsService = userDetailsService;
         this.jwtUtil = jwtUtil;
     }
-
+    /**
+     * Authenticates user based on provided JWT token.
+     *
+     * @param authentication authentication token containing JWT
+     * @return authenticated token
+     * @throws AuthenticationException if the JWT is invalid or user not found
+     */
     @Override
     public Authentication authenticate(Authentication authentication) throws AuthenticationException {
         String jwtToken = (String) authentication.getCredentials();
@@ -43,10 +49,14 @@ public class JwtAuthenticationProvider implements AuthenticationProvider {
         );
 
     }
-
+    /**
+     * Indicates whether this provider supports the specified authentication token type.
+     *
+     * @param aClass the class of the authentication token
+     * @return true if the provider supports the token type, false otherwise
+     */
     @Override
     public boolean supports(Class<?> aClass) {
         return JwtAuthenticationToken.class.isAssignableFrom(aClass);
     }
-
 }

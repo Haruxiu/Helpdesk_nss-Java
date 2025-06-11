@@ -61,7 +61,12 @@ public class DefaultAuthenticationProvider implements AuthenticationProvider {
         SecurityContextHolder.setContext(context);
         return authToken;
     }
-
+    /**
+     * Checks if this provider supports the given authentication class.
+     *
+     * @param aClass authentication class
+     * @return true if supported, false otherwise
+     */
     @Override
     public boolean supports(Class<?> aClass) {
         return UsernamePasswordAuthenticationToken.class.isAssignableFrom(aClass);
