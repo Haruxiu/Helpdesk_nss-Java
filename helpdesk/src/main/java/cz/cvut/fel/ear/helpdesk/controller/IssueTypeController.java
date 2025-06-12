@@ -56,7 +56,7 @@ public class IssueTypeController {
     /**
      * Updates an existing issue type identified by its ID with the provided details.
      *
-     * @param id the unique identifier of the issue type to be updated
+     * @param id               the unique identifier of the issue type to be updated
      * @param issueTypeRequest the details of the issue type to update, encapsulated in an IssueTypeRequest object
      */
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)

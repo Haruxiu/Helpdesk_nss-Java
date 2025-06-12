@@ -11,7 +11,9 @@ import java.util.List;
 
 import static java.util.stream.Collectors.toList;
 
-
+/**
+ * Represents returned from GET request to retrieve employee information.
+ */
 @NoArgsConstructor
 @Getter
 @Setter

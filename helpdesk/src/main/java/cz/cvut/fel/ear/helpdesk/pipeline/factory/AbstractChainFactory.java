@@ -1,6 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.pipeline.factory;
 
 import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
+
 /*
  * Abstract class for creating a chain of filters in a processing pipeline.
  * @param <T> the type of context that the filters will process

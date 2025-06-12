@@ -7,7 +7,9 @@ import lombok.Setter;
 
 import java.time.OffsetDateTime;
 
-
+/**
+ * Represents a REST response from GET request containing issue update information.
+ */
 @Getter
 @Setter
 @NoArgsConstructor

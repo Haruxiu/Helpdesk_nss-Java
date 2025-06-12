@@ -61,6 +61,7 @@ public class DefaultAuthenticationProvider implements AuthenticationProvider {
         SecurityContextHolder.setContext(context);
         return authToken;
     }
+
     /**
      * Checks if this provider supports the given authentication class.
      *

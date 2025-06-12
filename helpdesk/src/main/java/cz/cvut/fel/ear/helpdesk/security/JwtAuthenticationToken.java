@@ -9,6 +9,7 @@ import java.util.Collection;
 public class JwtAuthenticationToken extends AbstractAuthenticationToken {
     private final String token;
     private final UserDetails principal;
+
     /**
      * Constructor for creating an unauthenticated token with a JWT.
      *
@@ -20,6 +21,7 @@ public class JwtAuthenticationToken extends AbstractAuthenticationToken {
         this.principal = null;
         setAuthenticated(false);
     }
+
     /**
      * Constructor for creating an authenticated token with user details.
      *

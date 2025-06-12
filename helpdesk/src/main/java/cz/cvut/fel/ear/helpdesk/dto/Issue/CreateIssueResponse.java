@@ -9,6 +9,9 @@ import lombok.Setter;
 import java.io.Serializable;
 import java.time.OffsetDateTime;
 
+/**
+ * Represents a response object for creating an issue.
+ */
 @Getter
 @Setter
 @NoArgsConstructor

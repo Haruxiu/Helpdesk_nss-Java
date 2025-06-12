@@ -28,11 +28,11 @@ public class CommentService {
 
     /**
      * Creates a new comment in the system and associates it with the specified issue.
-     * 
+     *
      * @param comment the Comment entity to be persisted, containing the comment text and references to the associated customer and issue
      * @return the persisted Comment entity with its generated ID
      * @throws NullPointerException if the provided comment is null
-     * @throws NotFoundException if the associated customer does not exist
+     * @throws NotFoundException    if the associated customer does not exist
      */
     @Transactional
     @CacheEvict(value = RedisCacheConfig.COMMENTS_CACHE, allEntries = true)
@@ -52,7 +52,7 @@ public class CommentService {
      * does not exist.
      *
      * @param comment the Comment entity to be updated, must contain the ID of an existing comment and the updated content
-     * @throws NotFoundException if the associated customer does not exist
+     * @throws NotFoundException    if the associated customer does not exist
      * @throws NullPointerException if the provided comment is null
      */
     @Caching(

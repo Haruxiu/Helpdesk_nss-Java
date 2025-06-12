@@ -37,7 +37,7 @@ public class IssueAssignmentService {
      * @param request the request object containing the ID of the employee to whom the issue will be assigned
      * @param manager the Employee entity representing the manager who is creating the assignment
      * @throws NotFoundException if the issue or employee specified in the request does not exist
-     * @throws LogicException if the user attempting to create the assignment is not a manager
+     * @throws LogicException    if the user attempting to create the assignment is not a manager
      */
     @Transactional
     public void createIssueAssignmentForEmployee(Long issueId, IssueAssignmentRequest request, Employee manager) {
@@ -71,7 +71,7 @@ public class IssueAssignmentService {
      * @param request the request object containing the ID of the department whose employees will be assigned the issue
      * @param manager the Employee entity representing the manager who is creating the assignments
      * @throws NotFoundException if the issue or department specified in the request does not exist
-     * @throws LogicException if the user attempting to create the assignments is not a manager
+     * @throws LogicException    if the user attempting to create the assignments is not a manager
      */
     @Transactional
     public void createIssueAssignmentForDepartment(Long issueId, IssueAssignmentRequest request, Employee manager) {
@@ -108,7 +108,7 @@ public class IssueAssignmentService {
      * Deletes an issue assignment identified by its unique ID.
      * This method removes the assignment relationship between an issue and an employee.
      *
-     * @param id the unique identifier of the issue assignment to be deleted
+     * @param id      the unique identifier of the issue assignment to be deleted
      * @param manager the Employee entity representing the manager who is deleting the assignment
      * @throws NotFoundException if no issue assignment with the specified ID exists
      */

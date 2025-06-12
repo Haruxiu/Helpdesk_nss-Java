@@ -6,6 +6,9 @@ import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
 import org.springframework.stereotype.Component;
 
+/**
+ * Utility class for evicting issue-related caches.
+ */
 @Component
 public class IssueCacheEvictor {
 

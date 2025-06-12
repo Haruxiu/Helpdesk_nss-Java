@@ -49,9 +49,8 @@ public class RedisCacheConfig {
      * {@link ObjectMapper} that is configured to handle Java time modules, disable timestamps, and
      * enable default typing for non-final classes.
      *
-     *
      * @return a {@link RedisCacheConfiguration} instance configured with the custom serialization
-     *         and null value caching disabled.
+     * and null value caching disabled.
      */
     @Bean
     public RedisCacheConfiguration defaultCacheConfig() {

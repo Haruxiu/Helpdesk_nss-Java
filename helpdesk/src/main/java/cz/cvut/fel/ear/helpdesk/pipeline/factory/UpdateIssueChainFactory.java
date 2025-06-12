@@ -4,6 +4,7 @@ import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
 import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueContext;
 import cz.cvut.fel.ear.helpdesk.pipeline.filters.issue.*;
 import org.springframework.stereotype.Component;
+
 /*
  * Factory class for creating a processing chain for issue updates.
  */

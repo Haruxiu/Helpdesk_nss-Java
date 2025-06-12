@@ -50,6 +50,7 @@ public class AuthenticationSuccess implements AuthenticationSuccessHandler, Logo
         httpServletResponse.setCharacterEncoding("UTF-8");
         mapper.writeValue(httpServletResponse.getOutputStream(), loginStatus);
     }
+
     /**
      * Retrieves the username from the provided Authentication object.
      *
@@ -65,9 +66,10 @@ public class AuthenticationSuccess implements AuthenticationSuccessHandler, Logo
 
     /**
      * Method is called when logout is successful.
-     * @param httpServletRequest request
+     *
+     * @param httpServletRequest  request
      * @param httpServletResponse response
-     * @param authentication authentication
+     * @param authentication      authentication
      * @throws IOException if an I/O error occurs
      */
     @Override

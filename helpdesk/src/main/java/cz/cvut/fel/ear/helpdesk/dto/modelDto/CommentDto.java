@@ -7,6 +7,9 @@ import lombok.Setter;
 
 import java.io.Serializable;
 
+/**
+ * Represents DTO containing comment information.
+ */
 @NoArgsConstructor
 @Getter
 @Setter

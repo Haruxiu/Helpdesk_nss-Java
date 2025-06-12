@@ -12,6 +12,9 @@ import java.util.List;
 
 import static java.util.stream.Collectors.toList;
 
+/**
+ * Represent returned from GET request to retrieve customer information.
+ */
 @NoArgsConstructor
 @Getter
 @Setter

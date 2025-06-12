@@ -9,6 +9,9 @@ import org.springframework.stereotype.Component;
 
 import java.util.function.Supplier;
 
+/**
+ * Wrapper for issue caching logic.
+ */
 @Component
 public class IssueCacheWrapper {
     private final Cache cache;

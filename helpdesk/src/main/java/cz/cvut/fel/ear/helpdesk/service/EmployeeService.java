@@ -88,7 +88,7 @@ public class EmployeeService {
      * Creates a comparator for sorting issues based on the specified criteria.
      *
      * @param orderBy the attribute by which the issues are to be ordered (e.g., "createdAt", "deadline", "priority")
-     * @param order the order direction, either "asc" for ascending or "desc" for descending
+     * @param order   the order direction, either "asc" for ascending or "desc" for descending
      * @return a Comparator configured to sort issues according to the specified criteria
      * @throws IllegalArgumentException if an invalid orderBy parameter is provided
      */
@@ -124,14 +124,14 @@ public class EmployeeService {
      * Retrieves a paginated list of issues associated with an employee, with optional filtering
      * by resolution status and sorting by specified criteria.
      *
-     * @param id the unique identifier of the employee whose issues are to be retrieved
-     * @param orderBy the attribute by which the issues are to be ordered (e.g., "createdAt", "deadline", "priority")
-     * @param order the order direction, either "asc" for ascending or "desc" for descending
-     * @param page the page number to retrieve (used for pagination, 5 issues per page)
+     * @param id       the unique identifier of the employee whose issues are to be retrieved
+     * @param orderBy  the attribute by which the issues are to be ordered (e.g., "createdAt", "deadline", "priority")
+     * @param order    the order direction, either "asc" for ascending or "desc" for descending
+     * @param page     the page number to retrieve (used for pagination, 5 issues per page)
      * @param resolved if true, retrieves only resolved issues; if false, retrieves only unresolved issues;
-     *                if null, retrieves all issues regardless of resolution status
+     *                 if null, retrieves all issues regardless of resolution status
      * @return a list of GetIssueResponse DTOs representing the issues associated with the employee
-     * @throws NotFoundException if no employee with the specified ID is found
+     * @throws NotFoundException        if no employee with the specified ID is found
      * @throws IllegalArgumentException if an invalid orderBy parameter is provided
      */
     @Cacheable(value = RedisCacheConfig.ISSUES_BY_EMPLOYEE_CACHE, key = "#id")

@@ -22,9 +22,9 @@ public class KafkaProducer {
     /**
      * Sends a message to the Kafka topic with the specified log level and logger class.
      *
-     * @param level        The log level (e.g., INFO, ERROR).
-     * @param loggerClass  The class of the logger.
-     * @param message      The message to be logged.
+     * @param level       The log level (e.g., INFO, ERROR).
+     * @param loggerClass The class of the logger.
+     * @param message     The message to be logged.
      */
     public void sendMessage(String level, Class<?> loggerClass, String message) {
         String formattedMessage = LogFormatter.formatJson(level, loggerClass.getName(), message);

@@ -51,7 +51,7 @@ public class IssueTypeService {
      * Updates an existing issue type with new statuses.
      * This method also evicts the cache entry for the updated issue type.
      *
-     * @param id the unique identifier of the issue type to be updated
+     * @param id               the unique identifier of the issue type to be updated
      * @param issueTypeRequest the request object containing the new list of statuses for the issue type
      * @throws NotFoundException if no issue type with the specified ID is found
      */

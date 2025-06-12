@@ -8,10 +8,12 @@ import lombok.Setter;
 
 import java.io.Serializable;
 
+/**
+ * Represents a REST response from GET request containing status information.
+ */
 @Getter
 @Setter
 @NoArgsConstructor
-
 public class StatusResponse extends BaseDto implements Serializable {
     private Long id;
     private String color;

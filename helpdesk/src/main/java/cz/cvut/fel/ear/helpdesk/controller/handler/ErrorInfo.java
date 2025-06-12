@@ -2,6 +2,7 @@ package cz.cvut.fel.ear.helpdesk.controller.handler;
 
 import lombok.Getter;
 import lombok.Setter;
+
 /*
  * Class representing error information.
  * It contains a message and the request URI that caused the error.

@@ -17,7 +17,7 @@ import java.util.Map;
  * This class defines the necessary configurations for producing messages
  * to a Kafka cluster by creating and configuring a {@link ProducerFactory}
  * and a {@link KafkaTemplate}.
- *
+ * <p>
  * The Kafka producer is configured to use String serialization for both keys
  * and values, and the Kafka server endpoint is set using a property from
  * the application's configuration.

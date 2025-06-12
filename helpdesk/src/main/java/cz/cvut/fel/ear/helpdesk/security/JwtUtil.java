@@ -24,6 +24,7 @@ public class JwtUtil {
 
     /**
      * Generates a JWT token for the given username.
+     *
      * @param username the username for which the token is generated
      * @return the generated JWT token
      */
@@ -38,6 +39,7 @@ public class JwtUtil {
 
     /**
      * Extracts the username from the JWT token.
+     *
      * @param token the JWT token from which the username is extracted
      * @return the username extracted from the token
      */
@@ -48,8 +50,10 @@ public class JwtUtil {
                 .getBody()
                 .getSubject();
     }
+
     /**
      * Validates the JWT token.
+     *
      * @param token the JWT token to validate
      * @return true if the token is valid, false otherwise
      */

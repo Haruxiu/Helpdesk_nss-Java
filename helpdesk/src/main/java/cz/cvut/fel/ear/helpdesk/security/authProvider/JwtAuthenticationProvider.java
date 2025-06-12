@@ -21,6 +21,7 @@ public class JwtAuthenticationProvider implements AuthenticationProvider {
         this.userDetailsService = userDetailsService;
         this.jwtUtil = jwtUtil;
     }
+
     /**
      * Authenticates user based on provided JWT token.
      *
@@ -49,6 +50,7 @@ public class JwtAuthenticationProvider implements AuthenticationProvider {
         );
 
     }
+
     /**
      * Indicates whether this provider supports the specified authentication token type.
      *

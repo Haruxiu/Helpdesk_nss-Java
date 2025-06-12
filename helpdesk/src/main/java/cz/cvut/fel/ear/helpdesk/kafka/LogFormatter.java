@@ -7,8 +7,9 @@ public class LogFormatter {
 
     /**
      * Formats a log message with the given level, source, and message.
-     * @param level the log level (e.g., INFO, ERROR)
-     * @param source the source of the log (e.g., class name)
+     *
+     * @param level   the log level (e.g., INFO, ERROR)
+     * @param source  the source of the log (e.g., class name)
      * @param message the log message
      * @return a formatted log string
      */
@@ -16,10 +17,12 @@ public class LogFormatter {
         String timestamp = java.time.LocalDateTime.now().format(formatter);
         return String.format("%s [%s] %s: %s", timestamp, level, source, message);
     }
+
     /**
      * Formats a log message as a JSON string with the given level, source, and message.
-     * @param level the log level (e.g., INFO, ERROR)
-     * @param source the source of the log (e.g., class name)
+     *
+     * @param level   the log level (e.g., INFO, ERROR)
+     * @param source  the source of the log (e.g., class name)
      * @param message the log message
      * @return a formatted JSON string
      */

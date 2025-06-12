@@ -9,6 +9,9 @@ import lombok.Setter;
 import java.io.Serializable;
 import java.util.List;
 
+/**
+ * Represents a REST response on GET request containing issue type information.
+ */
 @Getter
 @Setter
 @NoArgsConstructor

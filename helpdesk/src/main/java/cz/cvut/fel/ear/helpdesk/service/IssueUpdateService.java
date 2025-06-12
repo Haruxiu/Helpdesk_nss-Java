@@ -24,7 +24,7 @@ public class IssueUpdateService {
      *
      * @param issueId the unique identifier of the issue to be updated
      * @param request the request object containing the details of the update
-     * @param author the Employee entity representing the author of the update
+     * @param author  the Employee entity representing the author of the update
      * @return an IssueUpdateResponse DTO containing the details of the created update
      */
     @Transactional

@@ -56,7 +56,7 @@ public class IssueService {
      * This method uses a pipeline pattern to process the issue creation through various filters.
      *
      * @param request the request object containing all necessary information to create the issue
-     * @param userId the unique identifier of the customer who is creating the issue
+     * @param userId  the unique identifier of the customer who is creating the issue
      * @return a GetIssueResponse DTO containing the details of the created issue
      */
     @Transactional
@@ -150,7 +150,7 @@ public class IssueService {
      * Deletes an issue identified by its unique ID, but only if the requesting customer
      * is the one who created the issue. This method also evicts all cache entries related to the issue.
      *
-     * @param id the unique identifier of the issue to be deleted
+     * @param id         the unique identifier of the issue to be deleted
      * @param customerId the unique identifier of the customer requesting the deletion
      * @throws LogicException if the requesting customer is not the creator of the issue
      */
@@ -170,10 +170,10 @@ public class IssueService {
      * Updates the deadline of an existing issue. The new deadline must be in the future.
      * This method also evicts all cache entries related to the issue.
      *
-     * @param issueId the unique identifier of the issue whose deadline is to be updated
+     * @param issueId     the unique identifier of the issue whose deadline is to be updated
      * @param newDeadline the new deadline date and time for the issue
      * @throws NotFoundException if no issue with the specified ID is found
-     * @throws LogicException if the new deadline is null or not in the future
+     * @throws LogicException    if the new deadline is null or not in the future
      */
     @Transactional
     public void updateIssueDeadline(Long issueId, OffsetDateTime newDeadline) {
@@ -195,7 +195,7 @@ public class IssueService {
      * Updates the priority of an existing issue.
      * This method also evicts all cache entries related to the issue.
      *
-     * @param issueId the unique identifier of the issue whose priority is to be updated
+     * @param issueId     the unique identifier of the issue whose priority is to be updated
      * @param newPriority the new priority value for the issue
      * @throws NotFoundException if no issue with the specified ID is found
      */
