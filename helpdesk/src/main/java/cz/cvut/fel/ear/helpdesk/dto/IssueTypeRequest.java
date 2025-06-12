@@ -9,6 +9,9 @@ import lombok.Setter;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents incoming request POST body for IssueType.
+ */
 @Getter
 @Setter
 @NoArgsConstructor

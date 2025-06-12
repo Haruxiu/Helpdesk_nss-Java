@@ -5,6 +5,9 @@ import lombok.Setter;
 
 import java.time.OffsetDateTime;
 
+/**
+ * Represents an incoming request to update an existing issue.
+ */
 @Getter
 @Setter
 public class UpdateIssueRequest {

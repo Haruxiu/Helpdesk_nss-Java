@@ -1,5 +1,8 @@
 package cz.cvut.fel.ear.helpdesk.exception;
 
+/**
+ * Exception thrown when an attempt is made to create a resource that already exists.
+ */
 public class AlreadyExistsException extends RuntimeException {
     public AlreadyExistsException(String message) {
         super(message);

@@ -5,7 +5,6 @@ import cz.cvut.fel.ear.helpdesk.dao.IssueUpdateDao;
 import cz.cvut.fel.ear.helpdesk.entities.*;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
 import cz.cvut.fel.ear.helpdesk.pipeline.Filter;
-import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueContext;
 import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueUpdateContext;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;

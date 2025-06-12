@@ -158,7 +158,7 @@ public class CommentServiceTest extends CacheTest {
 
         // Prime the cache
         sut.getComment(savedComment.getId());
-         assertCached(savedComment.getId());
+        assertCached(savedComment.getId());
 
         // Update
         savedComment.setText("Updated text");

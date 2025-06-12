@@ -25,7 +25,7 @@ public class CustomerDaoTest {
     CustomerDao dao;
 
     @Test
-    public void persistCustomer(){
+    public void persistCustomer() {
         final Customer customer = Generator.generateCustomer();
         em.persist(customer);
         assertNotNull(customer.getId());
@@ -34,7 +34,6 @@ public class CustomerDaoTest {
         assertEquals(customer.getId(), res.getId());
         assertEquals(customer.getUsername(), res.getUsername());
     }
-
 
 
 }

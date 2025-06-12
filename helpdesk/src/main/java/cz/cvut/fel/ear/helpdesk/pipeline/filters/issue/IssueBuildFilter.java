@@ -1,4 +1,5 @@
 package cz.cvut.fel.ear.helpdesk.pipeline.filters.issue;
+
 import cz.cvut.fel.ear.helpdesk.dao.CustomerDao;
 import cz.cvut.fel.ear.helpdesk.dto.Issue.CreateIssueRequest;
 import cz.cvut.fel.ear.helpdesk.entities.Customer;

@@ -9,6 +9,9 @@ import org.springframework.stereotype.Component;
 
 import java.util.function.Supplier;
 
+/**
+ * Wrapper for issue caching logic.
+ */
 @Component
 public class IssueCacheWrapper {
     private final Cache cache;
@@ -21,10 +24,13 @@ public class IssueCacheWrapper {
     public GetIssueResponse get(Long id, Supplier<GetIssueResponse> loader) {
         // 1. Try cache
         GetIssueResponse cached = cache.get(id, GetIssueResponse.class);
-        if (cached != null) return cached;
+        if (cached != null) {
+            return cached;
+        }
 
         // 2. Load via supplier if cache miss
         GetIssueResponse response = loader.get();
+        System.out.println("Fetching from DB...");
 
         // 3. Cache with TTL (configured in CacheManager)
         cache.put(id, response);

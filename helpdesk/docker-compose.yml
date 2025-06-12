@@ -92,6 +92,7 @@ services:
         - "5432:5432"
     volumes:
         - helpdesk-data:/var/lib/postgresql/data
+        - ./init-db:/docker-entrypoint-initdb.d
     restart: always
 
 

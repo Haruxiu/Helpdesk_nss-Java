@@ -5,6 +5,9 @@ import cz.cvut.fel.ear.helpdesk.pipeline.context.IssueUpdateContext;
 import cz.cvut.fel.ear.helpdesk.pipeline.filters.issuetype.*;
 import org.springframework.stereotype.Component;
 
+/**
+ * Factory class for creating a processing chain for issue updates.
+ */
 @Component
 public class CreateIssueUpdateChainFactory extends AbstractChainFactory<IssueUpdateContext> {
 

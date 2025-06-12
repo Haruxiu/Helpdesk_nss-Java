@@ -1,11 +1,11 @@
 package cz.cvut.fel.ear.helpdesk.dto.Issue;
 
-import cz.cvut.fel.ear.helpdesk.dto.modelDto.BaseDto;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.io.Serializable;
-
+/**
+ * Represents an incoming POST request to create a new issue.
+ */
 @Getter
 @Setter
 public class CreateIssueRequest {

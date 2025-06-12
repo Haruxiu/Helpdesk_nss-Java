@@ -1,15 +1,16 @@
 package cz.cvut.fel.ear.helpdesk.pipeline.context;
 
 import cz.cvut.fel.ear.helpdesk.dto.Issue.CreateIssueRequest;
-import cz.cvut.fel.ear.helpdesk.dto.Issue.GetIssueResponse;
 import cz.cvut.fel.ear.helpdesk.dto.Issue.UpdateIssueRequest;
-import cz.cvut.fel.ear.helpdesk.entities.Customer;
 import cz.cvut.fel.ear.helpdesk.entities.Issue;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
-import org.springframework.stereotype.Service;
 
+/**
+ * Context class for handling issue-related operations in the pipeline.
+ * It contains the necessary data for creating or updating an issue.
+ */
 @Getter
 @Setter
 @Builder

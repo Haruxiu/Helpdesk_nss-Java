@@ -19,7 +19,7 @@ public class IssuePersistFilter extends Filter<IssueContext> {
     @Transactional
     @Override
     protected void handle(IssueContext context) {
-            issueDao.persist(context.getIssue());
-        }
+        issueDao.persist(context.getIssue());
     }
+}
 

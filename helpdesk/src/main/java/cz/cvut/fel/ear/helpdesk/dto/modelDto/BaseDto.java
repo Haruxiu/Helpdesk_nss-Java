@@ -4,10 +4,12 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
 
-
 import java.io.Serializable;
 import java.time.OffsetDateTime;
 
+/**
+ * Base Data Transfer Object (DTO) class that includes common fields
+ */
 @Getter
 @Setter
 public abstract class BaseDto implements Serializable {

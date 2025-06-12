@@ -1,17 +1,19 @@
 package cz.cvut.fel.ear.helpdesk.dto.modelDto;
 
-import cz.cvut.fel.ear.helpdesk.entities.*;
+import cz.cvut.fel.ear.helpdesk.entities.Employee;
+import cz.cvut.fel.ear.helpdesk.entities.IssueAssignment;
+import cz.cvut.fel.ear.helpdesk.entities.Role;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.List;
 
 import static java.util.stream.Collectors.toList;
 
-
+/**
+ * Represents returned from GET request to retrieve employee information.
+ */
 @NoArgsConstructor
 @Getter
 @Setter

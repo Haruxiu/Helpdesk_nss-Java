@@ -51,6 +51,12 @@ public class AuthenticationSuccess implements AuthenticationSuccessHandler, Logo
         mapper.writeValue(httpServletResponse.getOutputStream(), loginStatus);
     }
 
+    /**
+     * Retrieves the username from the provided Authentication object.
+     *
+     * @param authentication the Authentication object containing user details; can be null
+     * @return the username of the authenticated user, or an empty string if the authentication is null
+     */
     private String getUsername(Authentication authentication) {
         if (authentication == null) {
             return "";
@@ -58,6 +64,14 @@ public class AuthenticationSuccess implements AuthenticationSuccessHandler, Logo
         return ((UserDetails) authentication.getPrincipal()).getUsername();
     }
 
+    /**
+     * Method is called when logout is successful.
+     *
+     * @param httpServletRequest  request
+     * @param httpServletResponse response
+     * @param authentication      authentication
+     * @throws IOException if an I/O error occurs
+     */
     @Override
     public void onLogoutSuccess(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse,
                                 Authentication authentication) throws IOException {

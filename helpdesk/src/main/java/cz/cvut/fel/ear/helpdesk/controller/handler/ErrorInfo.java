@@ -3,15 +3,16 @@ package cz.cvut.fel.ear.helpdesk.controller.handler;
 import lombok.Getter;
 import lombok.Setter;
 
+/*
+ * Class representing error information.
+ * It contains a message and the request URI that caused the error.
+ */
 @Getter
 @Setter
 public class ErrorInfo {
     private String message;
 
     private String requestUri;
-
-    public ErrorInfo() {
-    }
 
     public ErrorInfo(String message, String requestUri) {
         this.message = message;

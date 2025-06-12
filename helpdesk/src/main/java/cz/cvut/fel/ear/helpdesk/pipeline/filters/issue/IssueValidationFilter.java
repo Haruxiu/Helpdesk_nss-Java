@@ -38,6 +38,6 @@ public class IssueValidationFilter extends Filter<IssueContext> {
             }
         } else {
             throw new LogicException("No valid request provided.");
-         }
+        }
     }
 }

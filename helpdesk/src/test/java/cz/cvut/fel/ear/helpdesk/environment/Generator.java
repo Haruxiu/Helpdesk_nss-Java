@@ -4,7 +4,6 @@ import cz.cvut.fel.ear.helpdesk.entities.*;
 
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 
 public class Generator {
