@@ -1,0 +1,25 @@
+package cz.cvut.fel.ear.helpdesk.pipes.filters.issue;
+
+import cz.cvut.fel.ear.helpdesk.dao.IssueDao;
+import cz.cvut.fel.ear.helpdesk.pipes.context.IssueContext;
+import cz.cvut.fel.ear.helpdesk.pipes.filters.Filter;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+
+@Component
+public class IssuePersistFilter extends Filter<IssueContext> {
+    private final IssueDao issueDao;
+
+    @Autowired
+    public IssuePersistFilter(IssueDao issueDao) {
+        this.issueDao = issueDao;
+    }
+
+    @Transactional
+    @Override
+    protected void handle(IssueContext context) {
+        issueDao.persist(context.getIssue());
+    }
+}
+

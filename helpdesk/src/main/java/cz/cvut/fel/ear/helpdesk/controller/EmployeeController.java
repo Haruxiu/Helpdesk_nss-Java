@@ -2,8 +2,8 @@ package cz.cvut.fel.ear.helpdesk.controller;
 
 import cz.cvut.fel.ear.helpdesk.dto.Issue.GetIssueResponse;
 import cz.cvut.fel.ear.helpdesk.entities.Employee;
-import cz.cvut.fel.ear.helpdesk.service.EmployeeService;
-import cz.cvut.fel.ear.helpdesk.service.IssueService;
+import cz.cvut.fel.ear.helpdesk.service.impl.EmployeeServiceImpl;
+import cz.cvut.fel.ear.helpdesk.service.impl.IssueServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -17,11 +17,11 @@ import java.util.logging.Logger;
 @RestController
 public class EmployeeController {
     private static final Logger logger = Logger.getLogger(EmployeeController.class.getName());
-    private EmployeeService employeeService;
-    private IssueService issueService;
+    private EmployeeServiceImpl employeeService;
+    private IssueServiceImpl issueService;
 
     @Autowired
-    public EmployeeController(EmployeeService employeeService) {
+    public EmployeeController(EmployeeServiceImpl employeeService) {
         this.employeeService = employeeService;
     }
 

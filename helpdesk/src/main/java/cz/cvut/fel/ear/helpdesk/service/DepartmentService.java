@@ -1,21 +1,14 @@
 package cz.cvut.fel.ear.helpdesk.service;
 
-import cz.cvut.fel.ear.helpdesk.dao.DepartmentDao;
 import cz.cvut.fel.ear.helpdesk.entities.Department;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Service
-public class DepartmentService {
-
-    private final DepartmentDao departmentDao;
-
-    public DepartmentService(DepartmentDao departmentDao) {
-        this.departmentDao = departmentDao;
-    }
-
-    public List<Department> getAllDepartments() {
-        return departmentDao.findAll();
-    }
+public interface DepartmentService {
+    /**
+     * Retrieves all departments from the database.
+     *
+     * @return a list of all departments
+     */
+    List<Department> getAllDepartments();
 }

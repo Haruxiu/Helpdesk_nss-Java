@@ -10,6 +10,7 @@ import cz.cvut.fel.ear.helpdesk.entities.IssueType;
 import cz.cvut.fel.ear.helpdesk.environment.Generator;
 import cz.cvut.fel.ear.helpdesk.exception.LogicException;
 import cz.cvut.fel.ear.helpdesk.exception.NotFoundException;
+import cz.cvut.fel.ear.helpdesk.service.impl.IssueServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,7 +37,7 @@ public class IssueServiceTest extends CacheTest {
     private TestEntityManager em;
 
     @Autowired
-    private IssueService issueService;
+    private IssueServiceImpl issueService;
 
     private Issue issue;
     private IssueType issueType;
