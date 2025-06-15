@@ -3,7 +3,7 @@ package cz.cvut.fel.ear.helpdesk.controller;
 import cz.cvut.fel.ear.helpdesk.dto.Issue.GetIssueResponse;
 import cz.cvut.fel.ear.helpdesk.dto.modelDto.CustomerDto;
 import cz.cvut.fel.ear.helpdesk.entities.Customer;
-import cz.cvut.fel.ear.helpdesk.service.CustomerService;
+import cz.cvut.fel.ear.helpdesk.service.impl.CustomerServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -15,10 +15,10 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/customers")
 public class CustomerController {
-    private CustomerService customerService;
+    private CustomerServiceImpl customerService;
 
     @Autowired
-    public CustomerController(CustomerService customerService) {
+    public CustomerController(CustomerServiceImpl customerService) {
         this.customerService = customerService;
     }
 

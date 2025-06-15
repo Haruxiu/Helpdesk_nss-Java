@@ -11,9 +11,9 @@ import cz.cvut.fel.ear.helpdesk.entities.Employee;
 import cz.cvut.fel.ear.helpdesk.entities.User;
 import cz.cvut.fel.ear.helpdesk.kafka.KafkaProducer;
 import cz.cvut.fel.ear.helpdesk.security.SecurityUtils;
-import cz.cvut.fel.ear.helpdesk.service.IssueAssignmentService;
-import cz.cvut.fel.ear.helpdesk.service.IssueService;
-import cz.cvut.fel.ear.helpdesk.service.IssueUpdateService;
+import cz.cvut.fel.ear.helpdesk.service.impl.IssueAssignmentServiceImpl;
+import cz.cvut.fel.ear.helpdesk.service.impl.IssueServiceImpl;
+import cz.cvut.fel.ear.helpdesk.service.impl.IssueUpdateServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -32,13 +32,13 @@ import java.util.logging.Logger;
 @Slf4j
 public class IssueController {
     private static Logger LOG = Logger.getLogger(IssueController.class.getName());
-    private final IssueService issueService;
-    private final IssueUpdateService issueUpdateService;
-    private final IssueAssignmentService issueAssignmentService;
+    private final IssueServiceImpl issueService;
+    private final IssueUpdateServiceImpl issueUpdateService;
+    private final IssueAssignmentServiceImpl issueAssignmentService;
     private final KafkaProducer kafkaProducer;
 
     @Autowired
-    public IssueController(IssueService issueService, IssueUpdateService issueUpdateService, IssueAssignmentService issueAssignmentService, KafkaProducer kafkaProducer) {
+    public IssueController(IssueServiceImpl issueService, IssueUpdateServiceImpl issueUpdateService, IssueAssignmentServiceImpl issueAssignmentService, KafkaProducer kafkaProducer) {
         this.issueService = issueService;
         this.issueUpdateService = issueUpdateService;
         this.issueAssignmentService = issueAssignmentService;

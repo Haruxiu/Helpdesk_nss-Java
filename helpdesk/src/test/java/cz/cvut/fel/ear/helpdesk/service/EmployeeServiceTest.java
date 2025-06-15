@@ -4,6 +4,8 @@ import cz.cvut.fel.ear.helpdesk.cache.CacheTest;
 import cz.cvut.fel.ear.helpdesk.dto.IssueAssignmentRequest;
 import cz.cvut.fel.ear.helpdesk.entities.*;
 import cz.cvut.fel.ear.helpdesk.environment.Generator;
+import cz.cvut.fel.ear.helpdesk.service.impl.EmployeeServiceImpl;
+import cz.cvut.fel.ear.helpdesk.service.impl.IssueAssignmentServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,10 +30,10 @@ public class EmployeeServiceTest extends CacheTest {
     private TestEntityManager em;
 
     @Autowired
-    private EmployeeService sut;
+    private EmployeeServiceImpl sut;
 
     @Autowired
-    private IssueAssignmentService issueAssignmentService;
+    private IssueAssignmentServiceImpl issueAssignmentService;
 
     private Customer customer;
     private Issue issue;

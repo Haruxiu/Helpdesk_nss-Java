@@ -2,7 +2,7 @@ package cz.cvut.fel.ear.helpdesk.controller;
 
 import cz.cvut.fel.ear.helpdesk.dto.IssueTypeRequest;
 import cz.cvut.fel.ear.helpdesk.dto.IssueTypeResponse;
-import cz.cvut.fel.ear.helpdesk.service.IssueTypeService;
+import cz.cvut.fel.ear.helpdesk.service.impl.IssueTypeServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -20,10 +20,10 @@ import java.util.logging.Logger;
 @RequestMapping("/api/v1/issueTypes")
 public class IssueTypeController {
     private static Logger LOG = Logger.getLogger(IssueController.class.getName());
-    private IssueTypeService issueTypeService;
+    private IssueTypeServiceImpl issueTypeService;
 
     @Autowired
-    public IssueTypeController(IssueTypeService issueTypeService) {
+    public IssueTypeController(IssueTypeServiceImpl issueTypeService) {
         this.issueTypeService = issueTypeService;
     }
 

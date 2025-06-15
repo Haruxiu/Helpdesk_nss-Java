@@ -1,7 +1,7 @@
 package cz.cvut.fel.ear.helpdesk.controller;
 
 import cz.cvut.fel.ear.helpdesk.entities.Status;
-import cz.cvut.fel.ear.helpdesk.service.StatusService;
+import cz.cvut.fel.ear.helpdesk.service.impl.StatusServiceImpl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
@@ -12,9 +12,9 @@ import java.util.logging.Logger;
 @RequestMapping("api/v1/status")
 public class StatusController {
     private static Logger LOG = Logger.getLogger(StatusController.class.getName());
-    private StatusService statusService;
+    private StatusServiceImpl statusService;
 
-    public StatusController(StatusService statusService) {
+    public StatusController(StatusServiceImpl statusService) {
         this.statusService = statusService;
     }
 
